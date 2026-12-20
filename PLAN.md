@@ -12,7 +12,7 @@ Both projects live in this one git repo until R01 splits them.
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| S01 | Create `mcp-scanner-bench/` and `mcp-guard/` in the existing repo, each with `pyproject.toml`, `uv.lock`, ruff/mypy/pytest config, and `make test`, `lint`, `typecheck` targets | - | all three targets pass in both (one smoke test each) | todo |
+| S01 | Create `mcp-scanner-bench/` and `mcp-guard/` in the existing repo, each with `pyproject.toml`, `uv.lock`, ruff/mypy/pytest config, and `make test`, `lint`, `typecheck` targets | - | all three targets pass in both (one smoke test each) | done |
 | S02 | Confirm `AGENTS.md`, `PLAN.md`, `PROGRESS.md` are at the workspace root and `docs/architecture.md`, `docs/sources.md` are in the bench project | S01 | files present | todo |
 | S03 | Verify MCP Python SDK: install pinned version, write `docs/notes/mcp-sdk.md` with how to define a tool and call `tools/list`, confirmed by a script | S01 | script lists one tool from a toy server | todo |
 | S04 | Verify Docker: run a container with `--network none`, confirm outbound request fails; note in `docs/notes/docker.md` | S01 | request fails with `--network none`; control on a private network succeeds | todo |

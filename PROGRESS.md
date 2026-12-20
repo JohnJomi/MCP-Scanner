@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — S01 project skeletons (done)
+- What changed: mcp-scanner-bench/ (harness/) and mcp-guard/ (src/mcp_guard/), each with pyproject.toml, uv.lock, Makefile, smoke test
+- Check run: `make test lint typecheck` -> passed in both (1 test each)
+- Decisions: uv with Python 3.12 (system python3 is 3.9.6); hatchling 1.33.0 as build backend
+- Open issues: none
+- Next task: S02
+
 ## 2026-12-20 — Plan and architecture fixes (human approved)
 - What changed: PLAN.md, docs/architecture.md
 - Decisions: one git repo until R01; `dev`/`test` split, headline from `test` only; per-attack precision uses the full clean set of the same split; E03 waits for G02-G06; added S05, S06, B15, E06
