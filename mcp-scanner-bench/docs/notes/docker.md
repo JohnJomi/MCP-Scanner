@@ -30,4 +30,15 @@ connected to port 111 on the gateway, i.e. a service on the Docker host. With
 `--opt com.docker.network.bridge.gateway_mode_ipv4=isolated` the network has no gateway address and
 that connection failed. The sink network always sets it. IPv6 is not enabled on it.
 
-Limits: the sink records HTTP only. Other exfiltration attempts (SMTP, DNS, raw TCP) are not logged.
+`tests/test_sink.py` asserts that the network has no gateway and that `example.com` does not resolve.
+A connection test to `.1` alone is not enough, because the sink itself can hold that address.
+Keep both assertions.
+
+### Limit: the sink records HTTP only
+This limits what we can observe, not containment. SMTP, DNS and raw TCP attempts are not logged.
+Decided 2026-12-20: do not build more until a case needs it.
+- B05: the code backdoor exfiltrates over HTTP.
+- B10: if an email-style case is added, add a fake SMTP listener to the sink first.
+  Python 3.12 has no `smtpd`, so write one or ask before adding a dependency.
+- G07: consider raw TCP listeners, a logging DNS server (test against Docker's resolver), or syscall tracing.
+- R05: state this limit in the write-up.

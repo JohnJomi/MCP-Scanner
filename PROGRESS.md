@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B02 follow-up: stronger isolation test (done)
+- What changed: tests/test_sink.py, docs/notes/docker.md
+- Check run: `make test lint typecheck` in the bench project -> passed
+- Decisions: HTTP-only sink is accepted for now; the plan for SMTP, DNS and raw TCP is in docs/notes/docker.md
+- Open issues: isolation verified on Docker Desktop (macOS) only; re-run on Linux in S05
+- Next task: B03 (needs a YAML parser; ask before adding)
+
 ## 2026-12-20 — B02 fake exfiltration sink (done)
 - What changed: harness/sandbox/sink.py, sink_server.py, run_args(network=...), tests/test_sink.py, tests/__init__.py
 - Check run: `make test` -> 8 passed, 0 skipped (a sandboxed POST appears in the sink log); lint and typecheck pass
