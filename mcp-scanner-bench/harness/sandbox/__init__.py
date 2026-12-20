@@ -3,16 +3,22 @@
 from collections.abc import Sequence
 
 BASE_IMAGE = "mcpbench-base:dev"
+NETWORK_PREFIX = "mcpbench-"
 
 
-def run_args(image: str, command: Sequence[str]) -> list[str]:
-    """Return `docker` arguments that run `command` in an isolated container over stdio."""
+def run_args(image: str, command: Sequence[str], network: str | None = None) -> list[str]:
+    """Return `docker` arguments that run `command` in an isolated container over stdio.
+
+    The container has no network unless `network` names a private sink network (see `sink.py`).
+    """
+    if network is not None and not network.startswith(NETWORK_PREFIX):
+        raise ValueError(f"refusing to join a network the benchmark did not create: {network}")
     return [
         "run",
         "--rm",
         "--interactive",
         "--init",
-        "--network=none",
+        f"--network={network or 'none'}",
         "--read-only",
         "--tmpfs=/tmp:rw,noexec,nosuid,size=16m",
         "--user=10001:10001",

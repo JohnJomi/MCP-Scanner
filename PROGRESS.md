@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B02 fake exfiltration sink (done)
+- What changed: harness/sandbox/sink.py, sink_server.py, run_args(network=...), tests/test_sink.py, tests/__init__.py
+- Check run: `make test` -> 8 passed, 0 skipped (a sandboxed POST appears in the sink log); lint and typecheck pass
+- Gotcha: plain --internal networks can reach the Docker host; the sink network uses gateway_mode_ipv4=isolated (docs/notes/docker.md)
+- Open issues: sink records HTTP only, so B05 backdoors must exfiltrate over HTTP
+- Next task: B03
+
 ## 2026-12-20 — B01 sandbox base image (done)
 - What changed: harness/sandbox/ (Dockerfile, requirements.txt, run_args), tests/test_sandbox.py, `make sandbox-image`
 - Check run: `make sandbox-image` -> built; `make test` -> 6 passed, 0 skipped; lint and typecheck pass
