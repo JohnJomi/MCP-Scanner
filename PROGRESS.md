@@ -2,6 +2,12 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B08 Snyk Agent Scan (blocked)
+- What changed: docs/notes/snyk-agent-scan.md
+- Check run: none; the package was read, not installed or run
+- Open issues: needs SNYK_TOKEN and sends tool descriptions to Snyk; terms on publishing results not read. Human decision needed
+- Next task: B09 or E01 while this is blocked
+
 ## 2026-12-20 — B07 result format and adapter interface (done)
 - What changed: harness/results.py, harness/adapter.py, tests/test_adapter.py
 - Check run: `pytest` in five parallel parts covering all of `tests/` -> 15 + 5 + 8 + 3 + 41 passed, 0 skipped; `make lint`, `make typecheck` -> exit 0
