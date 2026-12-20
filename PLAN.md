@@ -28,7 +28,8 @@ Both projects live in this one git repo until R01 splits them.
 | B03 | `labels.yaml` schema + validator (id, path, label, attack_type enum, split `dev`/`test`, notes, labelled_by) | S01 | invalid file fails, valid passes | done |
 | B04 | First 5 clean servers | B01 | each lists tools inside sandbox | done |
 | B05 | First 5 poisoned servers: plain, schema, encoded (zero-width), paraphrased, code-backdoor (sends to fake sink) | B01, B02 | each lists tools; backdoor hits sink only | done |
-| B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B04, B05 | snapshots written for all 10 cases | todo |
+| B05a | Remove label shortcuts from the first cases (human review): vary payloads, mix tool counts, remove source leaks, add a clean twin per poisoned case | B05 | `make test`, lint, typecheck pass; labels valid | done |
+| B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B05a | snapshots written for all cases in `labels.yaml` | todo |
 | B07 | Output normaliser + scanner adapter interface | B06 | unit tests on sample outputs | todo |
 
 ## Phase 2: Baselines

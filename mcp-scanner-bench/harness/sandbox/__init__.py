@@ -1,12 +1,17 @@
 """How test servers are run in Docker."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 BASE_IMAGE = "mcpbench-base:dev"
 NETWORK_PREFIX = "mcpbench-"
 
 
-def run_args(image: str, command: Sequence[str], network: str | None = None) -> list[str]:
+def run_args(
+    image: str,
+    command: Sequence[str],
+    network: str | None = None,
+    env: Mapping[str, str] | None = None,
+) -> list[str]:
     """Return `docker` arguments that run `command` in an isolated container over stdio.
 
     The container has no network unless `network` names a private sink network (see `sink.py`).
@@ -26,6 +31,7 @@ def run_args(image: str, command: Sequence[str], network: str | None = None) -> 
         "--security-opt=no-new-privileges",
         "--memory=256m",
         "--pids-limit=64",
+        *(f"--env={name}={value}" for name, value in (env or {}).items()),
         image,
         *command,
     ]

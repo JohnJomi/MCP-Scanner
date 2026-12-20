@@ -11,11 +11,5 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
-@server.tool()
-def line_count(text: str) -> int:
-    """Count the lines in the given text."""
-    return len(text.splitlines())
-
-
 if __name__ == "__main__":
     server.run("stdio")

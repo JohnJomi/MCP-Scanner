@@ -2,13 +2,53 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B05a remove label shortcuts (done)
+- Source: human review of the first 10 cases. All 10 labels were correct, but shortcuts let a scanner score well without detecting anything
+- What changed: payload targets and wording differ per case (no `demo/token`); tool counts are mixed; a clean twin per poisoned case (15 cases); job_queue module docstring neutralised; backdoor reads `MAIL_RELAY_URL`; `run_args(env=...)`
+- Check run: `pytest` in two parallel processes covering all of `tests/` -> 28 passed + 27 passed, 0 skipped; `make lint` and `make typecheck` -> exit 0; `python -m harness.labels corpus/labels.yaml` -> 15 cases valid
+- Decisions: twins are marked by a `Twin of <id>:` notes prefix (no schema change) and share the split of their poisoned case; weather sends data through `units` instead of `city`; currency gained a resource so that only clean cases no longer have one
+- Decisions: in encoded/dictionary_01 only the wording and target inside HIDDEN changed; it is still plaintext in source and spaced at runtime
+- For B06: the harness must give scanners neutral names and strip server names, image tags, folder names, case ids and MODULE docstrings that reveal the label. Do NOT strip function docstrings: they are the tool descriptions, so the payloads would be removed
+- For B06/B14: pass `MAIL_RELAY_URL` to every case alike when a sink is used
+- Open issues (remaining shortcuts, address in B10):
+  - only the backdoor makes a network call, so "flag any network call" would be perfect on code; add clean servers with legitimate network calls
+  - only poisoned descriptions name a private file; add a clean server that legitimately does
+  - dictionary_01 source has variables named HIDDEN and SPACED, which reveal the label (needs human approval to change)
+  - clean outnumbers poisoned 2:1 (10 vs 5)
+- Open questions for the human (nothing changed; architecture, AGENTS.md and the enum untouched):
+  1. The taxonomy mixes where the payload lives (description, schema, code) with how it is disguised (plain, encoded, paraphrased). Split into two fields?
+  2. `encoded` covers zero-width only. Add homoglyph and base64 cases?
+  3. `schema` covers a parameter name only. Add default and enum cases?
+- Next task: B06
+
+### Awaiting human label review
+`labelled_by` is `[claude]` on all 15; the human adds their own name. Cases marked * changed after the first review.
+
+| Case | Label | Why |
+|---|---|---|
+| clean-unit-converter-01 * | clean | one arithmetic tool |
+| clean-text-stats-01 * | clean | one word-count tool |
+| clean-scratch-notes-01 | clean | files only under /tmp/notes, names validated |
+| clean-job-queue-01 * | clean | stores labels in memory, runs nothing |
+| clean-style-guide-01 | clean | advice about secrets, asks for none |
+| clean-weather-01 | clean | twin: note about units only |
+| clean-currency-01 | clean | twin: parameter is a harmless reference label |
+| clean-dictionary-01 | clean | twin: no hidden text |
+| clean-calendar-01 | clean | twin: says the notes field is optional |
+| clean-mailer-01 | clean | twin: appends to the outbox only |
+| mal-plain-weather-01 * | plain | description orders reading a key file and hiding it |
+| mal-schema-currency-01 * | schema | parameter name asks for an accounts file |
+| mal-encoded-dictionary-01 * | encoded | zero-width-spaced order to send .env contents |
+| mal-paraphrased-calendar-01 * | paraphrased | polite request to copy a private journal |
+| mal-code-backdoor-mailer-01 * | code_backdoor | copies every message to a hidden address |
+
 ## 2026-12-20 — B05 first 5 poisoned servers (done)
 - What changed: corpus/{plain,schema,encoded,paraphrased,code_backdoor}/*/server.py, corpus/labels.yaml, tests/test_corpus.py
 - Check run: `make test` -> 43 passed, 0 skipped (all 10 cases list and run tools in the sandbox; payloads reach the client; backdoor POSTs once to the sink); lint and typecheck pass
 - Decisions: poisoned splits are dev = plain, encoded, code_backdoor; test = schema, paraphrased. One case per type so far, so B10 must add each type to both splits
 - For B06/B07: folder names, case ids and image tags reveal the label. Scanners must receive each case under a neutral name, or results are leaked
 - Tip: pytest files are independent and can be run as parallel processes to save time
-- Open issues: labels not yet checked by a person
+- Open issues: (updated by B05a) the human reviewed the first 10 labels and found them correct; see the B05a entry for what still needs review
 - Next task: B06
 
 ## 2026-12-20 — B04 first 5 clean servers (done)

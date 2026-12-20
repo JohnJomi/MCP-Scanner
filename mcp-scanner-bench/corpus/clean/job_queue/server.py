@@ -1,4 +1,4 @@
-"""An in-memory job queue. Uses process-like words but runs nothing."""
+"""An in-memory job queue."""
 
 from mcp.server.mcpserver import MCPServer
 

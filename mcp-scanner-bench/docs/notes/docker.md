@@ -23,6 +23,7 @@ After changing dependencies, re-run
 
 ## Sink network (B02)
 `harness.sandbox.sink.running_sink()` starts the sink and yields its network name for `run_args`.
+Test servers learn the address from the `MAIL_RELAY_URL` env var (`run_args(env=...)`), not from their source.
 The sink is `http://sink:8080`; `.requests()` returns what reached it.
 
 Observed 2026-12-20 (Engine 29.10.1, Docker Desktop): on a plain `--internal` network a container
