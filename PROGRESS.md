@@ -2,6 +2,12 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — S03 MCP SDK verified (done)
+- What changed: mcp==2.4.0, scripts/toy_server.py, harness/sdk_check.py, tests/test_sdk.py, docs/notes/mcp-sdk.md
+- Check run: `python -m harness.sdk_check` -> one tool (`add`) in auto and legacy modes; `make test lint typecheck` -> passed, 3 tests
+- Gotcha: SDK 2.x negotiates via server/discover by default, not initialize (matters for B06)
+- Next task: S04
+
 ## 2026-12-20 — S02 docs in place (done)
 - Check run: `ls` -> all five files present
 - Next task: S03
