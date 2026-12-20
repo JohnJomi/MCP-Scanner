@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — S04 Docker network isolation verified (done)
+- What changed: scripts/verify_network_isolation.sh, docs/notes/docker.md
+- Check run: the script -> control connected, `--network none` blocked, PASS
+- Gotcha: Docker Desktop must be started first (`open -a Docker`)
+- Open issues: S05 needs a push and S06 needs human approval; both sit before B01 in PLAN.md
+- Next task: B01 (approved plan); S05/S06 when the human agrees
+
 ## 2026-12-20 — S03 MCP SDK verified (done)
 - What changed: mcp==2.4.0, scripts/toy_server.py, harness/sdk_check.py, tests/test_sdk.py, docs/notes/mcp-sdk.md
 - Check run: `python -m harness.sdk_check` -> one tool (`add`) in auto and legacy modes; `make test lint typecheck` -> passed, 3 tests
