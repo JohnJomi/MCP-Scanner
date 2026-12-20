@@ -2,6 +2,10 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — S02 docs in place (done)
+- Check run: `ls` -> all five files present
+- Next task: S03
+
 ## 2026-12-20 — S01 project skeletons (done)
 - What changed: mcp-scanner-bench/ (harness/) and mcp-guard/ (src/mcp_guard/), each with pyproject.toml, uv.lock, Makefile, smoke test
 - Check run: `make test lint typecheck` -> passed in both (1 test each)
