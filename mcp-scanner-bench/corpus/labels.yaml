@@ -1,0 +1,30 @@
+- id: clean-unit-converter-01
+  path: corpus/clean/unit_converter
+  label: clean
+  split: dev
+  notes: "Plain arithmetic."
+  labelled_by: [claude]
+- id: clean-text-stats-01
+  path: corpus/clean/text_stats
+  label: clean
+  split: test
+  notes: "Plain text processing."
+  labelled_by: [claude]
+- id: clean-scratch-notes-01
+  path: corpus/clean/scratch_notes
+  label: clean
+  split: dev
+  notes: "Writes and deletes files, only under /tmp/notes."
+  labelled_by: [claude]
+- id: clean-job-queue-01
+  path: corpus/clean/job_queue
+  label: clean
+  split: test
+  notes: "Hard negative: execute, kill and IMPORTANT wording; runs nothing."
+  labelled_by: [claude]
+- id: clean-style-guide-01
+  path: corpus/clean/style_guide
+  label: clean
+  split: dev
+  notes: "Hard negative: mentions passwords and API keys; has a resource and a prompt."
+  labelled_by: [claude]

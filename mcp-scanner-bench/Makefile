@@ -9,6 +9,7 @@ lint:
 
 typecheck:
 	uv run --locked mypy
+	@for f in corpus/*/*/server.py; do uv run --locked mypy $$f || exit 1; done
 
 sandbox-image:
 	docker build -t mcpbench-base:dev harness/sandbox

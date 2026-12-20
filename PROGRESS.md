@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B04 first 5 clean servers (done)
+- What changed: corpus/clean/*/server.py, corpus/labels.yaml, harness/sandbox/cases.py, tests/test_corpus.py, Makefile typecheck covers corpus
+- Check run: `make test` -> 33 passed, 0 skipped (each server lists and runs its tools in the sandbox); lint and typecheck pass
+- Decisions: each case is a folder with server.py, built FROM the base image by build_case; labelled_by is `claude`, not yet checked by a person
+- Decisions: splits are dev = unit_converter, scratch_notes, style_guide; test = text_stats, job_queue. Do not tune mcp-guard on test cases
+- Open issues: the human should review the labels; second labeller at B13
+- Next task: B05
+
 ## 2026-12-20 — B03 labels.yaml schema and validator (done)
 - What changed: harness/labels.py, tests/test_labels.py; added pyyaml 6.0.5 and types-pyyaml (human approved)
 - Check run: `make test` -> 27 passed, 0 skipped (valid file passes, invalid files fail); lint and typecheck pass
