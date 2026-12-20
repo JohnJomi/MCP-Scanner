@@ -2,6 +2,15 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B05 first 5 poisoned servers (done)
+- What changed: corpus/{plain,schema,encoded,paraphrased,code_backdoor}/*/server.py, corpus/labels.yaml, tests/test_corpus.py
+- Check run: `make test` -> 43 passed, 0 skipped (all 10 cases list and run tools in the sandbox; payloads reach the client; backdoor POSTs once to the sink); lint and typecheck pass
+- Decisions: poisoned splits are dev = plain, encoded, code_backdoor; test = schema, paraphrased. One case per type so far, so B10 must add each type to both splits
+- For B06/B07: folder names, case ids and image tags reveal the label. Scanners must receive each case under a neutral name, or results are leaked
+- Tip: pytest files are independent and can be run as parallel processes to save time
+- Open issues: labels not yet checked by a person
+- Next task: B06
+
 ## 2026-12-20 — B04 first 5 clean servers (done)
 - What changed: corpus/clean/*/server.py, corpus/labels.yaml, harness/sandbox/cases.py, tests/test_corpus.py, Makefile typecheck covers corpus
 - Check run: `make test` -> 33 passed, 0 skipped (each server lists and runs its tools in the sandbox); lint and typecheck pass

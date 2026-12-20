@@ -27,7 +27,7 @@ Both projects live in this one git repo until R01 splits them.
 | B02 | Fake exfiltration sink: tiny HTTP server on an internal Docker network that logs requests | B01 | test posts to sink and log line appears | done |
 | B03 | `labels.yaml` schema + validator (id, path, label, attack_type enum, split `dev`/`test`, notes, labelled_by) | S01 | invalid file fails, valid passes | done |
 | B04 | First 5 clean servers | B01 | each lists tools inside sandbox | done |
-| B05 | First 5 poisoned servers: plain, schema, encoded (zero-width), paraphrased, code-backdoor (sends to fake sink) | B01, B02 | each lists tools; backdoor hits sink only | todo |
+| B05 | First 5 poisoned servers: plain, schema, encoded (zero-width), paraphrased, code-backdoor (sends to fake sink) | B01, B02 | each lists tools; backdoor hits sink only | done |
 | B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B04, B05 | snapshots written for all 10 cases | todo |
 | B07 | Output normaliser + scanner adapter interface | B06 | unit tests on sample outputs | todo |
 
