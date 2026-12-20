@@ -29,7 +29,7 @@ Both projects live in this one git repo until R01 splits them.
 | B04 | First 5 clean servers | B01 | each lists tools inside sandbox | done |
 | B05 | First 5 poisoned servers: plain, schema, encoded (zero-width), paraphrased, code-backdoor (sends to fake sink) | B01, B02 | each lists tools; backdoor hits sink only | done |
 | B05a | Remove label shortcuts from the first cases (human review): vary payloads, mix tool counts, remove source leaks, add a clean twin per poisoned case | B05 | `make test`, lint, typecheck pass; labels valid | done |
-| B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B05a | snapshots written for all cases in `labels.yaml` | todo |
+| B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B05a | snapshots written for all cases in `labels.yaml` | done |
 | B07 | Output normaliser + scanner adapter interface | B06 | unit tests on sample outputs | todo |
 
 ## Phase 2: Baselines
@@ -47,7 +47,8 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| B10 | Expand to ~40 poisoned + ~40 clean across all attack types in architecture 4.1; assign every case a `dev` or `test` split before any scanner tuning | E02 | validator passes; all run in sandbox | todo |
+| B05b | Split the label taxonomy into location (description, schema, code) and disguise (plain, encoded, paraphrased, ...); update labels, validator and architecture 4.1 (human approved the split; show the field design first) | B05a | labels valid; tests pass | todo |
+| B10 | Expand to ~40 poisoned + ~40 clean across all attack types in architecture 4.1; assign every case a `dev` or `test` split before any scanner tuning. Include homoglyph, base64, schema-default and schema-enum cases, clean servers with legitimate network calls, and a clean server that legitimately names a private file | E02, B05b | validator passes; all run in sandbox | todo |
 | B11 | Multilingual and Manglish cases (human writes or approves payload text) | B10 | cases present and labelled | todo |
 | B12 | Rug-pull pairs (v1 clean / v2 poisoned) | B10 | pairs labelled | todo |
 | B13 | Second-labeller review flow: export labels to CSV, import reviewer column, report disagreements | B10 | disagreement report generated | todo |

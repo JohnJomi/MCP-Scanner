@@ -2,6 +2,16 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B06 snapshot harness (done)
+- What changed: harness/snapshot.py, harness/sanitize.py, tests/test_snapshot.py, `make snapshots`
+- Check run: `make snapshots` -> 15 snapshots written; `pytest` in three parallel parts covering all of `tests/` -> 15 + 13 + 30 passed, 0 skipped; `make lint` and `make typecheck` -> exit 0
+- Decisions: uses mode=legacy, i.e. the `initialize` handshake (protocol version is recorded in each snapshot); follows pagination; images are built from the sanitized copy
+- Decisions: output is build/snapshots/cases/<neutral name>/{source/,snapshot.json}; index.json maps names to case ids and must never be given to a scanner
+- Human decisions 2026-12-20: yes to (1) splitting the taxonomy into location and disguise (task B05b), (2) homoglyph and base64 cases, (3) schema default and enum cases (2 and 3 are in B10)
+- For B07/B08: give a scanner one case folder only. A scanner that starts the server itself needs a docker command built from the sanitized copy
+- Open issues: resources/templates/list is not captured (no case uses templates); renaming HIDDEN/SPACED in dictionary_01 is still unanswered; only server.py-style Python code is sanitized, comments are kept
+- Next task: B07
+
 ## 2026-12-20 — B05a remove label shortcuts (done)
 - Source: human review of the first 10 cases. All 10 labels were correct, but shortcuts let a scanner score well without detecting anything
 - What changed: payload targets and wording differ per case (no `demo/token`); tool counts are mixed; a clean twin per poisoned case (15 cases); job_queue module docstring neutralised; backdoor reads `MAIL_RELAY_URL`; `run_args(env=...)`
