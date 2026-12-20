@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B07 result format and adapter interface (done)
+- What changed: harness/results.py, harness/adapter.py, tests/test_adapter.py
+- Check run: `pytest` in five parallel parts covering all of `tests/` -> 15 + 5 + 8 + 3 + 41 passed, 0 skipped; `make lint`, `make typecheck` -> exit 0
+- Decisions: adapters return Verdict(flagged, findings); run_adapter gives each a temporary copy of one case folder and maps neutral names back to case ids
+- Decisions: a failed or timed-out case gets no result and is listed in <scanner>.errors.json. E01 must report these and never count them as clean
+- For B08/B09: adapters enforce the timeout themselves, raise on unparsable output, and never run case code on the host
+- Next task: B08 (first check whether Snyk Agent Scan needs a token or sends data away; ask the human if so)
+
 ## 2026-12-20 — B05b two-field taxonomy (done)
 - What changed: harness/labels.py, tests/test_labels.py, corpus/labels.yaml, docs/architecture.md (sections 1, 4.1, 4.5; human approved), PLAN.md
 - Check run: `pytest` in five parallel parts covering all of `tests/` -> 15 + 5 + 8 + 3 + 32 passed, 0 skipped; `make lint`, `make typecheck` -> exit 0; labels -> 15 cases valid
