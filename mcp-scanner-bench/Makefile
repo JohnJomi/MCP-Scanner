@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck
+.PHONY: test lint typecheck sandbox-image
 
 test:
 	uv run --locked pytest -q
@@ -9,3 +9,6 @@ lint:
 
 typecheck:
 	uv run --locked mypy
+
+sandbox-image:
+	docker build -t mcpbench-base:dev harness/sandbox

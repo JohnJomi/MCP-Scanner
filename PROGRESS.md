@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B01 sandbox base image (done)
+- What changed: harness/sandbox/ (Dockerfile, requirements.txt, run_args), tests/test_sandbox.py, `make sandbox-image`
+- Check run: `make sandbox-image` -> built; `make test` -> 6 passed, 0 skipped; lint and typecheck pass
+- Decisions: hash-checked install from uv.lock export; no host mounts, cases build FROM the base
+- Open issues: B02 needs a variant of run_args on an internal network (run_args is --network=none)
+- Next task: B02
+
 ## 2026-12-20 — S04 Docker network isolation verified (done)
 - What changed: scripts/verify_network_isolation.sh, docs/notes/docker.md
 - Check run: the script -> control connected, `--network none` blocked, PASS

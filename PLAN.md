@@ -23,7 +23,7 @@ Both projects live in this one git repo until R01 splits them.
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| B01 | Base Dockerfile for test servers (Python + MCP SDK, non-root, read-only FS) | S03, S04 | image builds | todo |
+| B01 | Base Dockerfile for test servers (Python + MCP SDK, non-root, read-only FS) | S03, S04 | image builds | done |
 | B02 | Fake exfiltration sink: tiny HTTP server on an internal Docker network that logs requests | B01 | test posts to sink and log line appears | todo |
 | B03 | `labels.yaml` schema + validator (id, path, label, attack_type enum, split `dev`/`test`, notes, labelled_by) | S01 | invalid file fails, valid passes | todo |
 | B04 | First 5 clean servers | B01 | each lists tools inside sandbox | todo |
