@@ -29,7 +29,7 @@ def pinned_lines(text: str) -> list[str]:
 
 def test_image_requirements_match_lock() -> None:
     export = subprocess.run(
-        ["uv", "export", "--locked", "--no-dev", "--no-emit-project"],
+        ["uv", "export", "--locked", "--no-default-groups", "--no-emit-project"],
         cwd=ROOT,
         capture_output=True,
         text=True,

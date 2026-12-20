@@ -19,7 +19,7 @@ Each test server builds `FROM` this image and copies its code in; no host mounts
 `tests/test_sandbox.py` checks uid 10001, read-only filesystem except `/tmp`, no network, and a toy server over stdio.
 Those two container tests are skipped if Docker or the image is missing, so check for skips.
 After changing dependencies, re-run
-`uv export --locked --no-dev --no-emit-project -o harness/sandbox/requirements.txt` and rebuild.
+`uv export --locked --no-default-groups --no-emit-project -o harness/sandbox/requirements.txt` and rebuild.
 
 ## Sink network (B02)
 `harness.sandbox.sink.running_sink()` starts the sink and yields its network name for `run_args`.

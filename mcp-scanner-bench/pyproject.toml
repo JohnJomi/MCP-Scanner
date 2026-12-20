@@ -8,7 +8,15 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8"]
+dev = [
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+    "types-pyyaml==6.0.12.20261220",
+]
+harness = [
+    "pyyaml==6.0.5",
+]
 
 [build-system]
 requires = ["hatchling==1.33.0"]
@@ -31,3 +39,6 @@ select = ["E", "F", "I", "B", "UP"]
 python_version = "3.11"
 strict = true
 files = ["harness", "scripts", "tests"]
+
+[tool.uv]
+default-groups = ["dev", "harness"]

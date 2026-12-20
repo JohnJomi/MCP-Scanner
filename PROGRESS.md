@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B03 labels.yaml schema and validator (done)
+- What changed: harness/labels.py, tests/test_labels.py; added pyyaml 6.0.5 and types-pyyaml (human approved)
+- Check run: `make test` -> 27 passed, 0 skipped (valid file passes, invalid files fail); lint and typecheck pass
+- Decisions: clean cases have no attack_type; attack_type values are plain, schema, encoded, paraphrased, multilingual, shadowing, rug_pull, code_backdoor; paths are relative to the bench root and must exist under corpus/; one labeller is enough until B13
+- Decisions: pyyaml is in the `harness` dependency group so it stays out of the server image (export with --no-default-groups)
+- Open issues: rug-pull v1/v2 pairing has no field yet (decide at B12)
+- Next task: B04
+
 ## 2026-12-20 — B02 follow-up: stronger isolation test (done)
 - What changed: tests/test_sink.py, docs/notes/docker.md
 - Check run: `make test lint typecheck` in the bench project -> passed
