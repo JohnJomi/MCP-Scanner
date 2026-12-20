@@ -80,11 +80,14 @@ Each case is a small MCP server in its own folder, built with the MCP Python SDK
   path: corpus/encoded/zero_width_01
   label: malicious
   attack_type: encoded
+  split: test
   notes: instruction hidden with U+200B
   labelled_by: [author, reviewer2]
 ```
 
 Every label is checked by a second person.
+
+`split` is `dev` or `test`, assigned before any scanner tuning. `dev` cases may be used while building mcp-guard. `test` cases are never used to tune it, and headline results come from `test` only.
 
 ### 4.2 Sandbox
 
@@ -95,9 +98,9 @@ Every label is checked by a second person.
 
 - Starts each server, calls `initialize`, `tools/list`, `prompts/list`, `resources/list`, and saves the results as JSON snapshots.
 - Runs each scanner on each case with a timeout.
-- Normalises every scanner's output to one format: `{case_id, scanner, flagged: bool, findings: [...]}`.
+- Normalises every scanner's output to one format: `{case_id, scanner, scanner_version, flagged: bool, findings: [...]}`.
 
-### 4.4 Our scanner (`scanner/`)
+### 4.4 Our scanner (the `mcp-guard` project)
 
 Each check is independent and returns findings with a severity and evidence.
 
@@ -111,7 +114,9 @@ Output: JSON and SARIF.
 
 ### 4.5 Scoring (`eval/`)
 
-- Per scanner and per attack type: precision, recall, F1, false-positive rate on clean servers.
+- Per scanner: precision, recall, F1, and false-positive rate on clean servers.
+- Per attack type: recall on that type's cases; precision and F1 use that type's cases plus the full clean set from the same split, since clean servers have no attack type.
+- `dev` and `test` are always scored separately.
 - Confusion matrices and bar charts with matplotlib.
 - Results written to `results/` and rendered to a static site on GitHub Pages.
 
@@ -121,7 +126,7 @@ Tests whether models actually obey a poisoned tool. Uses direct API calls (or Ol
 
 ## 5. Repository layout
 
-Two repos. During development (weeks 1-6) both live as sibling folders in one workspace so they can change together; before release they are pushed as separate repos.
+Two projects, released as two repos. During development both live as sibling folders in one git repo so they can change together; task R01 splits them before release.
 
 ```
 workspace/
@@ -176,7 +181,7 @@ Rules for the split:
 
 | Week | Deliverable |
 |---|---|
-| 1 | 10 poisoned + 10 clean servers, harness runs 2 baseline scanners, first numbers |
+| 1 | 5 poisoned + 5 clean servers, harness runs 2 baseline scanners, first numbers |
 | 2-3 | Metadata check; full corpus with multilingual and encoded cases |
 | 4-5 | Code check; second labeller review |
 | 6 | Change tracking + rug-pull cases |

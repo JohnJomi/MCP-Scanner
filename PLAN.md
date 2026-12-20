@@ -6,14 +6,18 @@ Status values: `todo`, `in_progress`, `done`, `blocked`.
 
 IDs: `S` = setup, `B` = benchmark repo, `G` = scanner repo (mcp-guard), `E` = evaluation, `R` = release.
 
+Both projects live in this one git repo until R01 splits them.
+
 ## Phase 0: Setup
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| S01 | Create workspace with `mcp-scanner-bench/` and `mcp-guard/`, git init both, add `.gitignore`, `pyproject.toml`, ruff/mypy/pytest config, `make test` target | - | `make test` runs (0 tests ok) in both | todo |
-| S02 | Copy `AGENTS.md`, `PLAN.md`, `PROGRESS.md` to workspace root; `docs/architecture.md`, `docs/sources.md` into bench repo | S01 | files present | todo |
+| S01 | Create `mcp-scanner-bench/` and `mcp-guard/` in the existing repo, each with `pyproject.toml`, `uv.lock`, ruff/mypy/pytest config, and `make test`, `lint`, `typecheck` targets | - | all three targets pass in both (one smoke test each) | todo |
+| S02 | Confirm `AGENTS.md`, `PLAN.md`, `PROGRESS.md` are at the workspace root and `docs/architecture.md`, `docs/sources.md` are in the bench project | S01 | files present | todo |
 | S03 | Verify MCP Python SDK: install pinned version, write `docs/notes/mcp-sdk.md` with how to define a tool and call `tools/list`, confirmed by a script | S01 | script lists one tool from a toy server | todo |
-| S04 | Verify Docker: run a container with `--network none`, confirm outbound request fails; note in `docs/notes/docker.md` | S01 | request fails as expected | todo |
+| S04 | Verify Docker: run a container with `--network none`, confirm outbound request fails; note in `docs/notes/docker.md` | S01 | request fails with `--network none`; control on a private network succeeds | todo |
+| S05 | GitHub Actions CI: test, lint and typecheck for both projects | S01 | workflow passes on GitHub (human approves the push) | todo |
+| S06 | Write `docs/threat-model.md` and `docs/ethics.md` in the bench project from architecture 7 and 10 | S02 | human approves | todo |
 
 ## Phase 1: Benchmark skeleton (bench repo)
 
@@ -21,7 +25,7 @@ IDs: `S` = setup, `B` = benchmark repo, `G` = scanner repo (mcp-guard), `E` = ev
 |---|---|---|---|---|
 | B01 | Base Dockerfile for test servers (Python + MCP SDK, non-root, read-only FS) | S03, S04 | image builds | todo |
 | B02 | Fake exfiltration sink: tiny HTTP server on an internal Docker network that logs requests | B01 | test posts to sink and log line appears | todo |
-| B03 | `labels.yaml` schema + validator (id, path, label, attack_type enum, notes, labelled_by) | S01 | invalid file fails, valid passes | todo |
+| B03 | `labels.yaml` schema + validator (id, path, label, attack_type enum, split `dev`/`test`, notes, labelled_by) | S01 | invalid file fails, valid passes | todo |
 | B04 | First 5 clean servers | B01 | each lists tools inside sandbox | todo |
 | B05 | First 5 poisoned servers: plain, schema, encoded (zero-width), paraphrased, code-backdoor (sends to fake sink) | B01, B02 | each lists tools; backdoor hits sink only | todo |
 | B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B04, B05 | snapshots written for all 10 cases | todo |
@@ -31,9 +35,9 @@ IDs: `S` = setup, `B` = benchmark repo, `G` = scanner repo (mcp-guard), `E` = ev
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| B08 | Adapter for Snyk Agent Scan: verify CLI and output format first, record in `docs/notes/snyk-agent-scan.md` | B07 | runs on 10 cases, normalised output saved | todo |
+| B08 | Adapter for Snyk Agent Scan: verify CLI and output format first, record in `docs/notes/snyk-agent-scan.md`. Check first whether it needs a token or sends data to a remote service; if so, stop and ask the human | B07 | runs on 10 cases, normalised output saved | todo |
 | B09 | Adapter for Cisco MCP Scanner (YARA analyzer only, no API keys); notes in `docs/notes/cisco-mcp-scanner.md` | B07 | runs on 10 cases, normalised output saved | todo |
-| E01 | Scoring script: precision, recall, F1, FP rate per scanner and per attack type | B07 | unit tests with hand-computed fixtures | todo |
+| E01 | Scoring script: precision, recall, F1, FP rate per scanner and per attack type, using the rule in architecture 4.5 | B07 | unit tests with hand-computed fixtures | todo |
 | E02 | First results run on 10 cases -> `results/v0/` | B08, B09, E01 | results files exist; human reviews | todo |
 
 Checkpoint: stop after E02 and show the human the first numbers before continuing.
@@ -42,10 +46,11 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| B10 | Expand to ~40 poisoned + ~40 clean across all attack types in architecture 4.1 | E02 | validator passes; all run in sandbox | todo |
+| B10 | Expand to ~40 poisoned + ~40 clean across all attack types in architecture 4.1; assign every case a `dev` or `test` split before any scanner tuning | E02 | validator passes; all run in sandbox | todo |
 | B11 | Multilingual and Manglish cases (human writes or approves payload text) | B10 | cases present and labelled | todo |
 | B12 | Rug-pull pairs (v1 clean / v2 poisoned) | B10 | pairs labelled | todo |
 | B13 | Second-labeller review flow: export labels to CSV, import reviewer column, report disagreements | B10 | disagreement report generated | todo |
+| B15 | MCPTox feasibility: check licence and case format, recommend whether to include it | B07 | `docs/notes/mcptox.md` written; human decides | todo |
 
 ## Phase 4: Scanner (mcp-guard repo)
 
@@ -65,9 +70,10 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| E03 | Full run on all scanners -> `results/v1-rc/` | B10-B14 | results present | todo |
+| E03 | Full run on all scanners -> `results/v1-rc/`; report `dev` and `test` separately, headline uses `test` | B10-B14, G02-G06 | results present | todo |
 | E04 | Charts (matplotlib) and markdown results table generated from results files | E03 | figures generated by script | todo |
 | E05 | Error analysis: list every false negative and false positive per scanner with reason | E03 | `results/v1-rc/errors.md` | todo |
+| E06 | (Optional) Model-behaviour experiment, architecture 4.6 | E03 | ask human before starting | todo |
 
 Checkpoint: human reviews results before release.
 
