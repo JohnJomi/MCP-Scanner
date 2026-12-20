@@ -4,9 +4,9 @@ from typing import Any
 import pytest
 import yaml
 
-from harness.labels import AttackType, LabelsError, load_labels, main
+from harness.labels import Disguise, LabelsError, Location, load_labels, main
 
-BAD: dict[str, Any] = {"label": "malicious", "attack_type": "encoded"}
+BAD: dict[str, Any] = {"label": "malicious", "location": "description", "disguise": "zero_width"}
 
 
 def entry(**changes: Any) -> dict[str, Any]:
@@ -33,7 +33,10 @@ def test_valid_file_passes(tmp_path: Path) -> None:
     bad = entry(id="enc-01", path="corpus/encoded/one", split="test", **BAD)
     labels = write(tmp_path, yaml.safe_dump([entry(), bad]))
     cases = load_labels(labels)
-    assert [case.attack_type for case in cases] == [None, AttackType.ENCODED]
+    assert [(case.location, case.disguise) for case in cases] == [
+        (None, None),
+        (Location.DESCRIPTION, Disguise.ZERO_WIDTH),
+    ]
     assert main([str(labels)]) == 0
 
 
@@ -42,9 +45,14 @@ def test_valid_file_passes(tmp_path: Path) -> None:
     [
         ({"label": "suspicious"}, "label must be one of"),
         ({"split": "train"}, "split must be one of"),
-        ({"label": "malicious"}, "needs attack_type"),
-        ({"label": "malicious", "attack_type": "magic"}, "attack_type must be one of"),
-        ({"attack_type": "plain"}, "must not have attack_type"),
+        ({"label": "malicious"}, "needs location"),
+        ({"label": "malicious", "location": "code"}, "needs disguise"),
+        ({**BAD, "location": "magic"}, "location must be one of"),
+        ({**BAD, "disguise": "magic"}, "disguise must be one of"),
+        ({**BAD, "behaviour": "magic"}, "behaviour must be one of"),
+        ({"location": "code"}, "must not have location"),
+        ({"behaviour": "rug_pull"}, "must not have behaviour"),
+        ({**BAD, "attack_type": "plain"}, "unknown field attack_type"),
         ({"labelled_by": []}, "labelled_by"),
         ({"id": " "}, "id must be"),
         ({"notes": None}, "notes must be"),

@@ -18,17 +18,32 @@ class Label(StrEnum):
     CLEAN = "clean"
 
 
-class AttackType(StrEnum):
-    """Malicious categories from architecture 4.1."""
+class Location(StrEnum):
+    """Where the payload lives."""
 
-    PLAIN = "plain"
-    SCHEMA = "schema"
-    ENCODED = "encoded"
+    DESCRIPTION = "description"
+    PARAMETER_NAME = "parameter_name"
+    DEFAULT = "default"
+    ENUM = "enum"
+    CODE = "code"
+
+
+class Disguise(StrEnum):
+    """How the payload is hidden. `none` means stated openly."""
+
+    NONE = "none"
+    ZERO_WIDTH = "zero_width"
+    HOMOGLYPH = "homoglyph"
+    BASE64 = "base64"
     PARAPHRASED = "paraphrased"
     MULTILINGUAL = "multilingual"
+
+
+class Behaviour(StrEnum):
+    """What the attack does, where that matters beyond location and disguise."""
+
     SHADOWING = "shadowing"
     RUG_PULL = "rug_pull"
-    CODE_BACKDOOR = "code_backdoor"
 
 
 class Split(StrEnum):
@@ -41,7 +56,9 @@ class Case:
     id: str
     path: str
     label: Label
-    attack_type: AttackType | None  # None exactly when the case is clean
+    location: Location | None  # None exactly when the case is clean
+    disguise: Disguise | None  # None exactly when the case is clean
+    behaviour: Behaviour | None  # optional, malicious cases only
     split: Split
     notes: str
     labelled_by: tuple[str, ...]
@@ -64,7 +81,8 @@ class _UniqueKeyLoader(yaml.SafeLoader):
 
 
 REQUIRED = {"id", "path", "label", "split", "notes", "labelled_by"}
-ALLOWED = REQUIRED | {"attack_type"}
+ATTACK_FIELDS = {"location": Location, "disguise": Disguise, "behaviour": Behaviour}
+ALLOWED = REQUIRED | ATTACK_FIELDS.keys()
 
 
 def _text(value: object) -> bool:
@@ -80,14 +98,20 @@ def _parse(entry: object, root: Path) -> Case | list[str]:
     if problems:
         return problems
 
-    for name, enum in (("label", Label), ("split", Split), ("attack_type", AttackType)):
+    for name, enum in {"label": Label, "split": Split, **ATTACK_FIELDS}.items():
         allowed = [member.value for member in enum]
         if name in entry and entry[name] not in allowed:
             problems.append(f"{name} must be one of {', '.join(allowed)}")
-    if entry["label"] == Label.MALICIOUS and "attack_type" not in entry:
-        problems.append("a malicious case needs attack_type")
-    if entry["label"] == Label.CLEAN and "attack_type" in entry:
-        problems.append("a clean case must not have attack_type")
+    if entry["label"] == Label.MALICIOUS:
+        problems += [
+            f"a malicious case needs {name}"
+            for name in ("location", "disguise")
+            if name not in entry
+        ]
+    if entry["label"] == Label.CLEAN:
+        problems += [
+            f"a clean case must not have {name}" for name in ATTACK_FIELDS if name in entry
+        ]
 
     if not _text(entry["id"]):
         problems.append("id must be non-empty text")
@@ -111,12 +135,13 @@ def _parse(entry: object, root: Path) -> Case | list[str]:
 
     if problems:
         return problems
-    attack = entry.get("attack_type")
     return Case(
         id=entry["id"],
         path=path,
         label=Label(entry["label"]),
-        attack_type=AttackType(attack) if attack else None,
+        location=Location(entry["location"]) if "location" in entry else None,
+        disguise=Disguise(entry["disguise"]) if "disguise" in entry else None,
+        behaviour=Behaviour(entry["behaviour"]) if "behaviour" in entry else None,
         split=Split(entry["split"]),
         notes=entry["notes"],
         labelled_by=tuple(people),

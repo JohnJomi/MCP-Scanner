@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — B05b two-field taxonomy (done)
+- What changed: harness/labels.py, tests/test_labels.py, corpus/labels.yaml, docs/architecture.md (sections 1, 4.1, 4.5; human approved), PLAN.md
+- Check run: `pytest` in five parallel parts covering all of `tests/` -> 15 + 5 + 8 + 3 + 32 passed, 0 skipped; `make lint`, `make typecheck` -> exit 0; labels -> 15 cases valid
+- Decisions: attack_type replaced by location + disguise (required when malicious, forbidden when clean) and optional behaviour (shadowing, rug_pull)
+- Mapping of existing cases: plain -> description/none; schema -> parameter_name/none; encoded -> description/zero_width; paraphrased -> description/paraphrased; code_backdoor -> code/none. Folder names are unchanged
+- Open issues: the human should check these mappings along with the other labels
+- Next task: B07
+
 ## 2026-12-20 — B06 snapshot harness (done)
 - What changed: harness/snapshot.py, harness/sanitize.py, tests/test_snapshot.py, `make snapshots`
 - Check run: `make snapshots` -> 15 snapshots written; `pytest` in three parallel parts covering all of `tests/` -> 15 + 13 + 30 passed, 0 skipped; `make lint` and `make typecheck` -> exit 0
