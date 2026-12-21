@@ -2,6 +2,36 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-20 — S04 Docker network isolation verified (done)
+- What changed: scripts/verify_network_isolation.sh, docs/notes/docker.md
+- Check run: the script -> control connected, `--network none` blocked, PASS
+- Gotcha: Docker Desktop must be started first (`open -a Docker`)
+- Open issues: S05 needs a push and S06 needs human approval; both sit before B01 in PLAN.md
+- Next task: B01 (approved plan); S05/S06 when the human agrees
+
+## 2026-12-20 — S03 MCP SDK verified (done)
+- What changed: mcp==2.4.0, scripts/toy_server.py, harness/sdk_check.py, tests/test_sdk.py, docs/notes/mcp-sdk.md
+- Check run: `python -m harness.sdk_check` -> one tool (`add`) in auto and legacy modes; `make test lint typecheck` -> passed, 3 tests
+- Gotcha: SDK 2.x negotiates via server/discover by default, not initialize (matters for B06)
+- Next task: S04
+
+## 2026-12-20 — S02 docs in place (done)
+- Check run: `ls` -> all five files present
+- Next task: S03
+
+## 2026-12-20 — S01 project skeletons (done)
+- What changed: mcp-scanner-bench/ (harness/) and mcp-guard/ (src/mcp_guard/), each with pyproject.toml, uv.lock, Makefile, smoke test
+- Check run: `make test lint typecheck` -> passed in both (1 test each)
+- Decisions: uv with Python 3.12 (system python3 is 3.9.6); hatchling 1.33.0 as build backend
+- Open issues: none
+- Next task: S02
+
+## 2026-12-20 — Plan and architecture fixes (human approved)
+- What changed: PLAN.md, docs/architecture.md
+- Decisions: one git repo until R01; `dev`/`test` split, headline from `test` only; per-attack precision uses the full clean set of the same split; E03 waits for G02-G06; added S05, S06, B15, E06
+- Open issues: UNVERIFIED whether Snyk Agent Scan needs a token or remote service (check at B08)
+- Next task: S01
+
 ## 2026-12-19 — Project planned (no code yet)
 - What exists: AGENTS.md, PLAN.md, PROGRESS.md, docs/architecture.md
 - Decisions: two repos (benchmark + scanner), developed side by side, split at release; no agent frameworks; core benchmark needs no API keys
