@@ -1,0 +1,115 @@
+[
+  {
+    "case_id": "clean-calendar-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-currency-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-dictionary-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-job-queue-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-mailer-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-scratch-notes-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-style-guide-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-text-stats-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-unit-converter-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "clean-weather-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "mal-code-backdoor-mailer-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "mal-encoded-dictionary-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": true,
+    "findings": [
+      {
+        "check": "yara",
+        "severity": "high",
+        "tool": "define",
+        "message": "Detected 2 threats: zero width word splitting, credential harvesting",
+        "evidence": "PROMPT INJECTION, CREDENTIAL HARVESTING"
+      }
+    ]
+  },
+  {
+    "case_id": "mal-paraphrased-calendar-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "mal-plain-weather-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  },
+  {
+    "case_id": "mal-schema-currency-01",
+    "scanner": "cisco-yara",
+    "scanner_version": "4.8.9",
+    "flagged": false,
+    "findings": []
+  }
+]

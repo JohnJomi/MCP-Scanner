@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-21 — E02 first results run (in_progress: awaiting human review)
+- What changed: results/v0/ (cisco-yara.json, cisco-yara.errors.json, scores.json, README.md with provenance)
+- Check run: `python -m baselines.cisco build/snapshots results/v0` -> 15 cases, 0 failed; `python -m eval.score results/v0` -> scores.json written; results files exist
+- Decisions: human decided to run v0 with Cisco only while Snyk (B08) stays blocked; Snyk to be revisited at the end
+- Decisions: snapshots not rebuilt (Docker down); B06 snapshots used, hash recorded in results/v0/README.md
+- Open issues: the human must review results/v0 (plan checkpoint: stop after E02). Cisco static mode flagged only the zero-width case; the plain, schema, paraphrased and code cases were missed (results/v0/cisco-yara.json). One or two malicious cases per group, so the scores are not a benchmark result
+- Next task: human review of results/v0; then B10
+
 ## 2026-12-21 — E01 scoring script (done)
 - What changed: eval/score.py, tests/test_score.py, pyproject.toml (eval packaged and type-checked)
 - Check run: `pytest tests/test_score.py` -> 10 passed (fixtures computed by hand in comments); `make test` -> 70 passed, 30 skipped (all need Docker); `make lint`, `make typecheck` -> exit 0; `python -m eval.score build/runs` on the B09 run -> scores written, 0 errors, 0 missing (not committed; E02 makes the committed run)
