@@ -39,7 +39,7 @@ Both projects live in this one git repo until R01 splits them.
 | B08 | Adapter for Snyk Agent Scan: verify CLI and output format first, record in `docs/notes/snyk-agent-scan.md`. Check first whether it needs a token or sends data to a remote service; if so, stop and ask the human | B07 | runs on 10 cases, normalised output saved | blocked |
 | B09 | Adapter for Cisco MCP Scanner (YARA analyzer only, no API keys); notes in `docs/notes/cisco-mcp-scanner.md` | B07 | runs on 10 cases, normalised output saved | done |
 | E01 | Scoring script: precision, recall, F1, FP rate per scanner and per location and disguise, using the rule in architecture 4.5 | B07 | unit tests with hand-computed fixtures | done |
-| E02 | First results run on 10 cases -> `results/v0/` | B08, B09, E01 | results files exist; human reviews | todo |
+| E02 | First results run on 10 cases -> `results/v0/` (Cisco only: human decided 2026-12-21 to run without Snyk while B08 is blocked) | B08, B09, E01 | results files exist; human reviews | in_progress |
 
 Checkpoint: stop after E02 and show the human the first numbers before continuing.
 
