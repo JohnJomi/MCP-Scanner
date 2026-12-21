@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-21 — B09 Cisco MCP Scanner adapter (done)
+- What changed: baselines/cisco.py, baselines/requirements/cisco.txt, tests/test_cisco.py, docs/notes/cisco-mcp-scanner.md, Makefile (`cisco-env`, `cisco`), pyproject.toml (baselines packaged and type-checked)
+- Check run: `make cisco` on the 15 B06 snapshots -> 15 scanned, 0 errors, output in build/runs/ (not committed); `make test` -> 60 passed, 30 skipped (all 30 need Docker, which was not running); `make lint`, `make typecheck` -> exit 0
+- Decisions: Cisco runs in its own environment (build/tools/cisco), pinned with hashes, not as a bench dependency; adapter uses `static` mode with `--analyzers yara` on snapshot.json, so no case code runs and no key is needed; flagged = scanner's own is_safe; INFO/UNKNOWN severities map to low
+- Decisions: snapshots were not rebuilt (Docker down); only labels.yaml changed since B06, and case ids match
+- Open issues: static mode does not scan server instructions or source code; B10 cases that use instructions will not be seen by this adapter. Snyk (B08) stays blocked by human decision, to revisit at the end
+- Next task: E01
+
 ## 2026-12-20 — B08 Snyk Agent Scan (blocked)
 - What changed: docs/notes/snyk-agent-scan.md
 - Check run: none; the package was read, not installed or run
