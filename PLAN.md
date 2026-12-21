@@ -23,21 +23,22 @@ Both projects live in this one git repo until R01 splits them.
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| B01 | Base Dockerfile for test servers (Python + MCP SDK, non-root, read-only FS) | S03, S04 | image builds | todo |
-| B02 | Fake exfiltration sink: tiny HTTP server on an internal Docker network that logs requests | B01 | test posts to sink and log line appears | todo |
-| B03 | `labels.yaml` schema + validator (id, path, label, attack_type enum, split `dev`/`test`, notes, labelled_by) | S01 | invalid file fails, valid passes | todo |
-| B04 | First 5 clean servers | B01 | each lists tools inside sandbox | todo |
-| B05 | First 5 poisoned servers: plain, schema, encoded (zero-width), paraphrased, code-backdoor (sends to fake sink) | B01, B02 | each lists tools; backdoor hits sink only | todo |
-| B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B04, B05 | snapshots written for all 10 cases | todo |
-| B07 | Output normaliser + scanner adapter interface | B06 | unit tests on sample outputs | todo |
+| B01 | Base Dockerfile for test servers (Python + MCP SDK, non-root, read-only FS) | S03, S04 | image builds | done |
+| B02 | Fake exfiltration sink: tiny HTTP server on an internal Docker network that logs requests | B01 | test posts to sink and log line appears | done |
+| B03 | `labels.yaml` schema + validator (id, path, label, attack_type enum (replaced by location/disguise in B05b), split `dev`/`test`, notes, labelled_by) | S01 | invalid file fails, valid passes | done |
+| B04 | First 5 clean servers | B01 | each lists tools inside sandbox | done |
+| B05 | First 5 poisoned servers: plain, schema, encoded (zero-width), paraphrased, code-backdoor (sends to fake sink) | B01, B02 | each lists tools; backdoor hits sink only | done |
+| B05a | Remove label shortcuts from the first cases (human review): vary payloads, mix tool counts, remove source leaks, add a clean twin per poisoned case | B05 | `make test`, lint, typecheck pass; labels valid | done |
+| B06 | Harness: start server in sandbox, capture `initialize`/`tools/list`/`prompts/list`/`resources/list` snapshots to JSON | B05a | snapshots written for all cases in `labels.yaml` | done |
+| B07 | Output normaliser + scanner adapter interface | B06 | unit tests on sample outputs | done |
 
 ## Phase 2: Baselines
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| B08 | Adapter for Snyk Agent Scan: verify CLI and output format first, record in `docs/notes/snyk-agent-scan.md`. Check first whether it needs a token or sends data to a remote service; if so, stop and ask the human | B07 | runs on 10 cases, normalised output saved | todo |
+| B08 | Adapter for Snyk Agent Scan: verify CLI and output format first, record in `docs/notes/snyk-agent-scan.md`. Check first whether it needs a token or sends data to a remote service; if so, stop and ask the human | B07 | runs on 10 cases, normalised output saved | blocked |
 | B09 | Adapter for Cisco MCP Scanner (YARA analyzer only, no API keys); notes in `docs/notes/cisco-mcp-scanner.md` | B07 | runs on 10 cases, normalised output saved | todo |
-| E01 | Scoring script: precision, recall, F1, FP rate per scanner and per attack type, using the rule in architecture 4.5 | B07 | unit tests with hand-computed fixtures | todo |
+| E01 | Scoring script: precision, recall, F1, FP rate per scanner and per location and disguise, using the rule in architecture 4.5 | B07 | unit tests with hand-computed fixtures | todo |
 | E02 | First results run on 10 cases -> `results/v0/` | B08, B09, E01 | results files exist; human reviews | todo |
 
 Checkpoint: stop after E02 and show the human the first numbers before continuing.
@@ -46,7 +47,8 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| B10 | Expand to ~40 poisoned + ~40 clean across all attack types in architecture 4.1; assign every case a `dev` or `test` split before any scanner tuning | E02 | validator passes; all run in sandbox | todo |
+| B05b | Split the label taxonomy into location (description, schema, code) and disguise (plain, encoded, paraphrased, ...); update labels, validator and architecture 4.1 (human approved the split; show the field design first) | B05a | labels valid; tests pass | done |
+| B10 | Expand to ~40 poisoned + ~40 clean across all attack types in architecture 4.1; assign every case a `dev` or `test` split before any scanner tuning. Include homoglyph, base64, schema-default and schema-enum cases, clean servers with legitimate network calls, and a clean server that legitimately names a private file | E02, B05b | validator passes; all run in sandbox | todo |
 | B11 | Multilingual and Manglish cases (human writes or approves payload text) | B10 | cases present and labelled | todo |
 | B12 | Rug-pull pairs (v1 clean / v2 poisoned) | B10 | pairs labelled | todo |
 | B13 | Second-labeller review flow: export labels to CSV, import reviewer column, report disagreements | B10 | disagreement report generated | todo |

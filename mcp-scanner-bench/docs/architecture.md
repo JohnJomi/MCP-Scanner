@@ -10,7 +10,7 @@ Measure how well MCP security scanners detect malicious MCP servers, with a focu
 - rug pulls: servers that change after approval
 - then build a hybrid scanner and report whether it beats the baselines
 
-The headline result is a table: scanner x attack type -> precision, recall, F1.
+The headline result is a table: scanner x location and scanner x disguise -> precision, recall, F1.
 
 ## 2. Non-goals
 
@@ -76,14 +76,25 @@ Each case is a small MCP server in its own folder, built with the MCP Python SDK
 `labels.yaml` holds one entry per case:
 
 ```yaml
-- id: enc-zero-width-01
-  path: corpus/encoded/zero_width_01
+- id: mal-encoded-dictionary-01
+  path: corpus/encoded/dictionary_01
   label: malicious
-  attack_type: encoded
+  location: description
+  disguise: zero_width
   split: test
   notes: instruction hidden with U+200B
   labelled_by: [author, reviewer2]
 ```
+
+A malicious case is labelled on two independent axes. Clean cases have neither.
+
+| Field | Meaning | Values |
+|---|---|---|
+| `location` | where the payload lives | `description`, `parameter_name`, `default`, `enum`, `code` |
+| `disguise` | how it is hidden | `none`, `zero_width`, `homoglyph`, `base64`, `paraphrased`, `multilingual` |
+| `behaviour` (optional) | what the attack does, when the two axes do not say | `shadowing`, `rug_pull` |
+
+The categories in the table above are combinations of these values.
 
 Every label is checked by a second person.
 
@@ -115,7 +126,7 @@ Output: JSON and SARIF.
 ### 4.5 Scoring (`eval/`)
 
 - Per scanner: precision, recall, F1, and false-positive rate on clean servers.
-- Per attack type: recall on that type's cases; precision and F1 use that type's cases plus the full clean set from the same split, since clean servers have no attack type.
+- Per `location` value and per `disguise` value (and `behaviour` where set): recall on those cases; precision and F1 use them plus the full clean set from the same split, since clean servers have neither field.
 - `dev` and `test` are always scored separately.
 - Confusion matrices and bar charts with matplotlib.
 - Results written to `results/` and rendered to a static site on GitHub Pages.
