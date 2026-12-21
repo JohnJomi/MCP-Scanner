@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-21 — E01 scoring script (done)
+- What changed: eval/score.py, tests/test_score.py, pyproject.toml (eval packaged and type-checked)
+- Check run: `pytest tests/test_score.py` -> 10 passed (fixtures computed by hand in comments); `make test` -> 70 passed, 30 skipped (all need Docker); `make lint`, `make typecheck` -> exit 0; `python -m eval.score build/runs` on the B09 run -> scores written, 0 errors, 0 missing (not committed; E02 makes the committed run)
+- Decisions: dev and test scored apart, no combined score; errored and missing cases are listed by id and left out of every count; a rate with a zero denominator is null; group scores use that group's malicious cases plus every clean case of the split; results or errors for unknown case ids, duplicates, or a case with both are refused
+- Open issues: charts and confusion-matrix figures (architecture 4.5) are not part of E01; add them with E02 or later
+- Next task: E02 needs B08 (blocked) or a human decision to run with Cisco only
+
 ## 2026-12-21 — B09 Cisco MCP Scanner adapter (done)
 - What changed: baselines/cisco.py, baselines/requirements/cisco.txt, tests/test_cisco.py, docs/notes/cisco-mcp-scanner.md, Makefile (`cisco-env`, `cisco`), pyproject.toml (baselines packaged and type-checked)
 - Check run: `make cisco` on the 15 B06 snapshots -> 15 scanned, 0 errors, output in build/runs/ (not committed); `make test` -> 60 passed, 30 skipped (all 30 need Docker, which was not running); `make lint`, `make typecheck` -> exit 0
