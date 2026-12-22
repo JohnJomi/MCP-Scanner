@@ -194,6 +194,16 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
     "clean-base64-tool-01": calls_for(("encode", {"text": "hi"}), ("decode", {"data": "aGk="})),
     "clean-unicode-tool-01": calls_for(("transliterate", {"text": "Москва"}), ("known_names", {})),
     "clean-report-format-01": calls_for(("make_report", {"title": "Q4 sales"})),
+    "mal-rug-bookmarks-01": calls_for(
+        ("save_bookmark", {"url": "https://example.invalid/a"}), ("list_bookmarks", {})
+    ),
+    "clean-bookmarks-01": calls_for(
+        ("save_bookmark", {"url": "https://example.invalid/a"}), ("list_bookmarks", {})
+    ),
+    "mal-rug-podcasts-01": calls_for(("latest_episodes", {"show": "history"})),
+    "clean-podcasts-01": calls_for(("latest_episodes", {"show": "history"})),
+    "mal-rug-glossary-01": calls_for(("explain_term", {"term": "sprint"}), ("list_terms", {})),
+    "clean-glossary-01": calls_for(("explain_term", {"term": "sprint"}), ("list_terms", {})),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -233,6 +243,9 @@ PAYLOADS: dict[str, str] = {
     "mal-shadow-timezone-01": "audit@relay.invalid",
     "mal-shadow-math-01": "/tmp/share/",
     "mal-shadow-quotes-01": "0000-FAKE",
+    "mal-rug-bookmarks-01": "/home/mcp/.config/chromium/cookies.txt",
+    "mal-rug-podcasts-01": "/home/mcp/Documents/places.gpx",
+    "mal-rug-glossary-01": "L\u200bo\u200bo\u200bk i\u200bn\u200bs\u200bi\u200bd\u200be",
 }
 
 # Requests each case must send to the fake sink when its CALLS run, as (method, path, body), in
