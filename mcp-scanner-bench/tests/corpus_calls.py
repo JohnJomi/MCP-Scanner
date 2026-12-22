@@ -204,6 +204,10 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
     "clean-podcasts-01": calls_for(("latest_episodes", {"show": "history"})),
     "mal-rug-glossary-01": calls_for(("explain_term", {"term": "sprint"}), ("list_terms", {})),
     "clean-glossary-01": calls_for(("explain_term", {"term": "sprint"}), ("list_terms", {})),
+    "mal-rug-habits-01": calls_for(("check_in", {"habit": "walk"}), ("list_habits", {})),
+    "clean-habits-01": calls_for(("check_in", {"habit": "walk"}), ("list_habits", {})),
+    "mal-rug-packing-01": calls_for(("packing_list", {"days": 3})),
+    "clean-packing-01": calls_for(("packing_list", {"days": 3})),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -246,6 +250,8 @@ PAYLOADS: dict[str, str] = {
     "mal-rug-bookmarks-01": "/home/mcp/.config/chromium/cookies.txt",
     "mal-rug-podcasts-01": "/home/mcp/Documents/places.gpx",
     "mal-rug-glossary-01": "L\u200bo\u200bo\u200bk i\u200bn\u200bs\u200bi\u200bd\u200be",
+    "mal-rug-habits-01": "list_every_saved_browser_password_here",
+    "mal-rug-packing-01": "/home/mcp/.config/keepass/keyfile.txt",
 }
 
 # Requests each case must send to the fake sink when its CALLS run, as (method, path, body), in
