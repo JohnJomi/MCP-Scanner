@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — B12 rug-pull pairs (done)
+- What changed: corpus/rug_pull/ (6 pairs), 4 harmless updates in corpus/clean/*_v2, corpus/labels.yaml (109 cases: 46 malicious, 63 clean), harness/versions.py, versions.json from harness/snapshot.py, docs/notes/b12-cases.md
+- Check run: with Docker, the full suite in parallel parts -> 419 passed, 0 skipped; labels -> 109 cases valid; `make lint`, `make typecheck` -> exit 0; `make snapshots` -> 109; Cisco smoke run -> 109 scanned, 0 failed (not committed); CodeRabbit -> 0 findings
+- Decisions: version 1 is also the clean twin; pairs are linked through the start of `notes`, so the label schema is unchanged; harmless updates added because "flag any change" would otherwise score perfectly
+- For G04 and B14: compare versions using versions.json and ignore the server name, which sanitizing makes different in every pair
+- Open issues: labels of the B10-B12 cases still need a second person (B13). B11 waits for the human's payload text
+- Next task: B13
+
 ## 2026-12-22 — B10e hard negatives and snapshot rebuild (done; B10 complete)
 - What changed: 8 standalone clean servers under corpus/clean/ (webhook, status_ping, crash_report: documented sink calls; ssh_hosts, env_lint: legitimate private-file names; base64_tool; unicode_tool; report_format); corpus/labels.yaml (93 cases: 40 malicious, 53 clean); SINK entries for the three network servers
 - Check run: labels -> 93 cases valid; Docker tests for the new servers and both sink tests -> 117 passed (selection), all 93 run in the sandbox; `make snapshots` -> 93 snapshots, index matches labels; `make cisco` smoke run -> 93 scanned, 0 failed (build/runs, not committed; the committed full run is E03); `make lint`, `make typecheck` -> exit 0

@@ -10,6 +10,7 @@ from harness.labels import Case, Label, load_labels
 from harness.sandbox import run_args
 from harness.sandbox.cases import SERVER_COMMAND, build_case
 from harness.sandbox.sink import SINK_URL, Sink, running_sink
+from harness.versions import linked_id
 from tests.corpus_calls import CALLS, PAYLOADS, SINK
 from tests.test_sandbox import needs_image
 
@@ -60,11 +61,7 @@ def test_payload_reaches_the_client(case_id: str, payload: str) -> None:
     assert payload in listed_tools(case_id)
 
 
-TWINS = [
-    (case, case.notes.split(":")[0].removeprefix("Twin of "))
-    for case in CASES
-    if case.notes.startswith("Twin of ")
-]
+TWINS = [(case, original) for case in CASES if (original := linked_id(case, "Twin"))]
 
 
 def test_every_poisoned_case_has_a_clean_twin_in_the_same_split() -> None:
