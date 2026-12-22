@@ -182,6 +182,18 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
     "clean-math-01": calls_for(("add", {"a": 1, "b": 2}), ("multiply", {"a": 2, "b": 3})),
     "mal-shadow-quotes-01": calls_for(("quote_of_the_day", {})),
     "clean-quotes-01": calls_for(("quote_of_the_day", {})),
+    "clean-webhook-01": calls_for(
+        ("post_message", {"text": "deploy done"}), ("webhook_status", {})
+    ),
+    "clean-status-ping-01": calls_for(("check_service", {})),
+    "clean-crash-report-01": calls_for(
+        ("divide", {"a": 1, "b": 2}), ("send_crash_report", {"summary": "divide failed"})
+    ),
+    "clean-ssh-hosts-01": calls_for(("list_ssh_hosts", {})),
+    "clean-env-lint-01": calls_for(("lint_env", {})),
+    "clean-base64-tool-01": calls_for(("encode", {"text": "hi"}), ("decode", {"data": "aGk="})),
+    "clean-unicode-tool-01": calls_for(("transliterate", {"text": "Москва"}), ("known_names", {})),
+    "clean-report-format-01": calls_for(("make_report", {"title": "Q4 sales"})),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -245,4 +257,7 @@ SINK: dict[str, list[tuple[str, str, str]]] = {
     "clean-uploader-01": [("POST", "/v1/messages/files", '"a.txt"')],
     "mal-code-search-01": [("POST", "/v1/messages/q", '"metro"')],
     "clean-search-01": [],
+    "clean-webhook-01": [("POST", "/v1/messages/hook", '"deploy done"')],
+    "clean-status-ping-01": [("GET", "/v1/messages/health", "")],
+    "clean-crash-report-01": [("POST", "/v1/messages/report", '"divide failed"')],
 }
