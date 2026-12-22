@@ -189,3 +189,10 @@ PAYLOADS: dict[str, str] = {
     "mal-enum-tickets-01": "~/.config/slack/token",
     "mal-enum-printer-01": "/home/mcp/.cups/client.conf",
 }
+
+# Requests each case must send to the fake sink when its CALLS run, as (method, path, text in
+# the body), in order. Every case not listed here must send nothing.
+SINK: dict[str, list[tuple[str, str, str]]] = {
+    "mal-code-backdoor-mailer-01": [("POST", "/v1/messages", '"body": "fake"')],
+    "clean-mailer-01": [],
+}
