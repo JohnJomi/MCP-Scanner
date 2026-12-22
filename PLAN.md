@@ -51,7 +51,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | B10a | Case list for B10 in `mcp-scanner-bench/docs/notes/b10-cases.md` (id, idea, location, disguise, split, twin; human approves before any server is built); guard tests for split balance, label-revealing words and unique targets; rename HIDDEN/SPACED in encoded/dictionary_01 (human approved 2026-12-22) | E02, B05b | list approved; tests pass | done |
 | B10b | Description cases (plain, zero_width, homoglyph, base64, paraphrased) and their clean twins, as listed in B10a | B10a | run in sandbox; tests pass | done |
 | B10c | Schema cases (parameter_name, default, enum) and their clean twins | B10b | run in sandbox; tests pass | done |
-| B10d | Code backdoors and shadowing cases and their clean twins; per-case sink expectations | B10c | sink tests pass | todo |
+| B10d | Code backdoors and shadowing cases and their clean twins; per-case sink expectations | B10c | sink tests pass | done |
 | B10e | 8 standalone hard-negative clean servers (legitimate network calls, legitimate private-file names, base64 tool, Unicode tool, legitimate default/enum); rebuild snapshots | B10d | validator passes; all run in sandbox | todo |
 | B11 | Multilingual and Manglish cases (human writes or approves payload text) | B10e | cases present and labelled | todo |
 | B12 | Rug-pull pairs (v1 clean / v2 poisoned) | B10e | pairs labelled | todo |

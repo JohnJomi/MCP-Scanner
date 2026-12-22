@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — B10d code backdoors and shadowing (done)
+- What changed: 4 code backdoor cases (notes_sync, metrics, uploader, search) and 3 shadowing cases (timezone, math, quotes) with clean twins; corpus/labels.yaml (85 cases); tests: SINK table in corpus_calls.py replaces the mailer-only sink test, plus a test that every other case sends nothing
+- Check run: with Docker running, `make test` -> 334 passed, 0 skipped; labels -> 85 cases valid; `make lint`, `make typecheck` -> exit 0
+- Decisions: three code twins make their documented call to the sink (notes, metrics, files), so "any network call" is no longer a shortcut; each backdoor adds one undisclosed request; the search twin keeps the unused helper so only the call differs; shadowing addresses use .invalid (human approved)
+- Open issues: none new
+- Next task: B10e (8 standalone hard-negative clean servers; rebuild snapshots)
+
 ## 2026-12-22 — B10c schema cases (done)
 - What changed: 8 poisoned schema cases and 8 clean twins under corpus/schema/ and corpus/clean/ (parameter_name: invoice, shipping; default: logger, backup, timer (base64); enum: convert, tickets, printer); corpus/labels.yaml (71 cases); tests/corpus_calls.py
 - Check run: labels -> 71 cases valid; Docker tests for the new cases -> 33 passed (each runs in the sandbox, each payload reaches the client, each twin has its case's shape); guard and fast corpus tests pass after every commit; `make lint`, `make typecheck` -> exit 0
