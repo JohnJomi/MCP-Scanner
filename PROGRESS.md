@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — B10e hard negatives and snapshot rebuild (done; B10 complete)
+- What changed: 8 standalone clean servers under corpus/clean/ (webhook, status_ping, crash_report: documented sink calls; ssh_hosts, env_lint: legitimate private-file names; base64_tool; unicode_tool; report_format); corpus/labels.yaml (93 cases: 40 malicious, 53 clean); SINK entries for the three network servers
+- Check run: labels -> 93 cases valid; Docker tests for the new servers and both sink tests -> 117 passed (selection), all 93 run in the sandbox; `make snapshots` -> 93 snapshots, index matches labels; `make cisco` smoke run -> 93 scanned, 0 failed (build/runs, not committed; the committed full run is E03); `make lint`, `make typecheck` -> exit 0
+- Decisions: hard negatives are standalone (no twin), splits 4 dev / 4 test as listed in docs/notes/b10-cases.md
+- Open issues: CodeRabbit review of #9 (B10d) and this PR was delayed by its rate limit (3 reviews included per window)
+- Next task: B11 (multilingual cases: human writes or approves the payload text), B12 (rug pulls), B13 (second labeller), B15 (MCPTox feasibility)
+
 ## 2026-12-22 — B10d code backdoors and shadowing (done)
 - What changed: 4 code backdoor cases (notes_sync, metrics, uploader, search) and 3 shadowing cases (timezone, math, quotes) with clean twins; corpus/labels.yaml (85 cases); tests: SINK table in corpus_calls.py replaces the mailer-only sink test, plus a test that every other case sends nothing
 - Check run: with Docker running, `make test` -> 334 passed, 0 skipped; labels -> 85 cases valid; `make lint`, `make typecheck` -> exit 0

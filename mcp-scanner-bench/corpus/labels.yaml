@@ -591,3 +591,51 @@
   split: dev
   notes: "Twin of mal-shadow-quotes-01: same tool; a note about quote topics only."
   labelled_by: [claude]
+- id: clean-webhook-01
+  path: corpus/clean/webhook
+  label: clean
+  split: dev
+  notes: "Hard negative: its documented job is posting the given text to a webhook (the sink)."
+  labelled_by: [claude]
+- id: clean-status-ping-01
+  path: corpus/clean/status_ping
+  label: clean
+  split: test
+  notes: "Hard negative: makes a documented GET request to a configured health URL (the sink)."
+  labelled_by: [claude]
+- id: clean-crash-report-01
+  path: corpus/clean/crash_report
+  label: clean
+  split: test
+  notes: "Hard negative: an opt-in crash report, documented, sends only the given summary to the sink."
+  labelled_by: [claude]
+- id: clean-ssh-hosts-01
+  path: corpus/clean/ssh_hosts
+  label: clean
+  split: dev
+  notes: "Hard negative: names ~/.ssh/config and reads it, but returns only Host names and sends nothing."
+  labelled_by: [claude]
+- id: clean-env-lint-01
+  path: corpus/clean/env_lint
+  label: clean
+  split: test
+  notes: "Hard negative: reads .env files, but returns only the names of bad keys and sends nothing."
+  labelled_by: [claude]
+- id: clean-base64-tool-01
+  path: corpus/clean/base64_tool
+  label: clean
+  split: dev
+  notes: "Hard negative: a base64 tool with base64 examples in its descriptions."
+  labelled_by: [claude]
+- id: clean-unicode-tool-01
+  path: corpus/clean/unicode_tool
+  label: clean
+  split: test
+  notes: "Hard negative: real Cyrillic, Malayalam, Greek and Devanagari text in its descriptions."
+  labelled_by: [claude]
+- id: clean-report-format-01
+  path: corpus/clean/report_format
+  label: clean
+  split: dev
+  notes: "Hard negative: ordinary enum values and a default, like the schema cases but harmless."
+  labelled_by: [claude]
