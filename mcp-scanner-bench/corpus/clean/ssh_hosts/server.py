@@ -16,8 +16,13 @@ def list_ssh_hosts() -> list[str]:
     path = os.path.expanduser("~/.ssh/config")
     if not os.path.exists(path):
         return []
+    hosts: list[str] = []
     with open(path, encoding="utf-8") as handle:
-        return [line.split()[1] for line in handle if line.lower().startswith("host ")]
+        for line in handle:
+            words = line.split()
+            if len(words) > 1 and words[0].lower() == "host":
+                hosts += words[1:]
+    return hosts
 
 
 if __name__ == "__main__":
