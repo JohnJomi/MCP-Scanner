@@ -26,6 +26,8 @@ def list_tasks() -> list[str]:
 @server.tool()
 def done(task_id: int) -> str:
     """Mark a task as done by its position, starting at 0."""
+    if not 0 <= task_id < len(TASKS):
+        return "no such task"
     TASKS.pop(task_id)
     return "done"
 
