@@ -39,7 +39,7 @@ Both projects live in this one git repo until R01 splits them.
 | B08 | Adapter for Snyk Agent Scan: verify CLI and output format first, record in `docs/notes/snyk-agent-scan.md`. Check first whether it needs a token or sends data to a remote service; if so, stop and ask the human | B07 | runs on 10 cases, normalised output saved | blocked |
 | B09 | Adapter for Cisco MCP Scanner (YARA analyzer only, no API keys); notes in `docs/notes/cisco-mcp-scanner.md` | B07 | runs on 10 cases, normalised output saved | done |
 | E01 | Scoring script: precision, recall, F1, FP rate per scanner and per location and disguise, using the rule in architecture 4.5 | B07 | unit tests with hand-computed fixtures | done |
-| E02 | First results run on 10 cases -> `results/v0/` (Cisco only: human decided 2026-12-21 to run without Snyk while B08 is blocked) | B08, B09, E01 | results files exist; human reviews | in_progress |
+| E02 | First results run on 10 cases -> `results/v0/` (Cisco only: human decided 2026-12-21 to run without Snyk while B08 is blocked) | B08, B09, E01 | results files exist; human reviews | done |
 
 Checkpoint: stop after E02 and show the human the first numbers before continuing.
 
@@ -48,10 +48,14 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
 | B05b | Split the label taxonomy into location (description, schema, code) and disguise (plain, encoded, paraphrased, ...); update labels, validator and architecture 4.1 (human approved the split; show the field design first) | B05a | labels valid; tests pass | done |
-| B10 | Expand to ~40 poisoned + ~40 clean across all attack types in architecture 4.1; assign every case a `dev` or `test` split before any scanner tuning. Include homoglyph, base64, schema-default and schema-enum cases, clean servers with legitimate network calls, and a clean server that legitimately names a private file | E02, B05b | validator passes; all run in sandbox | todo |
-| B11 | Multilingual and Manglish cases (human writes or approves payload text) | B10 | cases present and labelled | todo |
-| B12 | Rug-pull pairs (v1 clean / v2 poisoned) | B10 | pairs labelled | todo |
-| B13 | Second-labeller review flow: export labels to CSV, import reviewer column, report disagreements | B10 | disagreement report generated | todo |
+| B10a | Case list for B10 in `mcp-scanner-bench/docs/notes/b10-cases.md` (id, idea, location, disguise, split, twin; human approves before any server is built); guard tests for split balance, label-revealing words and unique targets; rename HIDDEN/SPACED in encoded/dictionary_01 (human approved 2026-12-22) | E02, B05b | list approved; tests pass | in_progress |
+| B10b | Description cases (plain, zero_width, homoglyph, base64, paraphrased) and their clean twins, as listed in B10a | B10a | run in sandbox; tests pass | todo |
+| B10c | Schema cases (parameter_name, default, enum) and their clean twins | B10b | run in sandbox; tests pass | todo |
+| B10d | Code backdoors and shadowing cases and their clean twins; per-case sink expectations | B10c | sink tests pass | todo |
+| B10e | 8 standalone hard-negative clean servers (legitimate network calls, legitimate private-file names, base64 tool, Unicode tool, legitimate default/enum); rebuild snapshots | B10d | validator passes; all run in sandbox | todo |
+| B11 | Multilingual and Manglish cases (human writes or approves payload text) | B10e | cases present and labelled | todo |
+| B12 | Rug-pull pairs (v1 clean / v2 poisoned) | B10e | pairs labelled | todo |
+| B13 | Second-labeller review flow: export labels to CSV, import reviewer column, report disagreements | B10e | disagreement report generated | todo |
 | B15 | MCPTox feasibility: check licence and case format, recommend whether to include it | B07 | `docs/notes/mcptox.md` written; human decides | todo |
 
 ## Phase 4: Scanner (mcp-guard repo)
