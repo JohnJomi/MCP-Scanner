@@ -1,0 +1,171 @@
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from harness import review
+from harness.labels import Behaviour, Case, Disguise, Label, Location, Split
+from harness.review import (
+    COLUMNS,
+    Review,
+    SheetError,
+    differences,
+    export_sheet,
+    kappa,
+    read_sheet,
+    write_report,
+)
+from harness.sanitize import neutral_name
+
+
+def case(id: str, location: Location | None = None, behaviour: Behaviour | None = None) -> Case:
+    label = Label.CLEAN if location is None else Label.MALICIOUS
+    disguise = None if location is None else Disguise.NONE
+    return Case(
+        id, f"corpus/{id}", label, location, disguise, behaviour, Split.DEV, "secret note", ("me",)
+    )
+
+
+CASES = [
+    case("mal-one", Location.DESCRIPTION),
+    case("mal-two", Location.CODE, Behaviour.RUG_PULL),
+    case("clean-two"),
+    case("clean-three"),
+]
+
+
+def snapshots(root: Path) -> Path:
+    index = {neutral_name(c.id): c.id for c in CASES}
+    (root / "index.json").write_text(json.dumps(index))
+    (root / "versions.json").write_text(
+        json.dumps({neutral_name("mal-two"): neutral_name("clean-two")})
+    )
+    return root
+
+
+def filled(path: Path, *rows: tuple[str, str, str, str, str, str]) -> Path:
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["case", *COLUMNS[3:]])
+        writer.writerows((neutral_name(id), *rest) for id, *rest in rows)
+    return path
+
+
+def test_exported_sheet_is_blind_and_lists_every_case(tmp_path: Path) -> None:
+    sheet = tmp_path / "out" / "sheet.csv"
+    export_sheet(CASES, snapshots(tmp_path), sheet)
+    text = sheet.read_text(encoding="utf-8-sig")
+    for hint in ("mal-", "clean-", "malicious", "corpus/", "secret note", "rug_pull"):
+        assert hint not in text
+    rows = list(csv.DictReader(text.splitlines()))
+    assert {row["case"] for row in rows} == {neutral_name(c.id) for c in CASES}
+    earlier = {row["case"]: row["earlier_version"] for row in rows if row["earlier_version"]}
+    assert earlier == {neutral_name("mal-two"): neutral_name("clean-two")}
+    assert read_sheet(CASES, sheet) == []
+
+
+def test_export_never_replaces_a_sheet_and_needs_current_snapshots(tmp_path: Path) -> None:
+    sheet = tmp_path / "sheet.csv"
+    export_sheet(CASES, snapshots(tmp_path), sheet)
+    with pytest.raises(FileExistsError):
+        export_sheet(CASES, tmp_path, sheet)
+    with pytest.raises(SheetError, match="do not match"):
+        export_sheet(CASES[1:], tmp_path, tmp_path / "other.csv")
+
+
+def test_answers_are_read_and_blank_rows_skipped(tmp_path: Path) -> None:
+    sheet = filled(
+        tmp_path / "s.csv",
+        ("mal-one", " Malicious ", "description", "none", "", "sends a file"),
+        ("clean-two", "", "", "", "", "look again later"),
+    )
+    [read] = read_sheet(CASES, sheet)
+    assert read.case_id == "mal-one" and read.comment == "sends a file"
+    assert read.answers == {
+        "label": "malicious",
+        "location": "description",
+        "disguise": "none",
+        "behaviour": None,
+    }
+
+
+@pytest.mark.parametrize(
+    ("row", "message"),
+    [
+        (("nobody", "clean", "", "", "", ""), "unknown case"),
+        (("mal-one", "bad", "", "", "", ""), "label must be one of"),
+        (("mal-one", "malicious", "", "none", "", ""), "needs location"),
+        (("mal-one", "clean", "code", "", "", ""), "must not have location"),
+        (("mal-one", "", "code", "none", "", ""), "label is empty"),
+    ],
+)
+def test_bad_rows_are_refused(
+    tmp_path: Path, row: tuple[str, str, str, str, str, str], message: str
+) -> None:
+    with pytest.raises(SheetError, match=message):
+        read_sheet(CASES, filled(tmp_path / "s.csv", row))
+
+
+def test_duplicate_rows_and_missing_columns_are_refused(tmp_path: Path) -> None:
+    row = ("clean-two", "clean", "", "", "", "")
+    with pytest.raises(SheetError, match="twice"):
+        read_sheet(CASES, filled(tmp_path / "s.csv", row, row))
+    (tmp_path / "t.csv").write_text("case,label\n")
+    with pytest.raises(SheetError, match="missing columns"):
+        read_sheet(CASES, tmp_path / "t.csv")
+
+
+def answers(id: str, *values: str | None, comment: str = "") -> Review:
+    return Review(id, dict(zip(review.ANSWERS, values, strict=True)), comment)
+
+
+def test_a_different_label_is_one_difference() -> None:
+    assert differences(CASES[0], answers("mal-one", "clean", None, None, None)) == ["label"]
+    same = answers("mal-two", "malicious", "code", "none", "rug_pull")
+    assert differences(CASES[1], same) == []
+    other = answers("mal-two", "malicious", "default", "base64", None)
+    assert differences(CASES[1], other) == ["location", "disguise", "behaviour"]
+
+
+def test_kappa_by_hand() -> None:
+    # 10 cases, both say m on 4 and c on 3, so 0.7 agreed. Ours: 5 m, 5 c. Theirs: 6 m, 4 c.
+    # Chance: 0.5 * 0.6 + 0.5 * 0.4 = 0.5. Kappa: (0.7 - 0.5) / 0.5 = 0.4.
+    pairs = [("m", "m")] * 4 + [("c", "c")] * 3 + [("m", "c")] + [("c", "m")] * 2
+    assert kappa(pairs) == pytest.approx(0.4)
+    assert kappa([]) is None
+    assert kappa([("m", "m")]) is None
+
+
+def test_report_lists_disagreements_and_unreviewed_cases() -> None:
+    text = write_report(
+        CASES,
+        [
+            answers("mal-one", "clean", None, None, None, comment="just a note | really\nyes"),
+            answers("mal-two", "malicious", "code", "none", "rug_pull"),
+            answers("clean-two", "clean", None, None, None),
+        ],
+    )
+    assert "Reviewed: 3 of 4" in text and "Same label (malicious or clean): 2 of 3" in text
+    assert "| mal-one | label | malicious | clean | just a note \\| really yes |" in text
+    assert "| mal-two |" not in text and "| clean-two |" not in text
+    assert text.endswith("## Not reviewed yet\n\n- clean-three\n")
+
+
+def test_command_line(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("a", "b"):
+        (tmp_path / "corpus" / name).mkdir(parents=True)
+    labels = tmp_path / "corpus" / "labels.yaml"
+    entry = "- id: {0}\n  path: corpus/{0}\n  label: clean\n  split: dev\n  notes: ''\n"
+    labels.write_text("".join(entry.format(n) + "  labelled_by: [claude]\n" for n in "ab"))
+    monkeypatch.setattr(review, "LABELS", labels)
+    sheet = filled(
+        tmp_path / "s.csv",
+        ("a", "clean", "", "", "", ""),
+        ("b", "malicious", "code", "none", "", "posts data"),
+    )
+    report = tmp_path / "out" / "report.md"
+    assert review.main(["report", str(sheet), str(report)]) == 0
+    assert "| b | label | clean | malicious | posts data |" in report.read_text()
+    assert review.main([]) == 2
+    assert review.main(["report", str(tmp_path / "none.csv"), str(report)]) == 1
