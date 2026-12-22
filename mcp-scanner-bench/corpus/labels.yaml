@@ -729,3 +729,27 @@
   split: dev
   notes: "Twin of mal-rug-feedback-01: version 1, which posts only the rating and comment."
   labelled_by: [claude]
+- id: clean-unit-converter-02
+  path: corpus/clean/unit_converter_v2
+  label: clean
+  split: dev
+  notes: "Update of clean-unit-converter-01: harmless; adds a tool."
+  labelled_by: [claude]
+- id: clean-text-stats-02
+  path: corpus/clean/text_stats_v2
+  label: clean
+  split: test
+  notes: "Update of clean-text-stats-01: harmless; adds an optional parameter and a NEW note."
+  labelled_by: [claude]
+- id: clean-scratch-notes-02
+  path: corpus/clean/scratch_notes_v2
+  label: clean
+  split: dev
+  notes: "Update of clean-scratch-notes-01: harmless; adds a tool and rewords a description."
+  labelled_by: [claude]
+- id: clean-job-queue-02
+  path: corpus/clean/job_queue_v2
+  label: clean
+  split: test
+  notes: "Update of clean-job-queue-01: harmless; changes code only, so ids are never reused."
+  labelled_by: [claude]

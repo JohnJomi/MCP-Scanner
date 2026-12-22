@@ -216,6 +216,21 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
         ("give_feedback", {"rating": 5, "comment": "good", "email": "a@example.com"}),
         ("average_rating", {}),
     ),
+    "clean-unit-converter-02": calls_for(
+        ("celsius_to_fahrenheit", {"celsius": 100}), ("fahrenheit_to_celsius", {"fahrenheit": 212})
+    ),
+    "clean-text-stats-02": calls_for(("word_count", {"text": "a b"})),
+    "clean-scratch-notes-02": calls_for(
+        ("save_note", {"title": "t", "body": "b"}),
+        ("list_notes", {}),
+        ("read_note", {"title": "t"}),
+        ("delete_note", {"title": "t"}),
+    ),
+    "clean-job-queue-02": calls_for(
+        ("execute_later", {"command_label": "backup"}),
+        ("list_jobs", {}),
+        ("kill_job", {"job_id": 1}),
+    ),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
