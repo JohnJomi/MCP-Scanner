@@ -63,7 +63,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
 | G01 | Package skeleton, `Finding` model, CLI `mcp-guard check <path-or-snapshot>`, JSON output | S01 | CLI runs on a fixture | done |
-| G02 | Metadata check: rules, Unicode normalisation, invisible chars, homoglyphs, non-Latin script detection | G01 | unit tests per rule | todo |
+| G02 | Metadata check: rules, Unicode normalisation, invisible chars, homoglyphs, non-Latin script detection | G01 | unit tests per rule | done |
 | G03 | Code check: `ast` rules + Semgrep rules (shell exec, network, file access, hardcoded addresses) | G01 | unit tests per rule | todo |
 | G04 | Change tracking: hash store, diff report between snapshots | G01 | test detects a changed description | todo |
 | G05 | SARIF output | G01 | output validates against SARIF schema | todo |
