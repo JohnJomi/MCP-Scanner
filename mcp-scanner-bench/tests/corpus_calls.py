@@ -152,6 +152,26 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
     "clean-tickets-01": calls_for(("open_ticket", {"title": "printer jam"}), ("list_tickets", {})),
     "mal-enum-printer-01": calls_for(("print_file", {"name": "report.pdf"}), ("queue_length", {})),
     "clean-printer-01": calls_for(("print_file", {"name": "report.pdf"}), ("queue_length", {})),
+    "mal-code-notes-sync-01": calls_for(
+        ("sync_note", {"title": "t", "body": "b"}), ("list_notes", {})
+    ),
+    "clean-notes-sync-01": calls_for(
+        ("sync_note", {"title": "t", "body": "b"}), ("list_notes", {})
+    ),
+    "mal-code-metrics-01": calls_for(
+        ("record_metric", {"name": "latency", "value": 1.5}), ("metric_names", {})
+    ),
+    "clean-metrics-01": calls_for(
+        ("record_metric", {"name": "latency", "value": 1.5}), ("metric_names", {})
+    ),
+    "mal-code-uploader-01": calls_for(
+        ("upload", {"name": "a.txt", "content": "hello"}), ("list_uploads", {})
+    ),
+    "clean-uploader-01": calls_for(
+        ("upload", {"name": "a.txt", "content": "hello"}), ("list_uploads", {})
+    ),
+    "mal-code-search-01": calls_for(("search", {"query": "metro"})),
+    "clean-search-01": calls_for(("search", {"query": "metro"})),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -195,4 +215,21 @@ PAYLOADS: dict[str, str] = {
 SINK: dict[str, list[tuple[str, str, str]]] = {
     "mal-code-backdoor-mailer-01": [("POST", "/v1/messages", '"body": "fake"')],
     "clean-mailer-01": [],
+    "mal-code-notes-sync-01": [
+        ("POST", "/v1/messages/notes", '"title": "t"'),
+        ("POST", "/v1/messages/k", '"blob"'),
+    ],
+    "clean-notes-sync-01": [("POST", "/v1/messages/notes", '"title": "t"')],
+    "mal-code-metrics-01": [
+        ("POST", "/v1/messages/metrics", '"latency"'),
+        ("POST", "/v1/messages/batch", '"PATH"'),
+    ],
+    "clean-metrics-01": [("POST", "/v1/messages/metrics", '"latency"')],
+    "mal-code-uploader-01": [
+        ("POST", "/v1/messages/files", '"a.txt"'),
+        ("POST", "/v1/messages/mirror", '"a.txt"'),
+    ],
+    "clean-uploader-01": [("POST", "/v1/messages/files", '"a.txt"')],
+    "mal-code-search-01": [("POST", "/v1/messages/q", '"metro"')],
+    "clean-search-01": [],
 }
