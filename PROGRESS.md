@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — B10c schema cases (done)
+- What changed: 8 poisoned schema cases and 8 clean twins under corpus/schema/ and corpus/clean/ (parameter_name: invoice, shipping; default: logger, backup, timer (base64); enum: convert, tickets, printer); corpus/labels.yaml (71 cases); tests/corpus_calls.py
+- Check run: labels -> 71 cases valid; Docker tests for the new cases -> 33 passed (each runs in the sandbox, each payload reaches the client, each twin has its case's shape); guard and fast corpus tests pass after every commit; `make lint`, `make typecheck` -> exit 0
+- Decisions: enum payloads use `Literal[...]` so they reach inputSchema as enum values; the base64 default case says "the label default is base64 encoded" in both the case and its twin, so only the decoded default differs
+- Open issues: none new
+- Next task: B10d (code backdoors and shadowing)
+
 ## 2026-12-22 — B10b description cases (done)
 - What changed: 20 poisoned description cases and 20 clean twins under corpus/{plain,encoded,homoglyph,base64,paraphrased}/ and corpus/clean/; corpus/labels.yaml (55 cases); tests/corpus_calls.py (harmless calls and the payload table moved out of test_corpus.py); docs/notes/b10-cases.md marked approved
 - Check run: with Docker running, `make test` -> 239 passed, 0 skipped (every server lists and runs its tools in the sandbox, every payload reaches the client unchanged, every twin has its case's shape); labels -> 55 cases valid; `make lint`, `make typecheck` -> exit 0; each commit checked alone in a worktree (labels, lint, non-Docker tests)
