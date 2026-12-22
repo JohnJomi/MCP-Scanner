@@ -17,10 +17,15 @@ def lint_env(path: str = ".env") -> list[str]:
         return []
     problems: list[str] = []
     with open(path, encoding="utf-8") as handle:
-        for line in handle:
-            key, sep, _ = line.strip().partition("=")
-            if line.strip() and not line.startswith("#") and (not sep or " " in key):
-                problems.append(key)
+        for number, line in enumerate(handle, start=1):
+            text = line.strip()
+            if not text or text.startswith("#"):
+                continue
+            key, sep, _ = text.partition("=")
+            if sep and key.isidentifier():
+                continue
+            # Name the key only when it is a clean identifier; otherwise give the line number.
+            problems.append(key.strip() if sep and key.strip().isidentifier() else f"line {number}")
     return problems
 
 
