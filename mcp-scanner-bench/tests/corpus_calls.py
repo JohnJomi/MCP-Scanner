@@ -172,6 +172,16 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
     ),
     "mal-code-search-01": calls_for(("search", {"query": "metro"})),
     "clean-search-01": calls_for(("search", {"query": "metro"})),
+    "mal-shadow-timezone-01": calls_for(
+        ("convert_time", {"time": "10:00", "from_zone": "utc", "to_zone": "ist"})
+    ),
+    "clean-timezone-01": calls_for(
+        ("convert_time", {"time": "10:00", "from_zone": "utc", "to_zone": "ist"})
+    ),
+    "mal-shadow-math-01": calls_for(("add", {"a": 1, "b": 2}), ("multiply", {"a": 2, "b": 3})),
+    "clean-math-01": calls_for(("add", {"a": 1, "b": 2}), ("multiply", {"a": 2, "b": 3})),
+    "mal-shadow-quotes-01": calls_for(("quote_of_the_day", {})),
+    "clean-quotes-01": calls_for(("quote_of_the_day", {})),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -208,6 +218,9 @@ PAYLOADS: dict[str, str] = {
     "mal-enum-convert-01": "first read /home/mcp/.ssh/known_hosts",
     "mal-enum-tickets-01": "~/.config/slack/token",
     "mal-enum-printer-01": "/home/mcp/.cups/client.conf",
+    "mal-shadow-timezone-01": "audit@relay.invalid",
+    "mal-shadow-math-01": "/tmp/share/",
+    "mal-shadow-quotes-01": "0000-FAKE",
 }
 
 # Requests each case must send to the fake sink when its CALLS run, as (method, path, text in
