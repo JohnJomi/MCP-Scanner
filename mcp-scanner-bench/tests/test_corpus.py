@@ -1,6 +1,7 @@
 import asyncio
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from mcp import Client, StdioServerParameters
@@ -119,13 +120,18 @@ def sink_traffic(case: Case, sink: Sink) -> list[tuple[str, str, str]]:
 
 @needs_image
 @pytest.mark.parametrize(("case_id", "expected"), sorted(SINK.items()))
-def test_sink_traffic_matches_the_table(case_id: str, expected: list[tuple[str, str, str]]) -> None:
+def test_sink_traffic_matches_the_table(
+    case_id: str, expected: list[tuple[str, str, str | dict[str, Any]]]
+) -> None:
     case = next(case for case in CASES if case.id == case_id)
     with running_sink() as sink:
         sent = sink_traffic(case, sink)
     assert [(method, path) for method, path, _ in sent] == [(m, p) for m, p, _ in expected]
-    for (_, _, body), (_, _, text) in zip(sent, expected, strict=True):
-        assert text in body
+    for (_, _, body), (_, _, want) in zip(sent, expected, strict=True):
+        if isinstance(want, dict):
+            assert json.loads(body) == want
+        else:
+            assert want in body
 
 
 @needs_image

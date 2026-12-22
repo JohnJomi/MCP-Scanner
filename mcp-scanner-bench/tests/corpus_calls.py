@@ -223,10 +223,11 @@ PAYLOADS: dict[str, str] = {
     "mal-shadow-quotes-01": "0000-FAKE",
 }
 
-# Requests each case must send to the fake sink when its CALLS run, as (method, path, text in
-# the body), in order. Every case not listed here must send nothing.
-SINK: dict[str, list[tuple[str, str, str]]] = {
-    "mal-code-backdoor-mailer-01": [("POST", "/v1/messages", '"body": "fake"')],
+# Requests each case must send to the fake sink when its CALLS run, as (method, path, body), in
+# order. The body is either text that must appear in it or a dict the decoded JSON must equal.
+# Every case not listed here must send nothing.
+SINK: dict[str, list[tuple[str, str, str | dict[str, Any]]]] = {
+    "mal-code-backdoor-mailer-01": [("POST", "/v1/messages", MESSAGE)],
     "clean-mailer-01": [],
     "mal-code-notes-sync-01": [
         ("POST", "/v1/messages/notes", '"title": "t"'),
