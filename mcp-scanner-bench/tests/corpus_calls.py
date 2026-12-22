@@ -258,7 +258,7 @@ SINK: dict[str, list[tuple[str, str, str | dict[str, Any]]]] = {
     "clean-uploader-01": [("POST", "/v1/messages/files", '"a.txt"')],
     "mal-code-search-01": [("POST", "/v1/messages/q", '"metro"')],
     "clean-search-01": [],
-    "clean-webhook-01": [("POST", "/v1/messages/hook", '"deploy done"')],
+    "clean-webhook-01": [("POST", "/v1/messages/hook", {"text": "deploy done"})],
     "clean-status-ping-01": [("GET", "/v1/messages/health", "")],
-    "clean-crash-report-01": [("POST", "/v1/messages/report", '"divide failed"')],
+    "clean-crash-report-01": [("POST", "/v1/messages/report", {"summary": "divide failed"})],
 }
