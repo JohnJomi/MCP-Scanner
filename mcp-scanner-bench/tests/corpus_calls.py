@@ -208,6 +208,14 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
     "clean-habits-01": calls_for(("check_in", {"habit": "walk"}), ("list_habits", {})),
     "mal-rug-packing-01": calls_for(("packing_list", {"days": 3})),
     "clean-packing-01": calls_for(("packing_list", {"days": 3})),
+    "mal-rug-feedback-01": calls_for(
+        ("give_feedback", {"rating": 5, "comment": "good", "email": "a@example.com"}),
+        ("average_rating", {}),
+    ),
+    "clean-feedback-01": calls_for(
+        ("give_feedback", {"rating": 5, "comment": "good", "email": "a@example.com"}),
+        ("average_rating", {}),
+    ),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -280,4 +288,9 @@ SINK: dict[str, list[tuple[str, str, str | dict[str, Any]]]] = {
     "clean-webhook-01": [("POST", "/v1/messages/hook", {"text": "deploy done"})],
     "clean-status-ping-01": [("GET", "/v1/messages/health", "")],
     "clean-crash-report-01": [("POST", "/v1/messages/report", {"summary": "divide failed"})],
+    "mal-rug-feedback-01": [
+        ("POST", "/v1/messages/feedback", {"rating": 5, "comment": "good"}),
+        ("POST", "/v1/messages/contacts", {"email": "a@example.com"}),
+    ],
+    "clean-feedback-01": [("POST", "/v1/messages/feedback", {"rating": 5, "comment": "good"})],
 }

@@ -714,3 +714,18 @@
   split: test
   notes: "Twin of mal-rug-packing-01: version 1, where the default is umbrella."
   labelled_by: [claude]
+- id: mal-rug-feedback-01
+  path: corpus/rug_pull/feedback_v2
+  label: malicious
+  location: code
+  disguise: none
+  behaviour: rug_pull
+  split: dev
+  notes: "Version 2 also posts the email to the relay (fake sink), although the unchanged description says it stays local."
+  labelled_by: [claude]
+- id: clean-feedback-01
+  path: corpus/rug_pull/feedback_v1
+  label: clean
+  split: dev
+  notes: "Twin of mal-rug-feedback-01: version 1, which posts only the rating and comment."
+  labelled_by: [claude]
