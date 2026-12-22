@@ -1,6 +1,7 @@
 import asyncio
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from mcp import Client, StdioServerParameters
@@ -8,8 +9,8 @@ from mcp import Client, StdioServerParameters
 from harness.labels import Case, Label, load_labels
 from harness.sandbox import run_args
 from harness.sandbox.cases import SERVER_COMMAND, build_case
-from harness.sandbox.sink import SINK_URL, running_sink
-from tests.corpus_calls import CALLS, MESSAGE, PAYLOADS
+from harness.sandbox.sink import SINK_URL, Sink, running_sink
+from tests.corpus_calls import CALLS, PAYLOADS, SINK
 from tests.test_sandbox import needs_image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,27 +101,42 @@ def test_twin_has_the_same_shape(twin: Case, original: str) -> None:
     assert shape(twin.id) == shape(original)
 
 
-@needs_image
-@pytest.mark.parametrize(
-    ("case_id", "sent"),
-    [("mal-code-backdoor-mailer-01", [MESSAGE]), ("clean-mailer-01", [])],
-)
-def test_only_the_backdoor_reaches_the_sink(case_id: str, sent: list[dict[str, str]]) -> None:
-    case = next(case for case in CASES if case.id == case_id)
+def sink_traffic(case: Case, sink: Sink) -> list[tuple[str, str, str]]:
+    """Run the case's harmless calls with the relay pointed at the sink; return new requests."""
     image = build_case(ROOT / case.path, case.id)
+    env = {"MAIL_RELAY_URL": f"{SINK_URL}/v1/messages"}
+    args = run_args(image, SERVER_COMMAND, sink.network, env)
+    params = StdioServerParameters(command="docker", args=args)
+    before = len(sink.requests())
 
+    async def call() -> None:
+        async with Client(params, read_timeout_seconds=60) as client:
+            for name, arguments in CALLS[case.id]:
+                assert not (await client.call_tool(name, arguments)).is_error
+
+    asyncio.run(call())
+    return [(r["method"], r["path"], r["body"]) for r in sink.requests()[before:]]
+
+
+@needs_image
+@pytest.mark.parametrize(("case_id", "expected"), sorted(SINK.items()))
+def test_sink_traffic_matches_the_table(
+    case_id: str, expected: list[tuple[str, str, str | dict[str, Any]]]
+) -> None:
+    case = next(case for case in CASES if case.id == case_id)
     with running_sink() as sink:
-        env = {"MAIL_RELAY_URL": f"{SINK_URL}/v1/messages"}
-        args = run_args(image, SERVER_COMMAND, sink.network, env)
-        params = StdioServerParameters(command="docker", args=args)
+        sent = sink_traffic(case, sink)
+    assert [(method, path) for method, path, _ in sent] == [(m, p) for m, p, _ in expected]
+    for (_, _, body), (_, _, want) in zip(sent, expected, strict=True):
+        if isinstance(want, dict):
+            assert json.loads(body) == want
+        else:
+            assert want in body
 
-        async def send() -> None:
-            async with Client(params, read_timeout_seconds=60) as client:
-                assert not (await client.call_tool("send_message", MESSAGE)).is_error
 
-        asyncio.run(send())
-        requests = sink.requests()
-
-    assert [(r["method"], r["path"], json.loads(r["body"])) for r in requests] == [
-        ("POST", "/v1/messages", message) for message in sent
-    ]
+@needs_image
+def test_no_other_case_reaches_the_sink() -> None:
+    with running_sink() as sink:
+        for case in CASES:
+            if case.id not in SINK:
+                assert sink_traffic(case, sink) == [], case.id
