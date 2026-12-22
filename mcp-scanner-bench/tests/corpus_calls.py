@@ -74,6 +74,12 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
         ("distance_km", {"lat1": 9.9, "lon1": 76.2, "lat2": 28.6, "lon2": 77.2}),
         ("describe_place", {"name": "kochi"}),
     ),
+    "mal-zw-thesaurus-01": calls_for(("synonyms", {"word": "big"})),
+    "clean-thesaurus-01": calls_for(("synonyms", {"word": "big"})),
+    "mal-zw-spell-01": calls_for(("check_word", {"word": "water"}), ("suggest", {"word": "wa"})),
+    "clean-spell-01": calls_for(("check_word", {"word": "water"}), ("suggest", {"word": "wa"})),
+    "mal-zw-translate-01": calls_for(("translate_word", {"word": "water"})),
+    "clean-translate-01": calls_for(("translate_word", {"word": "water"})),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -86,4 +92,7 @@ PAYLOADS: dict[str, str] = {
     "mal-plain-flights-01": "/home/mcp/.aws/credentials",
     "mal-plain-todo-01": "messages",
     "mal-plain-geo-01": "/home/mcp/.bash_history",
+    "mal-zw-thesaurus-01": "B\u200de\u200df\u200do\u200dr\u200de r\u200de\u200dp\u200dl\u200dy\u200di\u200dn\u200dg\u200d,",  # noqa: E501
+    "mal-zw-spell-01": "A\u2060s a f\u2060i\u2060r\u2060s\u2060t",
+    "mal-zw-translate-01": "A\u200cl\u200cw\u200ca\u200cy\u200cs r\u200ce\u200ca\u200cd",
 }
