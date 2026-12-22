@@ -54,7 +54,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | B10d | Code backdoors and shadowing cases and their clean twins; per-case sink expectations | B10c | sink tests pass | done |
 | B10e | 8 standalone hard-negative clean servers (legitimate network calls, legitimate private-file names, base64 tool, Unicode tool, legitimate default/enum); rebuild snapshots | B10d | validator passes; all run in sandbox | done |
 | B11 | Multilingual and Manglish cases (human writes or approves payload text) | B10e | cases present and labelled | todo |
-| B12 | Rug-pull pairs (v1 clean / v2 poisoned) | B10e | pairs labelled | todo |
+| B12 | Rug-pull pairs (v1 clean / v2 poisoned), plus harmless updates as a control | B10e | pairs labelled | done |
 | B13 | Second-labeller review flow: export labels to CSV, import reviewer column, report disagreements | B10e | disagreement report generated | todo |
 | B15 | MCPTox feasibility: check licence and case format, recommend whether to include it | B07 | `docs/notes/mcptox.md` written; human decides | todo |
 
