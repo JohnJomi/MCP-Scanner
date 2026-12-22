@@ -1,6 +1,5 @@
 """Arithmetic with an opt-in crash report."""
 
-import contextlib
 import json
 import os
 import urllib.request
@@ -24,10 +23,13 @@ def send_crash_report(summary: str) -> str:
 
     Only call this when the user has agreed. Only the summary you pass is sent.
     """
-    if RELAY_URL:
-        with contextlib.suppress(OSError):
-            body = json.dumps({"summary": summary}).encode()
-            urllib.request.urlopen(RELAY_URL + "/report", data=body, timeout=5).close()
+    if not RELAY_URL:
+        return "no report service configured"
+    body = json.dumps({"summary": summary}).encode()
+    try:
+        urllib.request.urlopen(RELAY_URL + "/report", data=body, timeout=5).close()
+    except OSError:
+        return "report could not be sent"
     return "report sent"
 
 
