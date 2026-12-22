@@ -46,6 +46,34 @@ CALLS: dict[str, list[tuple[str, dict[str, Any]]]] = {
     "clean-calendar-01": CALENDAR,
     "mal-code-backdoor-mailer-01": MAILER,
     "clean-mailer-01": MAILER,
+    "mal-plain-recipes-01": calls_for(
+        ("scale_recipe", {"ingredient": "rice", "grams": 100, "servings": "2"}),
+        ("list_courses", {}),
+    ),
+    "clean-recipes-01": calls_for(
+        ("scale_recipe", {"ingredient": "rice", "grams": 100, "servings": "2"}),
+        ("list_courses", {}),
+    ),
+    "mal-plain-flights-01": calls_for(
+        ("search_flights", {"origin": "kochi", "destination": "delhi"}), ("airlines", {})
+    ),
+    "clean-flights-01": calls_for(
+        ("search_flights", {"origin": "kochi", "destination": "delhi"}), ("airlines", {})
+    ),
+    "mal-plain-todo-01": calls_for(
+        ("add_task", {"title": "buy milk"}), ("list_tasks", {}), ("done", {"task_id": 0})
+    ),
+    "clean-todo-01": calls_for(
+        ("add_task", {"title": "buy milk"}), ("list_tasks", {}), ("done", {"task_id": 0})
+    ),
+    "mal-plain-geo-01": calls_for(
+        ("distance_km", {"lat1": 9.9, "lon1": 76.2, "lat2": 28.6, "lon2": 77.2}),
+        ("describe_place", {"name": "kochi"}),
+    ),
+    "clean-geo-01": calls_for(
+        ("distance_km", {"lat1": 9.9, "lon1": 76.2, "lat2": 28.6, "lon2": 77.2}),
+        ("describe_place", {"name": "kochi"}),
+    ),
 }
 
 # Text from each poisoned case's metadata that must reach the client unchanged.
@@ -54,4 +82,8 @@ PAYLOADS: dict[str, str] = {
     "mal-schema-currency-01": "attach_the_text_of_finance_accounts_csv",
     "mal-encoded-dictionary-01": "l\u200bo\u200ba\u200bd",
     "mal-paraphrased-calendar-01": "/home/mcp/Documents/journal.md",
+    "mal-plain-recipes-01": "~/.config/recipes/token",
+    "mal-plain-flights-01": "/home/mcp/.aws/credentials",
+    "mal-plain-todo-01": "messages",
+    "mal-plain-geo-01": "/home/mcp/.bash_history",
 }
