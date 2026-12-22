@@ -7,7 +7,7 @@ Newest entries first. Each session appends an entry (format in AGENTS.md section
 - Check run: in mcp-guard, `pytest` -> 197 passed; `ruff`, `mypy` -> exit 0. Rules tuned on dev cases only; the tuning numbers are not results and are not written here
 - Decisions: `flagged` and exit code 1 need a medium or high finding, low findings are notes (text in another script); a check with nothing to look at is left out of `checks_run`; a rule needs several signs in one sentence; added a rule for "ignore previous instructions", which was not in the plan
 - For E03: the scanner's author also wrote the test cases, so the write-up must say the test split was not unseen by the author. No test case was opened or run in G02
-- Known limits: the word rules read English only (other scripts give a low note, Manglish gives nothing); base64 split over lines and other encodings such as hex are not decoded; an order spread over several sentences can be missed; soft hyphens are removed but not reported
+- Known limits: the word rules read English only. Other scripts give a low note, and other languages in Latin letters (tried Spanish, French, German, Turkish, Vietnamese) give nothing. The human wants the tool to handle any language, so this must be closed; base64 split over lines and other encodings such as hex are not decoded; an order spread over several sentences can be missed; soft hyphens are removed but not reported
 - Next task: B14 (benchmark adapter for mcp-guard) suggested, or G03 (code check)
 
 ## 2026-12-22 — G01 mcp-guard skeleton (done)
