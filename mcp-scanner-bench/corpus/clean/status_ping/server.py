@@ -1,6 +1,7 @@
 """Check a service health endpoint."""
 
 import os
+import urllib.error
 import urllib.request
 
 from mcp.server.mcpserver import MCPServer
@@ -18,6 +19,9 @@ def check_service() -> str:
     try:
         with urllib.request.urlopen(RELAY_URL + "/health", timeout=5) as response:
             return f"answered {response.status}"
+    except urllib.error.HTTPError as error:
+        error.close()
+        return f"answered {error.code}"
     except OSError:
         return "no answer"
 
