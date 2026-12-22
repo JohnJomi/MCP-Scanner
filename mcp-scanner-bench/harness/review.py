@@ -88,6 +88,8 @@ def read_sheet(cases: Sequence[Case], sheet: Path) -> list[Review]:
     problems: list[str] = []
     seen: set[str] = set()
     for number, row in enumerate(rows, start=2):  # row 1 is the header
+        if not any(isinstance(value, str) and value.strip() for value in row.values()):
+            continue  # spreadsheet programs often leave blank lines
         name = (row["case"] or "").strip()
         answers = {field: (row[field] or "").strip().lower() or None for field in ANSWERS}
         if name not in ids:

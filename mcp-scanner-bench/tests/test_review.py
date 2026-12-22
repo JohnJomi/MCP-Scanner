@@ -91,6 +91,13 @@ def test_answers_are_read_and_blank_rows_skipped(tmp_path: Path) -> None:
     }
 
 
+def test_blank_lines_are_ignored(tmp_path: Path) -> None:
+    sheet = filled(tmp_path / "s.csv", ("clean-two", "clean", "", "", "", ""))
+    with sheet.open("a", encoding="utf-8") as handle:
+        handle.write(",,,,,\n,,,,,\n")
+    assert [read.case_id for read in read_sheet(CASES, sheet)] == ["clean-two"]
+
+
 @pytest.mark.parametrize(
     ("row", "message"),
     [
