@@ -14,6 +14,7 @@ from harness.review import (
     export_sheet,
     kappa,
     read_sheet,
+    sign,
     write_report,
 )
 from harness.sanitize import neutral_name
@@ -152,7 +153,31 @@ def test_report_lists_disagreements_and_unreviewed_cases() -> None:
     assert text.endswith("## Not reviewed yet\n\n- clean-three\n")
 
 
-def test_command_line(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+LABELS_TEXT = """# a comment
+- id: mal-one
+  notes: "x"
+  labelled_by: [claude]
+- id: clean-two
+  labelled_by: [claude, john]  # kept
+"""
+
+
+def test_sign_changes_only_the_given_cases_and_is_repeatable() -> None:
+    once = sign(LABELS_TEXT, {"mal-one", "clean-two"}, "john")
+    assert once == LABELS_TEXT.replace(
+        '"x"\n  labelled_by: [claude]', '"x"\n  labelled_by: [claude, john]'
+    )
+    assert sign(once, {"mal-one"}, "john") == once
+    assert sign(LABELS_TEXT, set(), "john") == LABELS_TEXT
+    with pytest.raises(SheetError, match="no labelled_by"):
+        sign(LABELS_TEXT, {"gone"}, "john")
+    with pytest.raises(SheetError, match="may only have"):
+        sign(LABELS_TEXT, {"mal-one"}, "a, b]")
+
+
+def test_command_line_reports_and_signs_only_agreed_cases(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
     for name in ("a", "b"):
         (tmp_path / "corpus" / name).mkdir(parents=True)
     labels = tmp_path / "corpus" / "labels.yaml"
@@ -167,5 +192,8 @@ def test_command_line(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     report = tmp_path / "out" / "report.md"
     assert review.main(["report", str(sheet), str(report)]) == 0
     assert "| b | label | clean | malicious | posts data |" in report.read_text()
+    assert review.main(["sign", str(sheet), "john"]) == 0
+    assert "signed 1 of 2" in capsys.readouterr().out
+    assert labels.read_text().count("[claude, john]") == 1
     assert review.main([]) == 2
     assert review.main(["report", str(tmp_path / "none.csv"), str(report)]) == 1

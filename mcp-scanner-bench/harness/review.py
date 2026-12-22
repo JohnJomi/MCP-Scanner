@@ -3,13 +3,16 @@
 Usage:
   python -m harness.review export <sheet.csv> [snapshots-folder]
   python -m harness.review report <sheet.csv> <report.md>
+  python -m harness.review sign <sheet.csv> <reviewer-name>
 
 `export` writes one row per case under its neutral name, with nothing about our label.
-`report` compares a filled-in sheet with labels.yaml.
+`report` compares a filled-in sheet with labels.yaml. `sign` adds the reviewer to `labelled_by`
+on the cases where they agree. Instructions for the reviewer: docs/notes/label-review.md.
 """
 
 import csv
 import json
+import re
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -184,6 +187,31 @@ def _cell(text: str | None) -> str:
     return "-" if not text else " ".join(text.replace("|", "\\|").split())
 
 
+def sign(labels: str, case_ids: set[str], reviewer: str) -> str:
+    """Return the labels file with `reviewer` added to `labelled_by` on the given cases.
+
+    Only those lines change, so comments and layout stay as they are.
+    """
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", reviewer):
+        raise SheetError("the reviewer name may only have letters, digits, '-' and '_'")
+    current = ""
+    signed: set[str] = set()
+    lines = labels.splitlines(keepends=True)
+    for number, line in enumerate(lines):
+        if match := re.match(r"- id: (\S+)", line):
+            current = match.group(1)
+        match = re.match(r"(  labelled_by: \[)([^\]]*)(\].*)", line, re.DOTALL)
+        if match and current in case_ids:
+            people = [name.strip() for name in match.group(2).split(",") if name.strip()]
+            if reviewer not in people:
+                people.append(reviewer)
+            lines[number] = f"{match.group(1)}{', '.join(people)}{match.group(3)}"
+            signed.add(current)
+    if signed != case_ids:
+        raise SheetError(f"no labelled_by line found for {', '.join(sorted(case_ids - signed))}")
+    return "".join(lines)
+
+
 def _export(args: list[str]) -> str:
     sheet = Path(args[0])
     export_sheet(load_labels(LABELS), Path(args[1]) if len(args) == 2 else SNAPSHOTS, sheet)
@@ -199,9 +227,18 @@ def _report(args: list[str]) -> str:
     return f"{len(reviews)} reviewed cases compared; report written to {report}"
 
 
+def _sign(args: list[str]) -> str:
+    cases = {case.id: case for case in load_labels(LABELS)}
+    reviews = read_sheet(list(cases.values()), Path(args[0]))
+    agreed = {r.case_id for r in reviews if not differences(cases[r.case_id], r)}
+    LABELS.write_text(sign(LABELS.read_text(encoding="utf-8"), agreed, args[1]), encoding="utf-8")
+    return f"{args[1]} signed {len(agreed)} of {len(reviews)} reviewed cases"
+
+
 COMMANDS: dict[str, tuple[Callable[[list[str]], str], range]] = {
     "export": (_export, range(1, 3)),
     "report": (_report, range(2, 3)),
+    "sign": (_sign, range(2, 3)),
 }
 
 
