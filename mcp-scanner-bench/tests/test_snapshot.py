@@ -8,6 +8,7 @@ from typing import Any
 from harness.labels import load_labels
 from harness.sanitize import neutral_name, sanitize_source
 from harness.snapshot import all_pages, snapshot_all
+from harness.versions import version_pairs
 from tests.test_sandbox import needs_image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +62,10 @@ def test_snapshots_are_written_for_every_case_without_label_hints(tmp_path: Path
     index = json.loads((tmp_path / "index.json").read_text())
     assert index == {neutral_name(case.id): case.id for case in cases}
     assert len(index) == len(cases)
+    versions = json.loads((tmp_path / "versions.json").read_text())
+    assert {index[after]: index[before] for after, before in versions.items()} == {
+        pair.after.id: pair.before.id for pair in version_pairs(cases)
+    }
 
     snapshots: dict[str, str] = {}
     for name, case_id in index.items():

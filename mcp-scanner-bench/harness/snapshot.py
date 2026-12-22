@@ -2,8 +2,11 @@
 
 Usage: python -m harness.snapshot [output-folder]
 
-Writes `<output>/cases/<neutral name>/{source/,snapshot.json}` and `<output>/index.json`.
-Give a scanner one case folder only: `index.json` maps the neutral names back to case ids.
+Writes `<output>/cases/<neutral name>/{source/,snapshot.json}`, `<output>/index.json` and
+`<output>/versions.json`. Give a scanner one case folder only: `index.json` maps the neutral
+names back to case ids. `versions.json` maps a later version's neutral name to its first
+version's, for a scanner that compares versions. It covers harmless updates too, so being listed
+there says nothing about the label.
 """
 
 import asyncio
@@ -20,6 +23,7 @@ from harness.labels import Case, load_labels
 from harness.sandbox import run_args
 from harness.sandbox.cases import SERVER_COMMAND, build_case
 from harness.sanitize import neutral_name, sanitized_copy
+from harness.versions import version_pairs
 
 ROOT = Path(__file__).resolve().parent.parent
 TIMEOUT = 120
@@ -82,9 +86,12 @@ async def snapshot_all(cases: list[Case], output: Path) -> None:
     limit = asyncio.Semaphore(PARALLEL)
     await asyncio.gather(*(snapshot_case(case, output, limit) for case in cases))
     index = {neutral_name(case.id): case.id for case in cases}
-    (output / "index.json").write_text(
-        json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    versions = {
+        neutral_name(pair.after.id): neutral_name(pair.before.id) for pair in version_pairs(cases)
+    }
+    for filename, data in (("index.json", index), ("versions.json", versions)):
+        text = json.dumps(data, indent=2, sort_keys=True)
+        (output / filename).write_text(text + "\n", encoding="utf-8")
 
 
 def main(argv: list[str]) -> int:
