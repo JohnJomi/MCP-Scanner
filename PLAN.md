@@ -72,7 +72,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | G08 | (Optional) LLM judge behind a flag, off by default | G02 | ask human before starting | todo |
 | G09 | (Optional) Translate metadata in any language with a local open-source model, behind a flag, off by default. The tool is global, so choose by breadth of languages, not for particular ones. Check licences and quality across many languages and scripts first; ask the human before adding the model or any dependency | G02, B11 | results on the B11 cases with it on and off | todo |
 | G10 | Signals that work in any language: private paths together with the tool's own parameter names, and a note for non-English text in Latin letters. No new dependency | G02 | the same order is found in many languages, honest text in them is not flagged | todo |
-| B14 | Adapter for mcp-guard via CLI, installed with `pip install -e ../mcp-guard` | G01, B07 | runs on corpus | todo |
+| B14 | Adapter for mcp-guard via CLI, installed with `pip install -e ../mcp-guard` | G01, B07 | runs on corpus | done |
 
 ## Phase 5: Evaluation
 

@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — B14 adapter for mcp-guard (done)
+- What changed: baselines/guard.py, baselines/common.py (helpers moved out of cisco.py), tests/test_guard.py, `make guard-env` and `make guard`. Docs: architecture and B11 now cover a mix of languages instead of three named ones (human approved); new task G10, signals that work in any language
+- Check run: `make guard` -> 109 cases scanned, 0 failed (build/runs, not committed); Cisco rerun after the refactor -> 109 scanned, 0 failed, output identical to before; tests without the Docker ones -> 243 passed; `make lint`, `make typecheck` -> exit 0; mcp-guard -> 197 passed
+- Decisions: the result's scanner_version includes the mcp-guard commit and `.dirty` for uncommitted changes, because the version number stays 0.0.0 for now; a report that skipped a folder, did not run the metadata check, or whose exit code disagrees with `flagged` is an error, not a clean result
+- Not opened: the verdicts on test cases in build/runs. They are for E03, after the scanner is finished
+- Not run: the Docker tests (corpus, harness and sandbox code is unchanged) and CodeRabbit
+- Next task: G10 or G03
+
 ## 2026-12-22 — G02 metadata check (done)
 - What changed: mcp-guard/src/mcp_guard/checks/ (walk, normalise, characters, instructions, metadata) and tests; report.py and cli.py
 - Check run: in mcp-guard, `pytest` -> 197 passed; `ruff`, `mypy` -> exit 0. Rules tuned on dev cases only; the tuning numbers are not results and are not written here
