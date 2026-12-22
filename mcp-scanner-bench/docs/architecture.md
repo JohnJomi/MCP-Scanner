@@ -115,7 +115,7 @@ Every label is checked by a second person.
 
 Each check is independent and returns findings with a severity and evidence.
 
-1. **Metadata check**: regex/YARA rules, Unicode normalisation and invisible-character detection, script detection for non-Latin text; optional LLM judge for borderline text.
+1. **Metadata check**: regex/YARA rules, Unicode normalisation and invisible-character detection, script detection for non-Latin text; optional translation of non-English text by a local open-source model (off by default); optional LLM judge for borderline text.
 2. **Code check**: Python `ast` and Semgrep rules for shell execution, unexpected network calls, file reads outside the server's folder, hardcoded addresses.
 3. **Behaviour check** (stretch goal): run each tool in the sandbox and compare what it does (syscalls, network, files) with what its description claims.
 4. **Change tracking**: SHA-256 of each tool's name, description and schema; alert when a hash changes between versions.
