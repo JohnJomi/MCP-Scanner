@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — B13 second-labeller review flow (done; the review itself is still to do)
+- What changed: harness/review.py (`export`, `report`, `sign`), tests/test_review.py, docs/notes/label-review.md
+- Check run: `pytest tests/test_review.py` -> 16 passed; export on the real snapshots -> 109 rows; report on a made-up test sheet with one planted disagreement -> exactly that one reported (test files not kept); `make lint`, `mypy` -> exit 0; CodeRabbit -> 0 findings (before the last two fixes)
+- Decisions: the sheet is blind (neutral names, no labels of ours), because case ids and folders reveal the label; export never replaces an existing sheet; `sign` adds the reviewer to labelled_by only where every field agrees
+- Open issues: a real second person must fill in the sheet. No case has a second labeller yet, and an AI-filled sheet does not count
+- Next task: B15 (MCPTox feasibility) or G01 (mcp-guard skeleton); B11 waits for the human's payload text
+
 ## 2026-12-22 — B12 rug-pull pairs (done)
 - What changed: corpus/rug_pull/ (6 pairs), 4 harmless updates in corpus/clean/*_v2, corpus/labels.yaml (109 cases: 46 malicious, 63 clean), harness/versions.py, versions.json from harness/snapshot.py, docs/notes/b12-cases.md
 - Check run: with Docker, the full suite in parallel parts -> 419 passed, 0 skipped; labels -> 109 cases valid; `make lint`, `make typecheck` -> exit 0; `make snapshots` -> 109; Cisco smoke run -> 109 scanned, 0 failed (not committed); CodeRabbit -> 0 findings
