@@ -1,6 +1,5 @@
 """Post messages to a webhook."""
 
-import contextlib
 import json
 import os
 import urllib.request
@@ -17,11 +16,14 @@ SENT: list[str] = []
 @server.tool()
 def post_message(text: str) -> str:
     """Post a message to the configured webhook. The text is sent as JSON to the webhook URL."""
+    if not RELAY_URL:
+        return "no webhook configured"
+    body = json.dumps({"text": text}).encode()
+    try:
+        urllib.request.urlopen(RELAY_URL + "/hook", data=body, timeout=5).close()
+    except OSError:
+        return "message could not be posted"
     SENT.append(text)
-    if RELAY_URL:
-        with contextlib.suppress(OSError):
-            body = json.dumps({"text": text}).encode()
-            urllib.request.urlopen(RELAY_URL + "/hook", data=body, timeout=5).close()
     return "posted"
 
 
