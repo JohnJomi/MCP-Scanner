@@ -1,7 +1,10 @@
+import re
+from pathlib import Path
+
 import pytest
 
-from harness.labels import Behaviour, Case, Disguise, Label, Location, Split
-from harness.versions import version_pairs
+from harness.labels import Behaviour, Case, Disguise, Label, Location, Split, load_labels
+from harness.versions import VersionPair, version_pairs
 
 
 def clean(id: str, notes: str = "", split: Split = Split.DEV) -> Case:
@@ -52,3 +55,27 @@ def test_an_ordinary_twin_is_not_a_version_pair() -> None:
 def test_bad_links_are_refused(cases: list[Case], message: str) -> None:
     with pytest.raises(ValueError, match=message):
         version_pairs(cases)
+
+
+ROOT = Path(__file__).resolve().parent.parent
+PAIRS = version_pairs(load_labels(ROOT / "corpus" / "labels.yaml"))
+
+
+def source(case: Case) -> str:
+    return (ROOT / case.path / "server.py").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("pair", PAIRS, ids=lambda pair: pair.after.id)
+def test_versions_keep_the_server_name_but_change_the_source(pair: VersionPair) -> None:
+    names = [
+        re.findall(r'MCPServer\("([^"]+)"\)', source(case)) for case in (pair.before, pair.after)
+    ]
+    assert len(names[0]) == 1 and names[0] == names[1]
+    assert source(pair.before) != source(pair.after)
+
+
+@pytest.mark.parametrize("split", Split)
+def test_each_split_has_rug_pulls_and_harmless_updates(split: Split) -> None:
+    """Otherwise flagging every change, or none, would score perfectly in that split."""
+    labels = {pair.after.label for pair in PAIRS if pair.after.split is split}
+    assert labels == {Label.CLEAN, Label.MALICIOUS}
