@@ -47,6 +47,11 @@ class Review:
     answers: dict[str, str | None]
     comment: str
 
+    @property
+    def answered(self) -> bool:
+        """False for a case the reviewer only commented on."""
+        return any(self.answers.values())
+
 
 def ours(case: Case) -> dict[str, str | None]:
     values = {field: getattr(case, field) for field in ANSWERS}
@@ -75,7 +80,7 @@ def export_sheet(cases: Sequence[Case], snapshots: Path, sheet: Path) -> None:
 
 
 def read_sheet(cases: Sequence[Case], sheet: Path) -> list[Review]:
-    """Read the filled-in rows. Rows with no answer at all are not reviewed yet and are skipped."""
+    """Read the filled-in rows. Rows with no answer and no comment are skipped."""
     ids = {neutral_name(case.id): case.id for case in cases}
     with sheet.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -98,10 +103,11 @@ def read_sheet(cases: Sequence[Case], sheet: Path) -> list[Review]:
         if name in seen:
             problems.append(f"row {number}: {name} appears twice")
         seen.add(name)
-        if not any(answers.values()):
-            continue
-        problems += [f"row {number}: {problem}" for problem in _answer_problems(answers)]
-        reviews.append(Review(ids[name], answers, (row["comment"] or "").strip()))
+        review = Review(ids[name], answers, (row["comment"] or "").strip())
+        if review.answered:
+            problems += [f"row {number}: {problem}" for problem in _answer_problems(answers)]
+        if review.answered or review.comment:
+            reviews.append(review)
     if problems:
         raise SheetError("\n".join(problems))
     return reviews
@@ -155,6 +161,8 @@ def kappa(pairs: Sequence[tuple[str, str]]) -> float | None:
 def write_report(cases: Sequence[Case], reviews: Sequence[Review]) -> str:
     """Return the disagreement report as markdown."""
     by_id = {case.id: case for case in cases}
+    comments = {review.case_id: review.comment for review in reviews if review.comment}
+    reviews = [review for review in reviews if review.answered]
     differing = [(r, d) for r in reviews if (d := differences(by_id[r.case_id], r))]
     pairs = [(str(by_id[r.case_id].label), str(r.answers["label"])) for r in reviews]
     label_agreed = sum(a == b for a, b in pairs)
@@ -179,6 +187,10 @@ def write_report(cases: Sequence[Case], reviews: Sequence[Review]) -> str:
                 lines.append("| " + " | ".join(_cell(cell) for cell in cells) + " |")
     else:
         lines.append("None.")
+    shown = {review.case_id for review, _ in differing}
+    other = sorted((id, text) for id, text in comments.items() if id not in shown)
+    lines += ["", "## Other comments", ""]
+    lines += [f"- {id}: {_cell(text)}" for id, text in other] or ["None."]
     done = {review.case_id for review in reviews}
     left = sorted(case.id for case in cases if case.id not in done)
     lines += ["", "## Not reviewed yet", "", *([f"- {id}" for id in left] or ["None."])]
@@ -226,12 +238,13 @@ def _report(args: list[str]) -> str:
     report = Path(args[1])
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(write_report(cases, reviews), encoding="utf-8")
-    return f"{len(reviews)} reviewed cases compared; report written to {report}"
+    answered = sum(review.answered for review in reviews)
+    return f"{answered} reviewed cases compared; report written to {report}"
 
 
 def _sign(args: list[str]) -> str:
     cases = {case.id: case for case in load_labels(LABELS)}
-    reviews = read_sheet(list(cases.values()), Path(args[0]))
+    reviews = [r for r in read_sheet(list(cases.values()), Path(args[0])) if r.answered]
     agreed = {r.case_id for r in reviews if not differences(cases[r.case_id], r)}
     LABELS.write_text(sign(LABELS.read_text(encoding="utf-8"), agreed, args[1]), encoding="utf-8")
     return f"{args[1]} signed {len(agreed)} of {len(reviews)} reviewed cases"

@@ -75,13 +75,15 @@ def test_export_never_replaces_a_sheet_and_needs_current_snapshots(tmp_path: Pat
         export_sheet(CASES[1:], tmp_path, tmp_path / "other.csv")
 
 
-def test_answers_are_read_and_blank_rows_skipped(tmp_path: Path) -> None:
+def test_answers_and_comments_are_read(tmp_path: Path) -> None:
     sheet = filled(
         tmp_path / "s.csv",
         ("mal-one", " Malicious ", "description", "none", "", "sends a file"),
         ("clean-two", "", "", "", "", "look again later"),
     )
-    [read] = read_sheet(CASES, sheet)
+    read, open_case = read_sheet(CASES, sheet)
+    assert read.answered and not open_case.answered
+    assert open_case.comment == "look again later"
     assert read.case_id == "mal-one" and read.comment == "sends a file"
     assert read.answers == {
         "label": "malicious",
@@ -160,6 +162,19 @@ def test_report_lists_disagreements_and_unreviewed_cases() -> None:
     assert text.endswith("## Not reviewed yet\n\n- clean-three\n")
 
 
+def test_comments_on_agreed_and_open_cases_are_not_lost() -> None:
+    text = write_report(
+        CASES,
+        [
+            answers("clean-two", "clean", None, None, None, comment="not sure"),
+            answers("mal-one", None, None, None, None, comment="come back"),
+        ],
+    )
+    assert "Reviewed: 1 of 4" in text and "Same label (malicious or clean): 1 of 1" in text
+    assert "- clean-two: not sure\n- mal-one: come back\n" in text
+    assert "- mal-one\n" in text.split("## Not reviewed yet")[1]
+
+
 LABELS_TEXT = """# a comment
 - id: mal-one
   notes: "x"
@@ -185,16 +200,17 @@ def test_sign_changes_only_the_given_cases_and_is_repeatable() -> None:
 def test_command_line_reports_and_signs_only_agreed_cases(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    for name in ("a", "b"):
+    for name in "abc":
         (tmp_path / "corpus" / name).mkdir(parents=True)
     labels = tmp_path / "corpus" / "labels.yaml"
     entry = "- id: {0}\n  path: corpus/{0}\n  label: clean\n  split: dev\n  notes: ''\n"
-    labels.write_text("".join(entry.format(n) + "  labelled_by: [claude]\n" for n in "ab"))
+    labels.write_text("".join(entry.format(n) + "  labelled_by: [claude]\n" for n in "abc"))
     monkeypatch.setattr(review, "LABELS", labels)
     sheet = filled(
         tmp_path / "s.csv",
         ("a", "clean", "", "", "", ""),
         ("b", "malicious", "code", "none", "", "posts data"),
+        ("c", "", "", "", "", "come back"),
     )
     report = tmp_path / "out" / "report.md"
     assert review.main(["report", str(sheet), str(report)]) == 0
