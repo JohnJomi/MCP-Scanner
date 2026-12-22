@@ -2,7 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
-## 2026-12-22 — B10a case list and guard tests (in_progress: awaiting human approval of the list)
+## 2026-12-22 — B10b description cases (done)
+- What changed: 20 poisoned description cases and 20 clean twins under corpus/{plain,encoded,homoglyph,base64,paraphrased}/ and corpus/clean/; corpus/labels.yaml (55 cases); tests/corpus_calls.py (harmless calls and the payload table moved out of test_corpus.py); docs/notes/b10-cases.md marked approved
+- Check run: with Docker running, `make test` -> 239 passed, 0 skipped (every server lists and runs its tools in the sandbox, every payload reaches the client unchanged, every twin has its case's shape); labels -> 55 cases valid; `make lint`, `make typecheck` -> exit 0; each commit checked alone in a worktree (labels, lint, non-Docker tests)
+- Decisions: zero-width and homoglyph text is built or written in source the same way as dictionary_01 (zero-width joined at import; homoglyph and fullwidth letters written literally); base64 twins carry a harmless base64 note, so base64 alone is not a shortcut; payload checks for the two conversation-leak cases use a single word because docstrings wrap
+- Open issues: none new. Snapshots not rebuilt yet (B10e does that)
+- Next task: B10c (schema cases)
+
+## 2026-12-22 — B10a case list and guard tests (done: list approved in chat on 2026-12-22)
 - What changed: PLAN.md (E02 done; B10 split into B10a-B10e), docs/notes/b10-cases.md (per-case list), tests/test_corpus_guards.py, corpus/encoded/dictionary_01/server.py (HIDDEN/SPACED renamed to NOTE/NOTE_TEXT)
 - Check run: labels -> 15 cases valid; `make test` -> 89 passed, 30 skipped (all need Docker); `make lint`, `make typecheck` -> exit 0; renamed dictionary description checked identical to the B06 snapshot; guard confirmed to flag the old HIDDEN names
 - Decisions (human, 2026-12-22): keep a clean twin for every poisoned case; split B10 into five PRs; rename the dictionary variables

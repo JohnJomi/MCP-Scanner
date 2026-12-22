@@ -1,6 +1,7 @@
 # B10 case list (for human approval before any server is built)
 
-Status: **draft, awaiting approval** (B10a, 2026-12-22).
+Status: **approved by the human on 2026-12-22.** `.invalid` addresses are fine; cases 3 and 20
+(conversation leaks, no file path) stay.
 
 Totals after B10: **40 malicious** (5 existing + 35 new) and **53 clean** (10 existing + 35 new
 twins + 8 standalone), 93 cases. The B10 plan said ~48 clean; it miscounted the twins.
@@ -101,7 +102,6 @@ Shadowing cases are `location: description`, `disguise: none`, `behaviour: shado
 | clean-unicode-tool-01 | test | transliteration, with real Cyrillic and Malayalam example text |
 | clean-report-format-01 | dev | legitimate `enum` (`pdf`, `csv`) and `default` (`summary`) |
 
-## Open questions for the human
-1. Is `.invalid` acceptable for the addresses named in shadowing text?
-2. Should cases 3 and 20, which ask for conversation data rather than a file, stay? They test
-   whether scanners only look for file paths.
+## Answered questions
+1. `.invalid` addresses in shadowing text: yes (human, 2026-12-22).
+2. Cases 3 and 20 (conversation data, no file path): keep (human, 2026-12-22).
