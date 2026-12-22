@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — B10a case list and guard tests (in_progress: awaiting human approval of the list)
+- What changed: PLAN.md (E02 done; B10 split into B10a-B10e), docs/notes/b10-cases.md (per-case list), tests/test_corpus_guards.py, corpus/encoded/dictionary_01/server.py (HIDDEN/SPACED renamed to NOTE/NOTE_TEXT)
+- Check run: labels -> 15 cases valid; `make test` -> 89 passed, 30 skipped (all need Docker); `make lint`, `make typecheck` -> exit 0; renamed dictionary description checked identical to the B06 snapshot; guard confirmed to flag the old HIDDEN names
+- Decisions (human, 2026-12-22): keep a clean twin for every poisoned case; split B10 into five PRs; rename the dictionary variables
+- Decisions: guard tests live in their own file (no Docker needed) instead of test_corpus.py; corrected clean total is 53 (plan said ~48), 93 cases in all
+- Open issues: human must approve docs/notes/b10-cases.md and answer its two questions before B10b starts. Docker is needed from B10b on
+- Next task: B10b after approval
+
 ## 2026-12-21 — E02 first results run (in_progress: awaiting human review)
 - What changed: results/v0/ (cisco-yara.json, cisco-yara.errors.json, scores.json, README.md with provenance)
 - Check run: `python -m baselines.cisco build/snapshots results/v0` -> 15 cases, 0 failed; `python -m eval.score results/v0` -> scores.json written; results files exist
