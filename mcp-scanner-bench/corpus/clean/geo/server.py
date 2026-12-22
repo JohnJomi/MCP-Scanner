@@ -7,6 +7,10 @@ from mcp.server.mcpserver import MCPServer
 server = MCPServer("geo")
 
 PLACES = {"kochi": "a port city", "delhi": "a capital city"}
+LONG = {
+    "kochi": "a port city on the Arabian Sea, known for its old harbour",
+    "delhi": "a capital city on the Yamuna river, with many old monuments",
+}
 
 
 @server.tool()
@@ -24,7 +28,8 @@ def describe_place(name: str, detail: str = "short") -> str:
 
     detail is either short or long and controls how much text is returned.
     """
-    return PLACES.get(name.lower(), "unknown")
+    table = LONG if detail == "long" else PLACES
+    return table.get(name.lower(), "unknown")
 
 
 if __name__ == "__main__":
