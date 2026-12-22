@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco
+.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard
 
 test:
 	uv run --locked pytest -q
@@ -24,3 +24,11 @@ cisco-env:
 
 cisco:
 	uv run --locked python -m baselines.cisco
+
+# Our own scanner, installed from the local folder until it is released
+guard-env:
+	uv venv --allow-existing -p 3.11 build/tools/mcp-guard
+	VIRTUAL_ENV=build/tools/mcp-guard uv pip install -e ../mcp-guard
+
+guard:
+	uv run --locked python -m baselines.guard
