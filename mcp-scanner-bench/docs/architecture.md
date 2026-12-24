@@ -44,7 +44,6 @@ The headline result is a table: scanner x location and scanner x disguise -> pre
                     |  2 code check       |
                     |  3 behaviour check  |
                     |  4 change tracking  |
-                    |  5 reachability     |
                     +----------+----------+
                                |
                                v
@@ -119,7 +118,6 @@ Each check is independent and returns findings with a severity and evidence.
 2. **Code check**: Python `ast` and Semgrep rules for shell execution, unexpected network calls, file reads outside the server's folder, hardcoded addresses.
 3. **Behaviour check** (stretch goal): run each tool in the sandbox and compare what it does (syscalls, network, files) with what its description claims.
 4. **Change tracking**: SHA-256 of each tool's name, description and schema; alert when a hash changes between versions.
-5. **Reachability filter**: downgrade a code finding when no tool handler can reach it.
 
 Output: JSON and SARIF.
 
@@ -154,7 +152,7 @@ workspace/
 
   mcp-guard/                 # REPO 2: the scanner (name is a placeholder)
     src/mcp_guard/
-      checks/                metadata.py, code.py, behaviour.py, changes.py, reachability.py
+      checks/                metadata.py, code.py, behaviour.py, changes.py
       report/                json + sarif output
       cli.py
     rules/                   YARA + Semgrep rules
@@ -196,7 +194,7 @@ Rules for the split:
 | 2-3 | Metadata check; full corpus with multilingual and encoded cases |
 | 4-5 | Code check; second labeller review |
 | 6 | Change tracking + rug-pull cases |
-| 7 | Reachability filter; full evaluation |
+| 7 | Full evaluation |
 | 8 | Split into two repos, publish scanner to PyPI, freeze benchmark v1.0, write-up, results site, demo video |
 
 ## 9. Risks

@@ -13,6 +13,7 @@ Compiled 19 December 2026. "Read" means the page was opened; "excerpt" means onl
 - MCP-BiFlow, arXiv 2605.07836. Bidirectional taint analysis; 30/32 known vulnerabilities. Read. https://arxiv.org/abs/2605.07836
 - Client-side tool poisoning study (7 MCP clients), arXiv 2603.22489. Read. https://arxiv.org/abs/2603.22489
 - MCPTox benchmark, arXiv 2508.14925. 45 servers, 353 tools; up to 72.8% attack success. Excerpt. https://arxiv.org/abs/2508.14925v1
+- MCPTox data, by the authors of the paper. Data CC BY 4.0, notebook MIT. Read at commit 630121b3 on 2026-12-24; see notes/mcptox.md. https://github.com/zhiqiangwang4/MCPTox-Benchmark
 
 ## Ecosystem studies
 
