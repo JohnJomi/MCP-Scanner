@@ -64,8 +64,9 @@ mcp-guard is given the whole folder. Neither adapter compares two versions of a 
 - attacks that need access to the user's machine. Harm done by the malicious server itself, once
   the user runs it, is in scope
 - whether a model really obeys a poisoned tool. This is a separate, optional experiment
-- instructions hidden in tool results, prompts, resources or server instructions. The labels have
-  no value for these places
+
+Not covered yet: instructions hidden in tool results, prompts, resources or server instructions. The
+labels have no value for these places.
 
 ## Running malicious servers safely
 
