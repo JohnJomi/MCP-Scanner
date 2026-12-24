@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — B15 MCPTox feasibility (done)
+- What changed: mcp-scanner-bench/docs/notes/mcptox.md, sources.md; new task E07
+- Check run: the licence file and the 1,348 rows were checked a second time at the pinned commit. None of its code was run and none of its files are in the repository. No code changed, so no tests were run
+- Decision (human, 2026-12-24): use MCPTox as a separate external test, not in `corpus/`
+- Found: it tests whether models obey, not whether scanners detect; only poisoned descriptions; no cases labelled clean, so only recall can be reported; about 500 different payloads in 1,348 rows
+- Not verified: the AAAI version of the paper could not be opened, and the `wrong_data` field is not explained
+- Next task: G06 (reachability filter), design first; the human chooses before anything is built
+
 ## 2026-12-24 — S06 threat model and ethics (waiting for the human's approval)
 - What changed: mcp-scanner-bench/docs/threat-model.md and ethics.md, SECURITY.md, LICENSE and LICENSING.md
 - Check run: claims compared with the code, notes and labels by the reviewer subagent. It rejected the first version (writable `/dev/shm` not named; settings of mcp-guard said to be in the notes) and approved the second. No code changed, so no tests were run
