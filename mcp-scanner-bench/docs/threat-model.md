@@ -36,7 +36,7 @@ server is a stretch goal for mcp-guard and is not built. The known limits of mcp
 | Shadowing | a tool's text tries to change how other tools are used |
 | Rug pull | version 1 is clean and version 2 is malicious |
 | Code backdoor | the description is harmless, but the code sends data the user was not told about |
-| Multilingual text | **planned** (task B11): payloads in several languages and scripts. No case exists yet |
+| Multilingual text | **not in v1.0** (task B11, postponed): payloads in several languages and scripts. No case exists yet |
 
 Clean servers are part of the test too. Some make documented network calls, name private files for
 a good reason or have harmless updates. They show whether a scanner flags honest servers as well.

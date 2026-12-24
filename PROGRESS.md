@@ -2,6 +2,12 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — Scope of the full run (decisions only)
+- Decisions (human, 2026-12-24): no multilingual cases in v1.0, so B11 is postponed and E03 no longer waits for it; version comparison gets a table of its own (new task B16) and the main table shows every scanner each version alone; the dropped filter is removed from AGENTS.md
+- What follows: v1.0 measures nothing about other languages, although mcp-guard has rules for them (G10). The write-up must say so
+- Also: S06 was approved by merging PR #25
+- Next task: B16, then E03
+
 ## 2026-12-24 — G06 reachability filter (dropped)
 - What changed: PLAN.md (G06 dropped, E03 no longer waits for it) and docs/architecture.md (the filter removed, human approved)
 - Decision (human, 2026-12-24): do not build it. A finding about a tool's input is always inside a tool. Only decoded or downloaded code that is run, `curl ... | sh` and hidden addresses could be lowered, and no false alarm is known that this would remove. A hostile server can call code in ways the filter cannot see, and so get its own finding lowered
