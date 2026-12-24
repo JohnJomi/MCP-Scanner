@@ -57,6 +57,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | B12 | Rug-pull pairs (v1 clean / v2 poisoned), plus harmless updates as a control | B10e | pairs labelled | done |
 | B13 | Second-labeller review flow: export labels to CSV, import reviewer column, report disagreements | B10e | disagreement report generated | done |
 | B15 | MCPTox feasibility: check licence and case format, recommend whether to include it | B07 | `docs/notes/mcptox.md` written; human decides | done |
+| B16 | Version comparison: for every pair of versions, pin the first with `mcp-guard pin` and check the second with `--pins`. Results go in a table of their own (attacks caught, harmless updates flagged), never in the main table, where every scanner sees each version alone (human decided 2026-12-24) | B12, B14, G04 | unit tests; runs on the dev pairs | todo |
 
 ## Phase 4: Scanner (mcp-guard repo)
 
