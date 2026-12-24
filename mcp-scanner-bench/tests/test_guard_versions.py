@@ -195,6 +195,15 @@ def test_a_run_that_stops_leaves_no_older_result(
     assert not (tmp_path / "out" / "mcp-guard.json").exists()
 
 
+def test_a_failed_or_empty_run_exits_with_1(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder = snapshots(tmp_path)
+    assert run_main(tmp_path, monkeypatch, "exit 2") == 1
+    (folder / "versions.json").write_text("{}")
+    assert run_main(tmp_path, monkeypatch, f"echo '{report()}'") == 1
+
+
 needs_scanner = pytest.mark.skipif(
     not DEFAULT_EXECUTABLE.exists(), reason="run `make guard-env` to install the scanner"
 )
