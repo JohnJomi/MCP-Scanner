@@ -76,7 +76,7 @@ benchmark. They run only in Docker. Each container is started with these limits
 | Limit | Setting |
 |---|---|
 | Network | none, except in the sink tests described below |
-| Files | read-only, except a 16 MB `/tmp` where programs cannot be executed |
+| Files | read-only, except temporary folders in memory: a 16 MB `/tmp` and the 64 MB `/dev/shm` that Docker adds. Programs there cannot be started directly, but Python can still run a script from them |
 | Host folders | none are mounted; the case's files are copied into the image |
 | User | a normal user (10001), with all Linux capabilities dropped and `no-new-privileges` set |
 | Resources | 256 MB of memory and 64 processes. There is no CPU limit |
