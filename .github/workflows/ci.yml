@@ -1,0 +1,65 @@
+# What runs, and what is skipped: mcp-scanner-bench/docs/notes/ci.md
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run. Runs on main never cancel each other.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.project }} ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [mcp-guard, mcp-scanner-bench]
+        target: [test, lint, typecheck]
+        exclude:
+          - project: mcp-scanner-bench # needs Docker: see bench-test
+            target: test
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: "false"
+      - run: make ${{ matrix.target }}
+
+  bench-test:
+    name: mcp-scanner-bench test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mcp-scanner-bench
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: "false"
+      - run: docker version
+      - run: ./scripts/verify_network_isolation.sh
+      - run: make sandbox-image
+      - run: make guard-env
+      - run: make test
+        env:
+          REQUIRE_DOCKER: "1" # Docker tests fail instead of being skipped
+          PYTEST_ADDOPTS: -rs # list what was skipped

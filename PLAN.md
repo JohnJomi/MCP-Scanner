@@ -16,7 +16,7 @@ Both projects live in this one git repo until R01 splits them.
 | S02 | Confirm `AGENTS.md`, `PLAN.md`, `PROGRESS.md` are at the workspace root and `docs/architecture.md`, `docs/sources.md` are in the bench project | S01 | files present | done |
 | S03 | Verify MCP Python SDK: install pinned version, write `docs/notes/mcp-sdk.md` with how to define a tool and call `tools/list`, confirmed by a script | S01 | script lists one tool from a toy server | done |
 | S04 | Verify Docker: run a container with `--network none`, confirm outbound request fails; note in `docs/notes/docker.md` | S01 | request fails with `--network none`; control on a private network succeeds | done |
-| S05 | GitHub Actions CI: test, lint and typecheck for both projects | S01 | workflow passes on GitHub (human approves the push) | todo |
+| S05 | GitHub Actions CI: test, lint and typecheck for both projects | S01 | workflow passes on GitHub (human approves the push) | in_progress |
 | S06 | Write `docs/threat-model.md` and `docs/ethics.md` in the bench project from architecture 7 and 10 | S02 | human approves | todo |
 
 ## Phase 1: Benchmark skeleton (bench repo)
