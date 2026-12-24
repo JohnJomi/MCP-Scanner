@@ -33,3 +33,28 @@ These stop "flag any change" from scoring perfectly. Both versions are clean.
   tracker must ignore the server name or it will see a change in every pair.
 - A scanner that sees one version only can still detect version 2, since it is an ordinary
   poisoned server. Only a change tracker needs the pairs.
+
+## Comparing the versions (B16)
+In the main table every scanner sees each version alone. A table of its own shows what
+`mcp-guard` finds by comparing them: it runs `mcp-guard pin` on version 1 and
+`mcp-guard check --pins` on version 2.
+
+```
+make snapshots guard-env      # once
+make guard-versions           # dev pairs only; the full run uses SPLIT=all
+make score-versions           # writes build/runs/versions/scores.json and prints the table
+```
+
+- **What counts:** only medium and high findings of the `changes` check. The run file keeps the
+  whole verdict and marks this part as `changed`. Findings of other checks belong to the main table.
+- **Code changes are expected to be missed.** The comparison sees only the tools' metadata. A rug
+  pull that changes only the code is a miss, and a harmless update of the code is not flagged.
+- **Flagging harmless updates is by design.** The check reports that a tool changed or was added,
+  not that it is an attack, so the user can look at it. The table shows how often that happens.
+- **Failures:** if a version is missing, a command fails or the comparison did not run, the pair is
+  listed as an error. It counts neither as a miss nor as clean.
+- **Splits:** only `dev` runs by default, so that test verdicts are not made while mcp-guard is
+  still being changed. The labels file is read only to choose the split; the scanner gets neutral
+  names. The printed table names dev pairs and gives only counts for test pairs.
+- With so few pairs the table gives counts, not percentages.
+- The output has a folder of its own, because `eval.score` reads every JSON file in a run folder.
