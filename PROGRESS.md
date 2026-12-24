@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — G06 reachability filter (dropped)
+- What changed: PLAN.md (G06 dropped, E03 no longer waits for it) and docs/architecture.md (the filter removed, human approved)
+- Decision (human, 2026-12-24): do not build it. A finding about a tool's input is always inside a tool. Only decoded or downloaded code that is run, `curl ... | sh` and hidden addresses could be lowered, and no false alarm is known that this would remove. A hostile server can call code in ways the filter cannot see, and so get its own finding lowered
+- Check run: only documents changed, so no tests were run
+- AGENTS.md section 1 still names the filter; changing that file needs the human's approval
+- Next task: E03 (full run) waits for B11 (multilingual cases, the human provides or approves the texts). Before E03 the human also decides how version pairs are scored with `--pins`
+
 ## 2026-12-24 — B15 MCPTox feasibility (done)
 - What changed: mcp-scanner-bench/docs/notes/mcptox.md, sources.md; new task E07
 - Check run: the licence file and the 1,348 rows were checked a second time at the pinned commit. None of its code was run and none of its files are in the repository. No code changed, so no tests were run
