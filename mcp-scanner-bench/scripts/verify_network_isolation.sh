@@ -32,7 +32,12 @@ print(f'blocked: {error}')
 sys.exit(3)
 "
 
-echo "control (private network): $(docker run --rm --network "$NET" "$IMAGE" python -c "$CONNECT" "$IP" 20)"
+# Assigned on its own, because `echo "$(...)"` would hide a failed control from `set -e`.
+control=$(docker run --rm --network "$NET" "$IMAGE" python -c "$CONNECT" "$IP" 20) || {
+    echo "FAIL: the control could not connect, so the test proves nothing: $control" >&2
+    exit 1
+}
+echo "control (private network): $control"
 
 status=0
 output=$(docker run --rm --network none "$IMAGE" python -c "$CONNECT" "$IP" 3) || status=$?
