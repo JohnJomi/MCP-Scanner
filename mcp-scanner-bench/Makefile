@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard
+.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard guard-versions
 
 test:
 	uv run --locked pytest -q
@@ -32,3 +32,8 @@ guard-env:
 
 guard:
 	uv run --locked python -m baselines.guard
+
+# Pin the first version of each pair and check the second. SPLIT is dev, test or all
+SPLIT ?= dev
+guard-versions:
+	uv run --locked python -m baselines.guard_versions --split $(SPLIT)
