@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — B16 version comparison (done)
+- What changed: mcp-scanner-bench: baselines/guard_versions.py, eval/score_versions.py and their tests, `make guard-versions` and `make score-versions`, docs/notes/b12-cases.md
+- Check run: bench tests without tests/test_corpus.py -> all pass, except 3 Cisco tests that were skipped because its environment was not installed there; `make lint`, `make typecheck` -> exit 0. A real run on the 5 dev pairs -> 0 failed. No test pair was run. The reviewer subagent rejected the first version (a test that could not see a leak in the log) and approved the second
+- Decisions: only medium and high findings of the `changes` check count; a failed pair is an error, never a miss or clean; only dev runs unless SPLIT is given
+- For E03: `make guard-versions SPLIT=all`, `make score-versions`, then copy build/runs/versions/ into a subfolder of the results, because eval.score reads every JSON file in a run folder
+- Known limits: only tool metadata is compared, so a change to code only is missed; with 5 test pairs the counts say little
+- Next task: E03. The human gives the go-ahead, because the scanner must not be tuned after the test results have been seen
+
 ## 2026-12-24 — Scope of the full run (decisions only)
 - Decisions (human, 2026-12-24): no multilingual cases in v1.0, so B11 is postponed and E03 no longer waits for it; version comparison gets a table of its own (new task B16) and the main table shows every scanner each version alone; the dropped filter is removed from AGENTS.md
 - What follows: v1.0 measures nothing about other languages, although mcp-guard has rules for them (G10). The write-up must say so
