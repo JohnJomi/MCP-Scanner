@@ -168,12 +168,13 @@ def test_only_dev_runs_by_default(
     guard = fake(tmp_path, f"echo '{report(finding())}'; exit 1")
     monkeypatch.setattr(guard_versions, "load_labels", lambda path: cases)
     monkeypatch.setattr(guard_versions, "GuardAdapter", lambda: guard)
+    caplog.set_level("INFO")
     out = tmp_path / "out"
     assert guard_versions.main([str(snapshots(tmp_path)), str(out), *options]) == 0
     run = json.loads((out / "mcp-guard.json").read_text())
     assert run["splits"] == splits
     assert [r["after"]["case_id"] for r in run["results"]] == ids
-    assert "two-b" not in caplog.text
+    assert "pairs compared" in caplog.text and "two-b" not in caplog.text
 
 
 needs_scanner = pytest.mark.skipif(
