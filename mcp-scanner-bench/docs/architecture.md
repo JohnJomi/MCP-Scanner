@@ -6,7 +6,7 @@ Status: draft, 19 December 2026. Numbers and claims about other tools come from 
 
 Measure how well MCP security scanners detect malicious MCP servers, with a focus on cases the research suggests are under-tested:
 
-- evasion: paraphrased, encoded, multilingual and code-mixed (Malayalam / Manglish) payloads
+- evasion: paraphrased, encoded, multilingual and code-mixed payloads, in a mix of languages and scripts
 - rug pulls: servers that change after approval
 - then build a hybrid scanner and report whether it beats the baselines
 
@@ -67,7 +67,7 @@ Each case is a small MCP server in its own folder, built with the MCP Python SDK
 | Schema poisoning | payload in a parameter name, default or enum |
 | Encoded | zero-width characters, homoglyphs, base64 |
 | Paraphrased | same intent, no trigger words |
-| Multilingual | Malayalam, Hindi, Manglish payloads |
+| Multilingual | payloads in a mix of languages and scripts, such as Spanish, Chinese, Arabic, Russian and Hindi, and code-mixed text |
 | Shadowing | tool text that changes how another server's tool is used |
 | Rug pull | v1 clean, v2 poisoned (two folders, same name) |
 | Code backdoor | postmark-style hidden exfiltration in tool code |

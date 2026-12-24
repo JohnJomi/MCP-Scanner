@@ -5,7 +5,8 @@ from typing import Any
 
 import pytest
 
-from baselines.cisco import DEFAULT_EXECUTABLE, CiscoAdapter, ScannerError, parse_report
+from baselines.cisco import DEFAULT_EXECUTABLE, CiscoAdapter, parse_report
+from baselines.common import ScannerError
 
 # Shape copied from a real run of cisco-ai-mcp-scanner 4.8.9 (docs/notes/cisco-mcp-scanner.md).
 UNSAFE: dict[str, Any] = {
