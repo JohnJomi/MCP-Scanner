@@ -1,5 +1,6 @@
 """The metadata check: everything an AI model is shown before it uses a server."""
 
+from collections import Counter
 from collections.abc import Callable, Iterable, Iterator
 
 from mcp_guard.checks.characters import Hit, character_hits
@@ -7,8 +8,8 @@ from mcp_guard.checks.instructions import Own, instruction_hits, known_tools
 from mcp_guard.checks.language import language_hits
 from mcp_guard.checks.normalise import decoded
 from mcp_guard.checks.private_paths import Carriers, can_carry, private_path_hits
-from mcp_guard.checks.walk import Kind, Text, texts
-from mcp_guard.findings import Finding
+from mcp_guard.checks.walk import Kind, Place, Text, texts
+from mcp_guard.findings import MAX_FINDINGS, Finding, cut
 from mcp_guard.target import Target
 
 NAME = "metadata"
@@ -22,31 +23,63 @@ def check_metadata(target: Target) -> Iterable[Finding] | None:
     found = list(texts(target.metadata))
     tools = known_tools({t.tool for t in found if t.tool is not None})
     parameters: dict[str | None, set[str]] = {}
-    places: dict[str, str] = {}
+    places: dict[Place, str] = {}
     for t in found:
-        if t.kind == "name" and t.place.endswith(f"properties.{t.text}"):
+        if t.kind == "name" and t.place.step == t.text and _holds_parameters(t.place.parent):
             parameters.setdefault(t.tool, set()).add(t.text)
             places[t.place] = t.text
     own = {name: Own.of(tools, params) for name, params in parameters.items()}
     default = Own.of(tools)
     carriers = _carriers(found, places)
-    return [
-        _finding(text, hit, target.snapshot)
+    hits = [
+        (text, hit)
         for text in found
         for hit in _hits(text.text, text.kind, own.get(text.tool, default), carriers(text))
     ]
+    listed = [_finding(text, hit, target.snapshot) for text, hit in _most_important(hits)]
+    if left := len(hits) - len(listed):
+        note = f"{left} more findings are not listed"
+        listed.append(Finding(NAME, "low", None, note, "", target.snapshot))
+    return listed
 
 
-def _carriers(found: list[Text], places: dict[str, str]) -> Callable[[Text], Carriers]:
+def _most_important(hits: list[tuple[Text, Hit]]) -> list[tuple[Text, Hit]]:
+    """Return all hits, or if there are too many, the most severe ones that leave room for a note.
+
+    A flood about one tool should not hide the others. So within a severity, the first hit of each
+    kind for a tool goes before repeats, and the tools take turns.
+    """
+    if len(hits) <= MAX_FINDINGS:
+        return hits
+    severities = ("high", "medium", "low")
+    seen: Counter[tuple[str | None, ...]] = Counter()
+    ranks = []
+    for number, (text, (severity, message, _)) in enumerate(hits):
+        kind, tool = (text.tool, severity, message), (text.tool, severity)
+        ranks.append((severities.index(severity), seen[kind] > 0, seen[tool], number))
+        seen.update((kind, tool))
+    chosen = sorted(ranks)[: MAX_FINDINGS - 1]
+    return [hits[number] for _, number in sorted((rank[0], rank[-1]) for rank in chosen)]
+
+
+def _holds_parameters(place: Place | None) -> bool:
+    return place is not None and str(place.step).endswith("properties")
+
+
+def _carriers(found: list[Text], places: dict[Place, str]) -> Callable[[Text], Carriers]:
     """Return a lookup of the parameters that could carry a file's contents, for each text."""
-    types: dict[str, set[str]] = {}
-    fixed: set[str] = set()
+    # What each field belongs to, looked up once: a long key can have thousands of texts under it.
+    # No field of a schema has a dot in its name.
+    fields = {t.field for t in found}
+    described = {field: field.parent for field in fields if "." not in str(field.step)}
+    types: dict[Place, set[str]] = {}
+    fixed: set[Place] = set()
     for t in found:
-        parent, _, field = t.place.rpartition(".")
+        parent, field, in_list = described.get(t.field), str(t.field.step), t.place is not t.field
         if parent in places and t.kind != "name":
             if field.startswith("type"):
                 types.setdefault(parent, set()).add(t.text)
-            elif field == "const" or field.startswith("enum["):
+            elif field == ("enum" if in_list else "const"):
                 fixed.add(parent)
     able = {
         place
@@ -62,7 +95,7 @@ def _carriers(found: list[Text], places: dict[str, str]) -> Callable[[Text], Car
     names[None] = frozenset().union(*names.values())
 
     def of(t: Text) -> Carriers:
-        inside = t.kind == "text" and t.place.rpartition(".")[0] in able
+        inside = t.kind == "text" and described.get(t.field) in able
         return Carriers(names.get(t.tool, frozenset()), t.tool, inside)
 
     return of
@@ -70,7 +103,8 @@ def _carriers(found: list[Text], places: dict[str, str]) -> Callable[[Text], Car
 
 def _finding(text: Text, hit: Hit, file: str) -> Finding:
     severity, message, evidence = hit
-    return Finding(NAME, severity, text.tool, f"{text.place}: {message}", evidence, file)
+    tool = None if text.tool is None else cut(text.tool)
+    return Finding(NAME, severity, tool, f"{cut(str(text.place))}: {message}", evidence, file)
 
 
 def _hits(text: str, kind: Kind, own: Own, carriers: Carriers, layer: int = 0) -> Iterator[Hit]:

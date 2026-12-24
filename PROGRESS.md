@@ -2,6 +2,15 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — G12 limit on the size of the report (done)
+- What changed: mcp-guard: at most 200 metadata findings, the most severe first, with a note that counts the rest; long tool names and places are cut in the middle in the metadata and change checks; walk.py keeps a place as linked steps instead of a full text; limits shared in findings.py
+- Check run: in mcp-guard, `make test` -> 997 passed; `make lint`, `make typecheck` -> exit 0. In the bench, `pytest tests/test_guard.py` with this version installed -> 24 passed, so the adapter still reads the report
+- Result: a 180 KB snapshot with one very long tool name gave 96 MB of JSON and now gives 0.09 MB; one with a very long key took 1,480 MB of memory and now takes 38 MB
+- Review: approved by the reviewer subagent on the first round. It compared 6,000 random snapshots with the version before: no high or medium finding was lost. Keys that contain a dot or a bracket can give more findings now, because two different places no longer count as the same one. Two slow shapes it found were fixed afterwards
+- Known limits: with more than 200 findings some are not listed, only counted; two long names with the same length, start and end look the same once cut; the list of skipped folders has no limit
+- Found, not fixed: a hostile snapshot of about 1.9 MB with tens of thousands of parameters takes about 18 s, because of the parameter-name pattern in instructions.py. It was so before, and fixing it means changing a detection rule
+- Next task: human's choice. G06 (reachability filter) needs a design decision first, because following calls is what failed in G03; S06 and B15 are open too
+
 ## 2026-12-24 — G05 SARIF output (done)
 - What changed: mcp-guard: new sarif.py and the option `check PATH --format sarif`; findings carry a file and a line, which the JSON report leaves out; report.py split into running the checks and writing the report; tests/test_sarif.py and a copy of the official SARIF 2.1.0 schema with its notices in tests/sarif_schema/
 - Check run: in mcp-guard, `make test` -> 980 passed; `make lint`, `make typecheck` -> exit 0. The tests validate real scans against the official schema. The reviewer subagent approved it on the first round and found the JSON report identical to before on 70 generated servers; two of its suggestions were applied afterwards

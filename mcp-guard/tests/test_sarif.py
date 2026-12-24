@@ -9,8 +9,8 @@ import pytest
 from jsonschema import Draft4Validator
 
 from mcp_guard import cli, report
-from mcp_guard.checks import changes, code
-from mcp_guard.findings import Finding, Severity
+from mcp_guard.checks import changes
+from mcp_guard.findings import MAX_FINDINGS, Finding, Severity
 from mcp_guard.sarif import sarif_log
 from mcp_guard.target import Target, load_target
 
@@ -135,11 +135,12 @@ def test_a_metadata_finding_is_in_the_snapshot_at_its_tool(tmp_path: Path) -> No
         assert "~/.netrc" in result["properties"]["evidence"]
 
 
-def test_a_long_tool_name_is_cut_in_the_location_only(tmp_path: Path) -> None:
+def test_a_long_tool_name_is_cut_and_the_cut_is_visible(tmp_path: Path) -> None:
     folder = write_server(tmp_path / "s", [{"name": "n" * 5000, "description": ORDER}])
     for result in run_of(load_target(folder))["results"]:
-        assert result["locations"][0]["logicalLocations"][0]["name"] == "n" * 200
-        assert result["properties"]["tool"] == "n" * 5000
+        name = f"{'n' * 100}[... 4800 more characters ...]{'n' * 100}"
+        assert result["locations"][0]["logicalLocations"][0]["name"] == name
+        assert result["properties"]["tool"] == name
 
 
 def test_text_about_the_whole_server_names_no_tool() -> None:
@@ -187,7 +188,7 @@ def test_a_file_that_cannot_be_parsed_is_a_warning_at_that_file(tmp_path: Path) 
 
 def test_a_flood_of_findings_is_valid_and_says_that_it_was_cut() -> None:
     results = run_of(Target(None, {"s.py": "eval('x')\n" * 1000}))["results"]
-    assert len(results) == code.MAX_FINDINGS
+    assert len(results) == MAX_FINDINGS
     assert "more not listed" in results[-1]["message"]["text"] and results[-1]["locations"] == []
 
 
@@ -363,3 +364,15 @@ def test_the_json_report_is_byte_for_byte_what_it_was(
 }
 """
     )
+
+
+@pytest.mark.parametrize("letter", ["n", "\U0001f3f4", "\ud800"])
+def test_a_hostile_snapshot_gives_a_valid_report_of_bounded_size(letter: str) -> None:
+    order = f"{letter * 300} {ORDER}"
+    parameters = {f"{letter * 300}{n}": {"description": order} for n in range(1000)}
+    tool = {"name": letter * 50_000, "inputSchema": {"properties": parameters}}
+    scan = report.run_checks(Target({"tools": [tool]}))
+    assert scan.flagged and len(scan.findings) == MAX_FINDINGS
+    checked(scan)
+    assert len(json.dumps(report.json_report(scan), indent=2)) < 3_000_000
+    assert len(json.dumps(sarif_log(scan), indent=2)) < 5_000_000
