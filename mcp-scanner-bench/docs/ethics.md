@@ -38,12 +38,13 @@ Anything that looks like one goes to the project owner first and is not publishe
 ## Data and people
 
 - The cases contain no real user data, and the containers have no access to the host's files.
-- The core benchmark needs no API keys. The Cisco scanner runs locally, in a mode that needs no key.
+- Secrets, keys and `.env` files are never committed. The core benchmark needs no API keys. The Cisco scanner runs locally, in a mode that needs no key.
   Snyk Agent Scan needs an account token and sends tool descriptions to a remote service, so it is
   on hold until a person decides whether to use it.
 - `labels.yaml` is public and records who labelled each case. A second labeller's name is added only
   to the cases where they agree with our label.
-- The second labeller works without seeing our labels, and is asked to read the cases, not run them.
+- The second labeller will get the cases without our labels, and is asked to read them, not run them.
+  The labels are public, so this only works if they do not look them up here.
 - Only a person counts as a second labeller. Today every case lists only `claude`, an AI model, and
   the second review has not been done.
 - For the planned multilingual cases, someone fluent in the language writes or approves each payload.
@@ -55,7 +56,7 @@ interest, and readers should know about it.
 
 - **The author of mcp-guard also wrote the test cases.** The `test` split was therefore not unseen
   by the author, and any write-up of the results must say so.
-- To reduce the effect, each case was put in the `dev` or `test` split before the scanner was tuned.
+- To reduce the effect, each case in the corpus today was put in the `dev` or `test` split before the scanner was tuned.
   Only `dev` cases may be used for tuning, and headline results come from `test` only.
 - mcp-guard is run like any other scanner: through its command line, by an adapter, with the same
   result format. It does not import anything from the benchmark.
@@ -75,5 +76,5 @@ interest, and readers should know about it.
 - A detected case does not show that a model would have obeyed it. We have not measured that.
 - The first results, in [results/v0](../results/v0/README.md), only show that the harness works.
   They must not be quoted as a benchmark result.
-- Numbers are published only if they come from a script in this repository, with the output file
+- Benchmark numbers are published only if they come from a script in this repository, with the output file
   committed.
