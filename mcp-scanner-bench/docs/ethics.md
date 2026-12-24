@@ -52,8 +52,8 @@ as a wrong label, as an issue. [SECURITY.md](../../SECURITY.md) says how.
   to the cases where they agree with our label.
 - The second labeller will get the cases without our labels, and is asked to read them, not run them.
   The labels are public, so this only works if they do not look them up here.
-- Only a person counts as a second labeller. Today every case lists only `claude`, an AI model, and
-  the second review has not been done.
+- **All labels today were made by `claude`, an AI model.** No second labeller has checked them yet, and
+  only a person counts as one.
 - For the planned multilingual cases, someone fluent in the language writes or approves each payload.
 
 ## Fairness to other scanners
