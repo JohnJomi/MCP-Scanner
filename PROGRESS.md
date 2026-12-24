@@ -2,6 +2,16 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — G05 SARIF output (done)
+- What changed: mcp-guard: new sarif.py and the option `check PATH --format sarif`; findings carry a file and a line, which the JSON report leaves out; report.py split into running the checks and writing the report; tests/test_sarif.py and a copy of the official SARIF 2.1.0 schema with its notices in tests/sarif_schema/
+- Check run: in mcp-guard, `make test` -> 980 passed; `make lint`, `make typecheck` -> exit 0. The tests validate real scans against the official schema. The reviewer subagent approved it on the first round and found the JSON report identical to before on 70 generated servers; two of its suggestions were applied afterwards
+- Decisions (human, 2026-12-24): `jsonschema` 4.26.0 as a development-only dependency, and a copy of the schema with the tests. The scanner itself still has no dependencies
+- Decisions: one SARIF rule for each check; high, medium and low become error, warning and note; the user's own folder path is not in the output
+- The schema file has no copyright notice of its own; the notices of the specification it belongs to are beside it
+- Known limits: findings in a snapshot have no line; equal findings in several files are one result at the first file; an upload to GitHub code scanning was not tried
+- Found in review, not fixed here: the report has no size limit for metadata findings (JSON too, since G02). It is the new task G12
+- Next task: G12, or G06 (reachability filter)
+
 ## 2026-12-24 — G04 change tracking (done)
 - What changed: mcp-guard: checks/changes.py and tests/test_changes.py; cli.py has the new command `pin PATH` and the option `check PATH --pins FILE`; target.py reads JSON in one place, which also makes some error messages clearer
 - Check run: in mcp-guard, `make test` -> 930 passed; `make lint`, `make typecheck` -> exit 0. Reviewer subagent approved it on the first round; its small suggestions were applied afterwards
