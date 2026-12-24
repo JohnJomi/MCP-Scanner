@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — G04 change tracking (done)
+- What changed: mcp-guard: checks/changes.py and tests/test_changes.py; cli.py has the new command `pin PATH` and the option `check PATH --pins FILE`; target.py reads JSON in one place, which also makes some error messages clearer
+- Check run: in mcp-guard, `make test` -> 930 passed; `make lint`, `make typecheck` -> exit 0. Reviewer subagent approved it on the first round; its small suggestions were applied afterwards
+- Decisions: any change of a pinned tool is medium and so flags the server, because architecture 4.4 says to alert when a hash changes. Honest updates are therefore flagged too. A new tool is medium, a tool that is gone is a low note. `pin` prints to stdout and writes no file itself
+- Known limits: only tools are pinned, not prompts, resources, server instructions or code; the first version is trusted as it is; whoever can edit the pins file can hide a change; the old text cannot be shown, because only hashes are kept
+- For E03: the adapter in the bench does not use `--pins` yet. How the rug-pull pairs and the harmless updates are scored with it has to be decided before the full run
+- Next task: G05 (SARIF output). The human allowed `jsonschema` as a development-only dependency for it
+
 ## 2026-12-24 — G03 code check, patterns only (done)
 - What changed: mcp-guard: checks/code.py and tests/test_code.py; report.py registers the check; private_paths.py gained `names_secret_file`; cli.py says what the exit codes mean now. PLAN.md: G03 is `ast` patterns only, Semgrep moved to the new task G11
 - Check run: in mcp-guard, `make test` -> 860 passed; `make lint`, `make typecheck` -> exit 0. The tests also passed on Python 3.11 before the last docstring change. No bench case was used to tune this version
