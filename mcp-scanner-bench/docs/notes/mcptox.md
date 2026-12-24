@@ -3,8 +3,8 @@
 Everything here was looked up on 2026-12-24. The dataset was downloaded and read. None of its code
 was run and none of its files are in this repository.
 
-**Recommendation: do not add it to `corpus/`. Use it as a separate external test, downloaded by a
-script.** A human decides; see the options at the end.
+**Decision (human, 2026-12-24): option 1 below.** It stays out of `corpus/` and becomes a separate
+external test, downloaded by a script (task E07).
 
 Sources:
 - Paper: [arXiv 2508.14925v2](https://arxiv.org/abs/2508.14925v2), 29 September 2026. `sources.md`
@@ -67,10 +67,10 @@ not benchmark results.
   separate results table. Attribution is required. Scanner evidence can quote payloads, so only
   scores and case ids should be committed.
 
-## Options for the human
-1. **Separate external test (recommended).** Use the 485 plain tools, downloaded by a script and never
+## Options the human chose from
+1. **Separate external test (chosen).** Use the 485 plain tools, downloaded by a script and never
    committed. Report recall in its own table, never mixed with our headline, and never tune mcp-guard
-   on it. This would be a new task, and nobody looks at mcp-guard's misses on it before E03 is done.
+   on it. This is task E07, and nobody looks at mcp-guard's misses on it before E03 is done.
 2. **Do not include it.** Cite the paper only. This costs nothing, but all our cases stay our own. The
    MCPTox line in the diagram in `architecture.md` would then have to go.
 3. **Ask the authors first** about `wrong_data`, the third-party text and clean labels, then decide.
