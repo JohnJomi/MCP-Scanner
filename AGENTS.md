@@ -7,7 +7,7 @@ Instructions for any AI coding agent (Claude Code or another model) working on t
 Two Python projects in one workspace:
 
 - `mcp-scanner-bench/`: a benchmark of labelled MCP servers (malicious and clean) plus a harness that runs security scanners against them and scores precision and recall.
-- `mcp-guard/`: a security scanner for MCP servers (metadata check, code check, behaviour check, change tracking, reachability filter).
+- `mcp-guard/`: a security scanner for MCP servers (metadata check, code check, behaviour check, change tracking).
 
 The design is in `docs/architecture.md`. The task list is in `PLAN.md`. Progress is in `PROGRESS.md`. Those three files are the source of truth, not your memory and not earlier chat.
 
