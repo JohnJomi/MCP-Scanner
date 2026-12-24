@@ -64,7 +64,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 |---|---|---|---|---|
 | G01 | Package skeleton, `Finding` model, CLI `mcp-guard check <path-or-snapshot>`, JSON output | S01 | CLI runs on a fixture | done |
 | G02 | Metadata check: rules, Unicode normalisation, invisible chars, homoglyphs, non-Latin script detection | G01 | unit tests per rule | done |
-| G03 | Code check: `ast` rules + Semgrep rules (shell exec, network, file access, hardcoded addresses) | G01 | unit tests per rule | todo |
+| G03 | Code check: `ast` patterns visible inside one call (shell exec, network, file access, hardcoded addresses); values are not followed through the code (human decided 2026-12-24) | G01 | unit tests per rule | done |
 | G04 | Change tracking: hash store, diff report between snapshots | G01 | test detects a changed description | todo |
 | G05 | SARIF output | G01 | output validates against SARIF schema | todo |
 | G06 | Reachability filter for code findings | G03 | test downgrades unreachable finding | todo |
@@ -72,6 +72,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | G08 | (Optional) LLM judge behind a flag, off by default | G02 | ask human before starting | todo |
 | G09 | (Optional) Translate metadata in any language with a local open-source model, behind a flag, off by default. The tool is global, so choose by breadth of languages, not for particular ones. Check licences and quality across many languages and scripts first; ask the human before adding the model or any dependency | G02, B11 | results on the B11 cases with it on and off | todo |
 | G10 | Signals that work in any language: private paths together with the tool's own parameter names, and a note for non-English text in Latin letters. No new dependency | G02 | the same order is found in many languages, honest text in them is not flagged | done |
+| G11 | Semgrep rules for the code check, split from G03 (human decided 2026-12-24). Semgrep is a new dependency: ask the human before adding it | G03 | unit tests per rule | todo |
 | B14 | Adapter for mcp-guard via CLI, installed with `pip install -e ../mcp-guard` | G01, B07 | runs on corpus | done |
 
 ## Phase 5: Evaluation
