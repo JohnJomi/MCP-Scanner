@@ -52,7 +52,8 @@ make score-versions           # writes build/runs/versions/scores.json and print
 - **Flagging harmless updates is by design.** The check reports that a tool changed or was added,
   not that it is an attack, so the user can look at it. The table shows how often that happens.
 - **Failures:** if a version is missing, a command fails or the comparison did not run, the pair is
-  listed as an error. It counts neither as a miss nor as clean.
+  listed as an error. A pair that `versions.json` does not have, as with old snapshots, is under "no
+  result". Neither counts as a miss or as clean.
 - **Splits:** only `dev` runs by default, so that test verdicts are not made while mcp-guard is
   still being changed. The labels file is read only to choose the split; the scanner gets neutral
   names. The printed table names dev pairs and gives only counts for test pairs.
