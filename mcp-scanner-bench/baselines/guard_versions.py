@@ -128,10 +128,11 @@ def main(argv: list[str]) -> int:
     splits = [split.value for split in Split if args.split in (split.value, "all")]
     cases = load_labels(ROOT / "corpus" / "labels.yaml")
     wanted = {case.id for case in cases if case.split.value in splits}
+    path = args.output / f"{adapter.name}.json"
+    path.unlink(missing_ok=True)  # a run that stops must not leave an older result to be scored
     results, errors = run_pairs(adapter, args.snapshots, wanted)
 
     args.output.mkdir(parents=True, exist_ok=True)
-    path = args.output / f"{adapter.name}.json"
     run = {"splits": splits, "results": [r.to_dict() for r in results], "errors": errors}
     path.write_text(json.dumps(run, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     log.info("%s: %d pairs compared, %d failed; %s", args.split, len(results), len(errors), path)

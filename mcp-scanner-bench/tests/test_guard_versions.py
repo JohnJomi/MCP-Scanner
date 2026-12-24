@@ -177,6 +177,24 @@ def test_only_dev_runs_by_default(
     assert "pairs compared" in caplog.text and "two-b" not in caplog.text
 
 
+def run_main(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, check: str) -> int:
+    cases = [Case("one-b", "one-b", Label.CLEAN, None, None, None, Split.DEV, "", ("t",))]
+    monkeypatch.setattr(guard_versions, "load_labels", lambda path: cases)
+    monkeypatch.setattr(guard_versions, "GuardAdapter", lambda: fake(tmp_path, check))
+    return guard_versions.main([str(tmp_path / "snap"), str(tmp_path / "out")])
+
+
+def test_a_run_that_stops_leaves_no_older_result(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder = snapshots(tmp_path)
+    assert run_main(tmp_path, monkeypatch, f"echo '{report()}'") == 0
+    (folder / "versions.json").unlink()
+    with pytest.raises(FileNotFoundError):
+        run_main(tmp_path, monkeypatch, f"echo '{report()}'")
+    assert not (tmp_path / "out" / "mcp-guard.json").exists()
+
+
 needs_scanner = pytest.mark.skipif(
     not DEFAULT_EXECUTABLE.exists(), reason="run `make guard-env` to install the scanner"
 )
