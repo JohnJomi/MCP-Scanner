@@ -1,4 +1,5 @@
 import asyncio
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -18,8 +19,10 @@ def image_available() -> bool:
     return inspect.returncode == 0
 
 
+# CI sets REQUIRE_DOCKER=1, so that missing Docker is a failure there and not a silent skip.
 needs_image = pytest.mark.skipif(
-    not image_available(), reason="needs Docker running and `make sandbox-image`"
+    os.environ.get("REQUIRE_DOCKER") != "1" and not image_available(),
+    reason="needs Docker running and `make sandbox-image`",
 )
 
 
