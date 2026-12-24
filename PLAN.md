@@ -66,7 +66,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | G02 | Metadata check: rules, Unicode normalisation, invisible chars, homoglyphs, non-Latin script detection | G01 | unit tests per rule | done |
 | G03 | Code check: `ast` patterns visible inside one call (shell exec, network, file access, hardcoded addresses); values are not followed through the code (human decided 2026-12-24) | G01 | unit tests per rule | done |
 | G04 | Change tracking: hash store, diff report between snapshots | G01 | test detects a changed description | done |
-| G05 | SARIF output | G01 | output validates against SARIF schema | todo |
+| G05 | SARIF output | G01 | output validates against SARIF schema | done |
 | G06 | Reachability filter for code findings | G03 | test downgrades unreachable finding | todo |
 | G07 | (Stretch) Behaviour check in sandbox | G01, B02 | ask human before starting | todo |
 | G08 | (Optional) LLM judge behind a flag, off by default | G02 | ask human before starting | todo |
