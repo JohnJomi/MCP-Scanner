@@ -2,6 +2,15 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — S06 threat model and ethics (waiting for the human's approval)
+- What changed: mcp-scanner-bench/docs/threat-model.md and ethics.md, SECURITY.md, LICENSE and LICENSING.md
+- Check run: claims compared with the code, notes and labels by the reviewer subagent. It rejected the first version (writable `/dev/shm` not named; settings of mcp-guard said to be in the notes) and approved the second. No code changed, so no tests were run
+- Decisions (human, 2026-12-24): security problems are reported through GitHub's private vulnerability reporting, the rest as issues; 90 days after a private report to another server's maintainer the owner decides whether to publish; Apache-2.0 for all code, terms for the test cases decided at R03; the ethics page says plainly that an AI model made the labels
+- For the human: private vulnerability reporting must be switched on in the repository settings, or SECURITY.md describes a button that does not exist
+- Differences from the architecture, not changed there: 4.2 says only a temp folder is writable, but Docker's `/dev/shm` is too; 4.1 says every label is checked by a second person, which has not happened; 7 leaves out attacks that need access to the user's machine, and the threat model adds that harm done by the server itself is in scope
+- For R01 and R02: each repository needs its own LICENSE and SECURITY.md, the PyPI package needs the licence, and links from the bench docs to files in the root will break
+- Next task: B15 (MCPTox feasibility), or G06 after a design decision
+
 ## 2026-12-24 — G12 limit on the size of the report (done)
 - What changed: mcp-guard: at most 200 metadata findings, the most severe first, with a note that counts the rest; long tool names and places are cut in the middle in the metadata and change checks; walk.py keeps a place as linked steps instead of a full text; limits shared in findings.py
 - Check run: in mcp-guard, `make test` -> 997 passed; `make lint`, `make typecheck` -> exit 0. In the bench, `pytest tests/test_guard.py` with this version installed -> 24 passed, so the adapter still reads the report
