@@ -34,7 +34,7 @@ guard:
 	uv run --locked python -m baselines.guard
 
 # Pin the first version of each pair and check the second. SPLIT is dev, test or all
-SPLIT ?= dev
+SPLIT = dev
 guard-versions:
 	uv run --locked python -m baselines.guard_versions --split $(SPLIT)
 
