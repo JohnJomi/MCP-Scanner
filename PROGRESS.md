@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — G01 mcp-guard skeleton (done)
+- What changed: mcp-guard: findings.py, target.py, report.py, cli.py and their tests; `mcp-guard check <path>` in pyproject.toml. Also added task G09 (optional translation) to PLAN.md and architecture 4.4 (human approved)
+- Check run: in mcp-guard, `pytest` -> 53 passed; `ruff`, `mypy` -> exit 0. `mcp-guard check` on all 109 snapshots -> exit 0 for each, 0 findings, snapshots unchanged (a loading check, not a score: there are no checks yet)
+- Decisions: input is a .json snapshot, a case folder or a folder of Python files, only read; anything unreadable is an error (symlinks, non-UTF-8, over 2 MB); .git, .venv and __pycache__ are not read and are listed in `skipped`; report has checks_run so "not flagged" with no checks is visible; exit 0 none, 1 findings, 2 failed
+- For G02: add checks to `CHECKS` in report.py as `name -> (Target) -> findings`
+- For G03 and B14: only .py and .pyw are read; compiled or other-language code is not, and the report does not say so. B14 must treat exit 2 as an error
+- Next task: G02 (metadata check), after the human reviews this
+
 ## 2026-12-22 — B13 second-labeller review flow (done; the review itself is still to do)
 - What changed: harness/review.py (`export`, `report`, `sign`), tests/test_review.py, docs/notes/label-review.md
 - Check run: `pytest tests/test_review.py` -> 16 passed; export on the real snapshots -> 109 rows; report on a made-up test sheet with one planted disagreement -> exactly that one reported (test files not kept); `make lint`, `mypy` -> exit 0; CodeRabbit -> 0 findings (before the last two fixes)
