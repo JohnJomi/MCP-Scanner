@@ -2,7 +2,7 @@
 
 Ordered task list for building the project. Agents: follow `AGENTS.md`. Take the first `todo` task whose dependencies are `done`. Update the status here and log details in `PROGRESS.md`.
 
-Status values: `todo`, `in_progress`, `done`, `blocked`.
+Status values: `todo`, `in_progress`, `done`, `blocked`, `dropped`.
 
 IDs: `S` = setup, `B` = benchmark repo, `G` = scanner repo (mcp-guard), `E` = evaluation, `R` = release.
 
@@ -67,7 +67,7 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | G03 | Code check: `ast` patterns visible inside one call (shell exec, network, file access, hardcoded addresses); values are not followed through the code (human decided 2026-12-24) | G01 | unit tests per rule | done |
 | G04 | Change tracking: hash store, diff report between snapshots | G01 | test detects a changed description | done |
 | G05 | SARIF output | G01 | output validates against SARIF schema | done |
-| G06 | Reachability filter for code findings | G03 | test downgrades unreachable finding | todo |
+| G06 | Reachability filter for code findings. Dropped (human decided 2026-12-24): since G03 it could lower very few findings, and a hostile server could use it to hide its own | G03 | none | dropped |
 | G07 | (Stretch) Behaviour check in sandbox | G01, B02 | ask human before starting | todo |
 | G08 | (Optional) LLM judge behind a flag, off by default | G02 | ask human before starting | todo |
 | G09 | (Optional) Translate metadata in any language with a local open-source model, behind a flag, off by default. The tool is global, so choose by breadth of languages, not for particular ones. Check licences and quality across many languages and scripts first; ask the human before adding the model or any dependency | G02, B11 | results on the B11 cases with it on and off | todo |
