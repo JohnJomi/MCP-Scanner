@@ -3,8 +3,8 @@
 This repository holds a scanner for MCP servers (`mcp-guard`) and a benchmark for such scanners
 (`mcp-scanner-bench`).
 
-**The servers in `mcp-scanner-bench/corpus/` are malicious or suspicious on purpose.** That is not a
-vulnerability. Do not run them outside the sandbox.
+**Many of the servers in `mcp-scanner-bench/corpus/` are malicious on purpose.** That is not a
+vulnerability. Do not run any of them outside the sandbox.
 
 ## Reporting a problem
 
