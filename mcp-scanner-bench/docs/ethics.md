@@ -63,8 +63,9 @@ interest, and readers should know about it.
   miss.
 - Scanners do not all read the same things. We run Cisco MCP Scanner with its YARA rules only, on
   metadata and not on code. Its results describe that setup, not everything the product can do.
-- Results name the scanner's version, and the settings we used are written down in
-  [notes](notes/).
+- Results name the scanner's version. The settings for Cisco MCP Scanner are in
+  [its notes](notes/cisco-mcp-scanner.md). mcp-guard runs with its default settings, by the command
+  in [its adapter](../baselines/guard.py).
 
 ## Limits of the claims
 
