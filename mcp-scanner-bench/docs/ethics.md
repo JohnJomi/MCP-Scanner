@@ -36,10 +36,16 @@ Whoever finds what looks like a real vulnerability in a public server tells the 
 nothing is published. The owner reports it privately to the maintainer of that server. After 90 days
 the owner decides whether to publish it, also if the maintainer has not answered.
 
+## Reporting a problem to us
+
+Security problems in this repository can be reported privately on GitHub, and everything else, such
+as a wrong label, as an issue. [SECURITY.md](../../SECURITY.md) says how.
+
 ## Data and people
 
 - The cases contain no real user data, and the containers have no access to the host's files.
-- Secrets, keys and `.env` files are never committed. The core benchmark needs no API keys. The Cisco scanner runs locally, in a mode that needs no key.
+- Secrets, keys and `.env` files are never committed.
+- The core benchmark needs no API keys. The Cisco scanner runs locally, in a mode that needs no key.
   Snyk Agent Scan needs an account token and sends tool descriptions to a remote service, so it is
   on hold until a person decides whether to use it.
 - `labels.yaml` is public and records who labelled each case. A second labeller's name is added only
@@ -57,8 +63,9 @@ interest, and readers should know about it.
 
 - **The author of mcp-guard also wrote the test cases.** The `test` split was therefore not unseen
   by the author, and any write-up of the results must say so.
-- To reduce the effect, each case in the corpus today was put in the `dev` or `test` split before the scanner was tuned.
-  Only `dev` cases may be used for tuning, and headline results come from `test` only.
+- To reduce the effect, each case in the corpus today was put in the `dev` or `test` split before the
+  scanner was tuned. Only `dev` cases may be used for tuning, and headline results come from `test`
+  only.
 - mcp-guard is run like any other scanner: through its command line, by an adapter, with the same
   result format. It does not import anything from the benchmark.
 - If a scanner fails on a case, the case is listed as an error. It is not counted as clean or as a
