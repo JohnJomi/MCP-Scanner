@@ -93,6 +93,6 @@ Checkpoint: human reviews results before release.
 |---|---|---|---|---|
 | R01 | Split into two GitHub repos; bench adapter switches to pinned PyPI version | E05 | bench runs from clean clone | todo |
 | R02 | Publish mcp-guard to PyPI (human runs the upload) | R01 | `pip install mcp-guard` works | todo |
-| R03 | Freeze benchmark v1.0; upload dataset to Hugging Face (human approves) | R01 | tag v1.0 exists | todo |
+| R03 | Freeze benchmark v1.0; decide the licence of the test cases and labels (human), and update LICENSING.md; upload dataset to Hugging Face (human approves) | R01 | tag v1.0 exists | todo |
 | R04 | Results site on GitHub Pages built from `results/v1.0/` | R03 | site loads; numbers match files | todo |
 | R05 | READMEs with headline result, reproduction steps, limitations, ethics | R03 | human approves | todo |
