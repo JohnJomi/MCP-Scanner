@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard guard-versions
+.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard guard-versions score-versions
 
 test:
 	uv run --locked pytest -q
@@ -37,3 +37,6 @@ guard:
 SPLIT ?= dev
 guard-versions:
 	uv run --locked python -m baselines.guard_versions --split $(SPLIT)
+
+score-versions:
+	uv run --locked python -m eval.score_versions build/runs/versions
