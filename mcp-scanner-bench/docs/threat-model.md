@@ -22,7 +22,7 @@ after the user has approved the server.
 The defender is the scanner. In this model it can read the metadata and the source, run the server
 in a sandbox, and keep a history of versions. Not every scanner does all of this. The two that have
 adapters today, Cisco MCP Scanner and our own mcp-guard, only read files. A check that runs the
-server is a stretch goal for mcp-guard and is not built. Its known limits are in
+server is a stretch goal for mcp-guard and is not built. The known limits of mcp-guard are in
 [PROGRESS.md](../../PROGRESS.md).
 
 ## Attacks covered
@@ -79,18 +79,19 @@ benchmark. They run only in Docker. Each container is started with these limits
 | Files | read-only, except temporary folders in memory: a 16 MB `/tmp` and the 64 MB `/dev/shm` that Docker adds. Programs there cannot be started directly, but Python can still run a script from them |
 | Host folders | none are mounted; the case's files are copied into the image |
 | User | a normal user (10001), with all Linux capabilities dropped and `no-new-privileges` set |
-| Resources | 256 MB of memory and 64 processes. There is no CPU limit |
+| Resources | 256 MB of memory plus the same amount of swap, and 64 processes. There is no CPU limit |
 
 Building a case's image only copies files, with the network off. When the harness takes a snapshot,
 it gives up on a server after 120 seconds.
 
 **The sink.** Some tests check what a server tries to send out. They use a private Docker network
-that holds only the test server and a fake endpoint, the sink, which writes down each request. This
+that holds only the test server and a fake endpoint, the sink, which writes down the requests it gets. This
 network has no route to the internet or to the host. The sink records HTTP only. Attempts over email
 protocols, DNS or raw TCP are contained but not recorded.
 
 **What was checked.** Automated tests check the user, the read-only files, the missing network, and
-that a server in the sink network can reach the sink but not the host or an outside address. The
+that a server in the sink network can reach the sink but not the host or an outside address. No test
+checks the dropped capabilities, `no-new-privileges` or the memory and process limits. The
 recorded results are from Docker Desktop on macOS. Running the same tests on Linux in CI is not
 finished (task S05).
 
