@@ -33,8 +33,8 @@ Publishing still has a cost: someone could copy a case. We limit that in these w
 ## Disclosure
 
 Whoever finds what looks like a real vulnerability in a public server tells the project owner, and
-nothing is published. The owner reports it privately to the maintainer of that server. After 90 days
-the owner decides whether to publish it, also if the maintainer has not answered.
+nothing is published. The owner reports it privately to the maintainer of that server. Ninety days
+after that report, the owner decides whether to publish it, also if the maintainer has not answered.
 
 ## Reporting a problem to us
 
