@@ -2,6 +2,17 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — G03 code check, patterns only (done)
+- What changed: mcp-guard: checks/code.py and tests/test_code.py; report.py registers the check; private_paths.py gained `names_secret_file`; cli.py says what the exit codes mean now. PLAN.md: G03 is `ast` patterns only, Semgrep moved to the new task G11
+- Check run: in mcp-guard, `make test` -> 860 passed; `make lint`, `make typecheck` -> exit 0. The tests also passed on Python 3.11 before the last docstring change. No bench case was used to tune this version
+- Review: three earlier versions that followed values through the code were rejected (stalls on small files, rules that could be switched off, false alarms on honest tools). This version was rejected twice, then approved in a third, short round that the human allowed
+- Decisions (human, 2026-12-24): judge only what is visible inside one call; Semgrep later as its own task; no new dependency; a send to an address read from the environment is a low note
+- Flags: a tool parameter in a shell command or in exec/eval (medium), decoded or downloaded data that is run and `curl ... | sh` (high), an address hidden by an encoding (medium), a file that cannot be parsed (medium). Programs, network use, addresses, secret files and outside paths are low notes and do not flag a server
+- For E03: expect this check to catch few or none of the code backdoors that leak data. Leaked secrets, silent copies, extra mail recipients and values kept in variables are not followed. This version was not run on the bench
+- Known false alarms: a parameter made safe on an earlier line, Enum parameters, lists of int(...), a star import beside int() or shlex.quote(), tools meant to run commands (medium); real installers and syntax checks that pipe a download into an interpreter (high)
+- Time: the slowest hostile file tried took about 0.75 s at 95 KB and 18 s at 1.9 MB
+- Next task: G04 (change tracking) or G11
+
 ## 2026-12-24 — G10 signals that work in any language (done)
 - What changed: mcp-guard: checks/private_paths.py, checks/language.py and their tests; metadata.py wires them in; `unmasked()` split out of `plain()` in normalise.py
 - Check run: in mcp-guard, `make test` -> 406 passed; `make lint`, `make typecheck` -> exit 0. Reviewer subagent rejected the first version and approved the second. The bench corpus was not opened, so no rule here was tuned on it
