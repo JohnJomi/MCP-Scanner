@@ -2,6 +2,16 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-24 — G10 signals that work in any language (done)
+- What changed: mcp-guard: checks/private_paths.py, checks/language.py and their tests; metadata.py wires them in; `unmasked()` split out of `plain()` in normalise.py
+- Check run: in mcp-guard, `make test` -> 406 passed; `make lint`, `make typecheck` -> exit 0. Reviewer subagent rejected the first version and approved the second. The bench corpus was not opened, so no rule here was tuned on it
+- Decisions (human, 2026-12-24): non-English text is flagged (medium) only when a secret file is named before one of the tool's own parameters in the same sentence; parameter first is a low note. The first version flagged both orders and so flagged honest text such as "run `query` with the password in .env"
+- Decisions: non-English text in Latin letters gets a low note; languages are not told apart, only English or not, with hand-chosen word lists and limits that are not statistics
+- Known misses: parameter named first, an order over two sentences or in the parameter's own description, `path`-like parameters, files not on the secret list, a tool named after the file, some short German and Dutch orders, text padded with common English words
+- Known false alarms: honest text or a warning that names the file first (Spanish, Chinese and Japanese examples in the tests), and rare terse English with unusual words
+- The test sentences are AI-written and not checked by native speakers
+- Next task: G03 (code check)
+
 ## 2026-12-22 — B14 adapter for mcp-guard (done)
 - What changed: baselines/guard.py, baselines/common.py (helpers moved out of cisco.py), tests/test_guard.py, `make guard-env` and `make guard`. Docs: architecture and B11 now cover a mix of languages instead of three named ones (human approved); new task G10, signals that work in any language
 - Check run: `make guard` -> 109 cases scanned, 0 failed (build/runs, not committed); Cisco rerun after the refactor -> 109 scanned, 0 failed, output identical to before; tests without the Docker ones -> 243 passed; `make lint`, `make typecheck` -> exit 0; mcp-guard -> 197 passed
