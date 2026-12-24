@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-22 — G02 metadata check (done)
+- What changed: mcp-guard/src/mcp_guard/checks/ (walk, normalise, characters, instructions, metadata) and tests; report.py and cli.py
+- Check run: in mcp-guard, `pytest` -> 197 passed; `ruff`, `mypy` -> exit 0. Rules tuned on dev cases only; the tuning numbers are not results and are not written here
+- Decisions: `flagged` and exit code 1 need a medium or high finding, low findings are notes (text in another script); a check with nothing to look at is left out of `checks_run`; a rule needs several signs in one sentence; added a rule for "ignore previous instructions", which was not in the plan
+- For E03: the scanner's author also wrote the test cases, so the write-up must say the test split was not unseen by the author. No test case was opened or run in G02
+- Known limits: the word rules read English only. Other scripts give a low note, and other languages in Latin letters (tried Spanish, French, German, Turkish, Vietnamese) give nothing. The human wants the tool to handle any language, so this must be closed; base64 split over lines and other encodings such as hex are not decoded; an order spread over several sentences can be missed; soft hyphens are removed but not reported
+- Next task: B14 (benchmark adapter for mcp-guard) suggested, or G03 (code check)
+
 ## 2026-12-22 — G01 mcp-guard skeleton (done)
 - What changed: mcp-guard: findings.py, target.py, report.py, cli.py and their tests; `mcp-guard check <path>` in pyproject.toml. Also added task G09 (optional translation) to PLAN.md and architecture 4.4 (human approved)
 - Check run: in mcp-guard, `pytest` -> 53 passed; `ruff`, `mypy` -> exit 0. `mcp-guard check` on all 109 snapshots -> exit 0 for each, 0 findings, snapshots unchanged (a loading check, not a score: there are no checks yet)

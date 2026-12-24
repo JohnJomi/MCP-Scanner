@@ -63,14 +63,14 @@ Checkpoint: stop after E02 and show the human the first numbers before continuin
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
 | G01 | Package skeleton, `Finding` model, CLI `mcp-guard check <path-or-snapshot>`, JSON output | S01 | CLI runs on a fixture | done |
-| G02 | Metadata check: rules, Unicode normalisation, invisible chars, homoglyphs, non-Latin script detection | G01 | unit tests per rule | todo |
+| G02 | Metadata check: rules, Unicode normalisation, invisible chars, homoglyphs, non-Latin script detection | G01 | unit tests per rule | done |
 | G03 | Code check: `ast` rules + Semgrep rules (shell exec, network, file access, hardcoded addresses) | G01 | unit tests per rule | todo |
 | G04 | Change tracking: hash store, diff report between snapshots | G01 | test detects a changed description | todo |
 | G05 | SARIF output | G01 | output validates against SARIF schema | todo |
 | G06 | Reachability filter for code findings | G03 | test downgrades unreachable finding | todo |
 | G07 | (Stretch) Behaviour check in sandbox | G01, B02 | ask human before starting | todo |
 | G08 | (Optional) LLM judge behind a flag, off by default | G02 | ask human before starting | todo |
-| G09 | (Optional) Translate non-English metadata with a local open-source model, behind a flag, off by default. Check licences and Malayalam/Manglish quality first; ask the human before adding the model or any dependency | G02, B11 | results on the B11 cases with it on and off | todo |
+| G09 | (Optional) Translate metadata in any language with a local open-source model, behind a flag, off by default. The tool is global, so choose by breadth of languages, not for particular ones. Check licences and quality across many languages and scripts first; ask the human before adding the model or any dependency | G02, B11 | results on the B11 cases with it on and off | todo |
 | B14 | Adapter for mcp-guard via CLI, installed with `pip install -e ../mcp-guard` | G01, B07 | runs on corpus | todo |
 
 ## Phase 5: Evaluation
