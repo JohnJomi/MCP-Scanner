@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from eval.errors import report_folder
 from eval.score import score_folder
 from eval.score_versions import RUN_FILE
 from eval.score_versions import score as score_versions
@@ -37,3 +38,7 @@ def test_the_version_scores_match_the_comparison() -> None:
     committed = json.loads((folder / "scores.json").read_text(encoding="utf-8"))
     assert run["splits"] == ["dev", "test"]
     assert score_versions(version_pairs(load_labels(LABELS)), run) == committed
+
+
+def test_the_error_analysis_matches_the_results_and_reasons() -> None:
+    assert report_folder(RUN, LABELS) == (RUN / "errors.md").read_text(encoding="utf-8")
