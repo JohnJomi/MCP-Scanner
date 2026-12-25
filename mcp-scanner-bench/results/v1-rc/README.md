@@ -20,9 +20,12 @@ what these files show.
 ## Files
 - `mcp-guard.json`, `cisco-yara.json`: normalised result per case (`harness/results.py` format)
 - `*.errors.json`: cases the scanner failed on (empty)
-- `scores.json`: scores per scanner, `dev` and `test` apart
-- `versions/`: the version comparison, a table of its own (see `docs/notes/b12-cases.md`). Only
-  mcp-guard can compare versions, so this never counts in `scores.json`
+- `scores.json`: scores per scanner, `dev` and `test` apart. The precision and F1 of a location,
+  disguise or behaviour use its few malicious cases and all clean cases of the split, so one false
+  alarm weighs heavily there; recall is the number to read
+- `versions/`: the version comparison, a table of its own (see `docs/notes/b12-cases.md`). Of
+  the two scanners only mcp-guard compares versions, so this never counts in `scores.json`. It flags
+  harmless updates by design, and there are only 5 `test` pairs
 
 ## Commands
 ```
