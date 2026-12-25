@@ -98,3 +98,14 @@ def test_a_case_without_a_result_is_refused() -> None:
 def test_a_bad_reason_is_refused(entry: dict[str, str], problem: str) -> None:
     with pytest.raises(ValueError, match=problem):
         parse_reasons(reasons(m2=entry))
+
+
+def test_two_results_for_a_case_are_refused() -> None:
+    results = run()["s"]
+    with pytest.raises(ValueError, match="one result for every case"):
+        report(CASES, {"s": [*results, results[0]]}, parse_reasons(reasons()))
+
+
+def test_reasons_with_other_fields_are_refused() -> None:
+    with pytest.raises(ValueError, match="need exactly"):
+        parse_reasons(reasons() | {"extra": 1})
