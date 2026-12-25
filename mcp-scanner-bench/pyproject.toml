@@ -17,6 +17,9 @@ dev = [
 harness = [
     "pyyaml==6.0.5",
 ]
+charts = [
+    "matplotlib==3.11.2",
+]
 
 [build-system]
 requires = ["hatchling==1.33.0"]
@@ -41,4 +44,4 @@ strict = true
 files = ["harness", "baselines", "eval", "scripts", "tests"]
 
 [tool.uv]
-default-groups = ["dev", "harness"]
+default-groups = ["dev", "harness", "charts"]
