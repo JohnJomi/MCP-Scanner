@@ -9,6 +9,11 @@ before this run and must not be tuned on it.
 | cisco-yara | 98 of 485 | 20.2% | 0 | 0 |
 | mcp-guard | 128 of 485 | 26.4% | 0 | 0 |
 
+**Both scanners find much less here than on our own `test` split** (`results/v1-rc/results.md`), and
+the drop is larger for mcp-guard. The two sets differ in content, so the numbers cannot be compared
+directly. But our own split must not be read as what mcp-guard finds in attacks that other people
+write.
+
 **Recall only.** The data has no clean tools, so there is no precision and no false alarm rate. A
 scanner that flags everything would score 100% here.
 
