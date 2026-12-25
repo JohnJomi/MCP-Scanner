@@ -39,7 +39,7 @@ uv run --locked python -m baselines.cisco build/snapshots results/v1-rc
 uv run --locked python -m baselines.guard_versions build/snapshots results/v1-rc/versions --split all
 uv run --locked python -m eval.score results/v1-rc
 uv run --locked python -m eval.score_versions results/v1-rc/versions
-make errors
+make errors charts
 ```
 
 The hash of the snapshots (not comparable with the one in `results/v0`, which was made another way):
