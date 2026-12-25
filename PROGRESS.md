@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-25 — E04 charts and results table (done)
+- What changed: mcp-scanner-bench: eval/charts.py, tests/test_charts.py, `make charts`, results/v1-rc/results.md and figures/ (generated), matplotlib 3.11.2 in a dependency group `charts`
+- Check run: bench tests without tests/test_corpus.py -> 304 passed, 8 skipped because the scanners were not installed there; `make lint`, `make typecheck` -> exit 0; a second run of `make charts` gives the same files. The reviewer subagent recounted every number and approved
+- Decisions: SVG figures; only `test` is drawn; a group with fewer than 5 cases gets an outline and the words "too few to judge"; pandas and scikit-learn from the tech stack were not needed
+- For v1.0: the limits in eval/charts.py (labels by an AI model, which Cisco analyzers ran, why `code` shows nothing caught) are fixed text about v1-rc and must be checked again
+- Next task: E07 MCPTox
+
 ## 2026-12-25 — E05 error analysis (done)
 - What changed: mcp-scanner-bench: eval/errors.py, tests/test_errors.py, `make errors`, results/v1-rc/errors.md (generated) and error-reasons.yaml (written by hand)
 - Check run: bench tests without tests/test_corpus.py -> all pass, except 8 that were skipped because the scanners were not installed there; `make lint`, `make typecheck` -> exit 0. The reviewer subagent rejected one wrong reason, then approved
