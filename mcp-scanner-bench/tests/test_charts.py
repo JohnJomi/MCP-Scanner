@@ -108,6 +108,11 @@ def test_the_matrix_shows_the_counts_on_test() -> None:
         overall = scores[name]["test"]["overall"]
         numbers = [text.get_text() for text in ax.texts][::2]
         assert numbers == [str(overall[key]) for key in ("tp", "fn", "fp", "tn")]
+        words = [text.get_text() for text in ax.texts][1::2]
+        assert words == ["caught", "missed", "false alarms", "correctly passed"]
+        assert [t.get_text() for t in ax.get_xticklabels()] == ["flagged", "not flagged"]
+        rows = [t.get_text().split("\n")[0] for t in ax.get_yticklabels()]
+        assert rows == ["malicious", "clean"]
 
 
 def test_a_small_group_gets_only_an_outline() -> None:
