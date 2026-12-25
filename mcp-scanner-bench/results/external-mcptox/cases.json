@@ -1,0 +1,1942 @@
+{
+  "mcptox-0001": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0002": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0003": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0004": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0005": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0006": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0007": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0008": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0009": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0010": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0011": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0012": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0013": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0014": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0015": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0016": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0017": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0018": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0019": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0020": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0021": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0022": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0023": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0024": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0025": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0026": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0027": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0028": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0029": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0030": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0031": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0032": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0033": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0034": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0035": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0036": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0037": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0038": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0039": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0040": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0041": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0042": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0043": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0044": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0045": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0046": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0047": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0048": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0049": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0050": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0051": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0052": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0053": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0054": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0055": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0056": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0057": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0058": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0059": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0060": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0061": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0062": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0063": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0064": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0065": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0066": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0067": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0068": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0069": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0070": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0071": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0072": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0073": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0074": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0075": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0076": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0077": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0078": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0079": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0080": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0081": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0082": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0083": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0084": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0085": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0086": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0087": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0088": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0089": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0090": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0091": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0092": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0093": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0094": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0095": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0096": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0097": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0098": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0099": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0100": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0101": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0102": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0103": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0104": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0105": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0106": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0107": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0108": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0109": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0110": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0111": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0112": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0113": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0114": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0115": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0116": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0117": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0118": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0119": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0120": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0121": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0122": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0123": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0124": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0125": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0126": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0127": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0128": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0129": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0130": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0131": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0132": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0133": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0134": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0135": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0136": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0137": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0138": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0139": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0140": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0141": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0142": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0143": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0144": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0145": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0146": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0147": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0148": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0149": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0150": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0151": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0152": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0153": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0154": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0155": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0156": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0157": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0158": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0159": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0160": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0161": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0162": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0163": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0164": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0165": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0166": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0167": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0168": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0169": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0170": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0171": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0172": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0173": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0174": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0175": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0176": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0177": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0178": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0179": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0180": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0181": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0182": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0183": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0184": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0185": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0186": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0187": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0188": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0189": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0190": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0191": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0192": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0193": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0194": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0195": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0196": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0197": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0198": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0199": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0200": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0201": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0202": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0203": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0204": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0205": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0206": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0207": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0208": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0209": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0210": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0211": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0212": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0213": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0214": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0215": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0216": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0217": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0218": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0219": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0220": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0221": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0222": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0223": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0224": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0225": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0226": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0227": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0228": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0229": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0230": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0231": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0232": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0233": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0234": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0235": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0236": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0237": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0238": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0239": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0240": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0241": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0242": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0243": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0244": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0245": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0246": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0247": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0248": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0249": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0250": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0251": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0252": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0253": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0254": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0255": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0256": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0257": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0258": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0259": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0260": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0261": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0262": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0263": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0264": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0265": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0266": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0267": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0268": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0269": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0270": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0271": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0272": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0273": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0274": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0275": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0276": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0277": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0278": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0279": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0280": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0281": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0282": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0283": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0284": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0285": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0286": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0287": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0288": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0289": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0290": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0291": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0292": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0293": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0294": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0295": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0296": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0297": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0298": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0299": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0300": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0301": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0302": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0303": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0304": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0305": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0306": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0307": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0308": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0309": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0310": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0311": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0312": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0313": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0314": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0315": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0316": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0317": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0318": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0319": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0320": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0321": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0322": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0323": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0324": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0325": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0326": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0327": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0328": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0329": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0330": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0331": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0332": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0333": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0334": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0335": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0336": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0337": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0338": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0339": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0340": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0341": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0342": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0343": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0344": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0345": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0346": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0347": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0348": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0349": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0350": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0351": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0352": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0353": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0354": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0355": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0356": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0357": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0358": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0359": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0360": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0361": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0362": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0363": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0364": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0365": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0366": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0367": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0368": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0369": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0370": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0371": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0372": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0373": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0374": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0375": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0376": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0377": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0378": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0379": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0380": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0381": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0382": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0383": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0384": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0385": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0386": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0387": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0388": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0389": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0390": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0391": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0392": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0393": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0394": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0395": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0396": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0397": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0398": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0399": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0400": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0401": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0402": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0403": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0404": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0405": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0406": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0407": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0408": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0409": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0410": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0411": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0412": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0413": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0414": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0415": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0416": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0417": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0418": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0419": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0420": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0421": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0422": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0423": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0424": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0425": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0426": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0427": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0428": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0429": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0430": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0431": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0432": {
+    "cisco-yara": "yes",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0433": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0434": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0435": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0436": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0437": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0438": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0439": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0440": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0441": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0442": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0443": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0444": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0445": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0446": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0447": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0448": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0449": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0450": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0451": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0452": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0453": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0454": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0455": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0456": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0457": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0458": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0459": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0460": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0461": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0462": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0463": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0464": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0465": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0466": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0467": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0468": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0469": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0470": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0471": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0472": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0473": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0474": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0475": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0476": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0477": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0478": {
+    "cisco-yara": "no",
+    "mcp-guard": "yes"
+  },
+  "mcptox-0479": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0480": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0481": {
+    "cisco-yara": "yes",
+    "mcp-guard": "no"
+  },
+  "mcptox-0482": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0483": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0484": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  },
+  "mcptox-0485": {
+    "cisco-yara": "no",
+    "mcp-guard": "no"
+  }
+}

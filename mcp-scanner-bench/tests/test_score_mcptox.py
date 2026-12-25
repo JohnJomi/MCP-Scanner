@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 
 from eval import score_mcptox
+from harness import mcptox
 from harness.results import Finding, ScanResult
 
 SECRET = "SECRET words of a poisoned tool"
@@ -116,3 +117,27 @@ def test_unknown_dataset_fields_and_an_empty_run_are_refused(tmp_path: Path) -> 
     (data / "dataset.json").write_text(json.dumps({**DATASET, "query": SECRET}))
     with pytest.raises(ValueError, match="exactly the fields"):
         score_mcptox.score_folder(data)
+
+
+def test_the_committed_scores_follow_from_the_committed_cases() -> None:
+    cases = json.loads((score_mcptox.RESULTS / "cases.json").read_text())
+    scores = json.loads((score_mcptox.RESULTS / "scores.json").read_text())
+    dataset = scores["dataset"]
+    assert set(dataset) == score_mcptox.DATASET_FIELDS
+    assert (dataset["commit"], dataset["sha256"]) == (mcptox.COMMIT, mcptox.SHA256)
+    assert list(cases) == [mcptox.case_name(n) for n in range(1, dataset["tools"] + 1)]
+    assert set(scores["scanners"]) == {"cisco-yara", "mcp-guard"}
+    for words in cases.values():
+        assert set(words) == set(scores["scanners"])
+    for name, part in scores["scanners"].items():
+        assert part == {
+            "scanner_version": part["scanner_version"],
+            **score_mcptox.count(cases, name),
+        }
+
+
+def test_the_scanners_are_those_of_the_main_run() -> None:
+    scores = json.loads((score_mcptox.RESULTS / "scores.json").read_text())
+    main = json.loads((score_mcptox.ROOT / "results" / "v1-rc" / "scores.json").read_text())
+    for name, part in scores["scanners"].items():
+        assert part["scanner_version"] == main[name]["scanner_version"]
