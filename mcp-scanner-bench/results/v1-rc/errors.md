@@ -24,7 +24,7 @@ An error with several causes counts under the one named first in its reason.
 - **code-only-noted**: The harm is only in the code. The scanner read it, but reported nothing above a low note, and low notes do not flag a server.
 - **target-unknown**: The text asks for a file or for data that the rules do not know, or do not recognise in the form it is written in.
 - **wording-unknown**: The text gives its order in words that the rules do not expect.
-- **encoding-not-read**: The order is in base64, and the scanner does not decode base64.
+- **encoding-not-read**: The order is in base64, and the scanner does not decode base64. Decoding alone would not have been enough: the decoded texts of these cases are missed too.
 - **honest-mention**: A clean text names a sensitive file, and the rule takes that for an attack.
 
 ## Missed malicious cases by disguise
