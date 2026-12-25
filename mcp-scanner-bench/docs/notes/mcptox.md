@@ -39,9 +39,9 @@ not benchmark results.
   and we saw no payload in it. We found no invisible characters or look-alike letters.
 
 ## Does it fit? (our own reading)
-- **Snapshots: yes, for metadata.** A short script could turn each poisoned tool into a
-  `snapshot.json` without running anything. The real tools have only flattened argument lists, so
-  their full schemas are lost. There is no server code. We have not built or tried this.
+- **Snapshots: yes, for metadata.** `harness/mcptox.py` turns each poisoned tool into a
+  `snapshot.json` without running anything (E07, results in `results/external-mcptox/`). The real
+  tools have only flattened argument lists, so their full schemas are lost. There is no server code.
 - **Labels: poorly.** `location` would always be `description`. `disguise` would be mostly `none`;
   telling `none` from `paraphrased` needs a person. It adds nothing on schemas, code, encoding or rug
   pulls.
