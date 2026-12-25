@@ -40,7 +40,9 @@ uv run --locked python -m eval.score_versions results/v1-rc/versions
 - **Labels** were made by an AI model only. No second person has checked them yet.
 - **Small.** With 24 malicious `test` cases, one case moves recall by about four points, and the
   groups per location or disguise have between 1 and 15 cases.
-- **Cisco ran with its offline YARA rules only.** Its other analyzers need an API key or a remote
-  service. `static` mode reads tool metadata only, so it cannot see attacks that are only in code.
+- **Cisco ran with its offline YARA rules only.** Its API, LLM, behavioural and VirusTotal
+  analyzers need a key, a language model or a remote service, so they were not run and might find
+  more. The offline `readiness` and `schema` analyzers were not run either: the first is about
+  reliability, not security, and the second checks `$ref` links, which no snapshot has.
 - **Snyk Agent Scan is not included**: it needs a token and sends tool descriptions to Snyk (B08).
 - **No multilingual cases**, so nothing here says how the scanners do in other languages.
