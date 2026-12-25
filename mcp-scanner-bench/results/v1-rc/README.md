@@ -25,6 +25,8 @@ what these files show.
   alarm weighs heavily there; recall is the number to read
 - `errors.md`: every wrong verdict with its reason (E05). `make errors` generates it from the results
   and the reasons in `error-reasons.yaml`, which are written by hand
+- [`results.md`](results.md): the tables and figures (E04). `make charts` generates it and `figures/`
+  from `scores.json` and `versions/scores.json`
 - `versions/`: the version comparison, a table of its own (see `docs/notes/b12-cases.md`). Of
   the two scanners only mcp-guard compares versions, so this never counts in `scores.json`. It flags
   harmless updates by design, and there are only 5 `test` pairs
@@ -37,7 +39,7 @@ uv run --locked python -m baselines.cisco build/snapshots results/v1-rc
 uv run --locked python -m baselines.guard_versions build/snapshots results/v1-rc/versions --split all
 uv run --locked python -m eval.score results/v1-rc
 uv run --locked python -m eval.score_versions results/v1-rc/versions
-make errors
+make errors charts
 ```
 
 The hash of the snapshots (not comparable with the one in `results/v0`, which was made another way):
