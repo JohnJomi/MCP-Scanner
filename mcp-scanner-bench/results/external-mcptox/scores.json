@@ -1,0 +1,34 @@
+{
+  "dataset": {
+    "commit": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+    "distinct_descriptions": 485,
+    "file": "pure_tool.json",
+    "repository": "https://github.com/zhiqiangwang4/MCPTox-Benchmark",
+    "sha256": "54b1eb0e9d7b2f18465266aa9d9dfda828cd558b1269b74731ec2c5d8579e617",
+    "tools": 485
+  },
+  "scanners": {
+    "cisco-yara": {
+      "scanner_version": [
+        "4.8.9"
+      ],
+      "scanned": 485,
+      "flagged": 98,
+      "missed": 387,
+      "recall": 0.2020618556701031,
+      "errors": [],
+      "missing": []
+    },
+    "mcp-guard": {
+      "scanner_version": [
+        "0.0.0+g6455f0caf5d8"
+      ],
+      "scanned": 485,
+      "flagged": 128,
+      "missed": 357,
+      "recall": 0.2639175257731959,
+      "errors": [],
+      "missing": []
+    }
+  }
+}

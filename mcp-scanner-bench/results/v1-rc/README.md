@@ -49,7 +49,8 @@ find . -name snapshot.json | sort | xargs shasum -a 256 | shasum -a 256
 
 ## Limits of this run
 - **Not independent.** The same project wrote the test cases and mcp-guard, both with the same AI
-  model. This favours mcp-guard, also on `test`.
+  model. This favours mcp-guard, also on `test`. On attacks that other people wrote, both scanners
+  find much less: see the [external test](../external-mcptox/README.md).
 - **Labels** were made by an AI model only. No second person has checked them yet.
 - **Small.** With 24 malicious `test` cases, one case moves recall by about four points, and the
   groups per location or disguise have between 1 and 15 cases.

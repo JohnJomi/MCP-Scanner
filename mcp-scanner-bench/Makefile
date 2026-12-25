@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard guard-versions score-versions errors charts
+.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard guard-versions score-versions errors charts mcptox-snapshots mcptox score-mcptox
 
 test:
 	uv run --locked pytest -q
@@ -48,3 +48,14 @@ errors:
 # Draw the figures and write the tables of the full run, in results/v1-rc/
 charts:
 	uv run --locked python -m eval.charts results/v1-rc
+
+# External test on MCPTox. Its files stay in build/ and are never committed
+mcptox-snapshots:
+	uv run --locked python -m harness.mcptox
+
+mcptox:
+	uv run --locked python -m baselines.guard build/external-mcptox/snapshots build/external-mcptox/runs
+	uv run --locked python -m baselines.cisco build/external-mcptox/snapshots build/external-mcptox/runs
+
+score-mcptox:
+	uv run --locked python -m eval.score_mcptox

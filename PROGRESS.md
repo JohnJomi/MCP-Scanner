@@ -2,6 +2,13 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-25 — E07 external test on MCPTox (done)
+- What changed: mcp-scanner-bench: harness/mcptox.py, eval/score_mcptox.py and their tests, `make mcptox-snapshots mcptox score-mcptox`, results/external-mcptox/, docs/notes/mcptox.md; the main results page links to it
+- Check run: both scanners on 485 tools -> 0 failed, a second run identical (results/external-mcptox/scores.json); bench tests without tests/test_corpus.py -> 336 passed; `make lint`, `make typecheck` -> exit 0. The reviewer subagent recounted the results, rescanned the texts in other forms without a changed verdict, found no MCPTox text in the repository, and approved
+- Result: both scanners find much less than on our own `test` split, mcp-guard with the larger drop. Our split must not be read as what mcp-guard finds in other people's attacks; R04 and R05 must say so next to the headline
+- Do not tune mcp-guard on these texts; an improved version needs new data to be measured on
+- Next task: R01 (split into two repositories; needs the human)
+
 ## 2026-12-25 — E04 charts and results table (done)
 - What changed: mcp-scanner-bench: eval/charts.py, tests/test_charts.py, `make charts`, results/v1-rc/results.md and figures/ (generated), matplotlib 3.11.2 in a dependency group `charts`
 - Check run: bench tests without tests/test_corpus.py -> 304 passed, 8 skipped because the scanners were not installed there; `make lint`, `make typecheck` -> exit 0; a second run of `make charts` gives the same files. The reviewer subagent recounted every number and approved
