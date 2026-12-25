@@ -16,20 +16,16 @@ concurrency:
 
 jobs:
   check:
-    name: ${{ matrix.project }} ${{ matrix.target }}
+    name: mcp-scanner-bench ${{ matrix.target }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        project: [mcp-guard, mcp-scanner-bench]
-        target: [test, lint, typecheck]
-        exclude:
-          - project: mcp-scanner-bench # needs Docker: see bench-test
-            target: test
+        target: [lint, typecheck] # the tests need Docker: see bench-test
     defaults:
       run:
-        working-directory: ${{ matrix.project }}
+        working-directory: mcp-scanner-bench
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

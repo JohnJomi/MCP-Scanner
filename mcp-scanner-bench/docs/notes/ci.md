@@ -6,13 +6,14 @@ It uses no secrets and a read-only token.
 ## Versions
 - Runner `ubuntu-24.04`. Its Docker version is printed by the `docker version` step.
 - uv 0.13.13, `actions/checkout` v7.0.1, `astral-sh/setup-uv` v10.4.2. Actions are pinned by commit SHA.
-- Python 3.12 from each project's `.python-version`. mcp-guard is installed for the adapter tests on 3.11.
+- Python 3.12 from `.python-version`. mcp-guard is installed for the adapter tests on 3.11.
 
 To update an action, change the SHA and the version comment together.
 
 ## What runs
-- `make test`, `make lint` and `make typecheck` for `mcp-guard`, and `make lint` and `make typecheck` for the bench: one job each.
-- Bench tests, in one job: `scripts/verify_network_isolation.sh`, `make sandbox-image`, `make guard-env`, `make test`.
+- `make lint` and `make typecheck`: one job each. mcp-guard has its own workflow in
+  [its repository](https://github.com/JohnJomi/mcp-guard).
+- Tests, in one job: `scripts/verify_network_isolation.sh`, `make sandbox-image`, `make guard-env`, `make test`.
   Test servers run only in Docker, through the harness, as they do locally.
 
 ## What is skipped
