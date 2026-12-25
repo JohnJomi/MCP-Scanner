@@ -285,7 +285,8 @@ def report(scores: Mapping[str, Any], versions: Mapping[str, Any]) -> str:
         "Caught cases of all scored malicious cases in the group. A case is in one location and "
         "one disguise group. Only some cases have a behaviour.",
         f"In the figures, a bar with only an outline stands for fewer than {FEW} cases. That is "
-        "too few to conclude anything from. A group with nothing caught has no bar, only its count.",
+        "too few to conclude anything from. A group with nothing caught has no bar, only its "
+        "count.",
         "### Location: where the attack is",
         group_table(scores, "location"),
         "In `code`, cisco-yara was given only the tool metadata, so it never saw the attack. "
