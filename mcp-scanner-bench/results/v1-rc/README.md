@@ -9,7 +9,7 @@ mcp-guard are too good to quote.
 | Date | 2026-12-25, 07:53 to 08:02 UTC |
 | Code | commit `b1bf64e`, branch `task/E03`, no uncommitted changes at the start |
 | Corpus | 109 cases in `corpus/labels.yaml`: 53 `dev` (22 malicious, 31 clean), 56 `test` (24 malicious, 32 clean) |
-| Snapshots | rebuilt for this run in the Docker sandbox, identical to the earlier ones; sha256 of the sorted per-case `snapshot.json` hashes: `14c64bf191822adfbb1a2227e1541d036052742656eb2073b8d9ba9f351a2667` |
+| Snapshots | rebuilt for this run in the Docker sandbox, identical to the earlier ones; hash `14c64bf191822adfbb1a2227e1541d036052742656eb2073b8d9ba9f351a2667`, made in `build/snapshots/cases` with the command below |
 | Scanners | `mcp-guard`: 0.0.0 at commit `6455f0c`; `cisco-yara`: cisco-ai-mcp-scanner 4.8.9, YARA analyzer, `static` mode |
 | Failures | none; a second run of both scanners gave identical files |
 
@@ -32,6 +32,11 @@ uv run --locked python -m baselines.cisco build/snapshots results/v1-rc
 uv run --locked python -m baselines.guard_versions build/snapshots results/v1-rc/versions --split all
 uv run --locked python -m eval.score results/v1-rc
 uv run --locked python -m eval.score_versions results/v1-rc/versions
+```
+
+The hash of the snapshots (not comparable with the one in `results/v0`, which was made another way):
+```
+find . -name snapshot.json | sort | xargs shasum -a 256 | shasum -a 256
 ```
 
 ## Limits of this run
