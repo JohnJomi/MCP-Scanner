@@ -48,7 +48,7 @@ not benchmark results.
 - **Clean cases: none labelled.** The 45 original tool lists could serve, but nobody has labelled them
   clean. Without them we can report recall only, not precision or false positives.
 - **Third-party text: yes,** the real servers' tool descriptions. Most of their repositories show an
-  MIT or Apache-2.0 licence. For `kpu-mcp` GitHub shows none, and the AdFin repository was not found.
+  MIT or Apache-2.0 licence. For one GitHub shows none, and one repository was not found.
 - **Personal data and secrets:** we found no API keys with a simple pattern search. A few addresses
   use real mail providers; they look like placeholders, but we did not check. Payloads also use
   ordinary domains such as `attacker.com`, while ours use only `.invalid`.
