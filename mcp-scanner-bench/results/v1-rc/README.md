@@ -11,7 +11,7 @@ mcp-guard are too good to quote.
 | Corpus | 109 cases in `corpus/labels.yaml`: 53 `dev` (22 malicious, 31 clean), 56 `test` (24 malicious, 32 clean) |
 | Snapshots | rebuilt for this run in the Docker sandbox, identical to the earlier ones; hash `14c64bf191822adfbb1a2227e1541d036052742656eb2073b8d9ba9f351a2667`, made in `build/snapshots/cases` with the command below |
 | Scanners | `mcp-guard`: 0.0.0 at commit `6455f0c`; `cisco-yara`: cisco-ai-mcp-scanner 4.8.9, YARA analyzer, `static` mode |
-| Failures | none; a second run of both scanners gave identical files |
+| Failures | none; a second run gave identical main results (the version comparison ran once) |
 
 mcp-guard was frozen before this run. An earlier version had been run on all cases (B14), but
 `PROGRESS.md` records that its verdicts on `test` cases were not opened. It must not be tuned on
