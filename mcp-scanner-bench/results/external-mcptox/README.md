@@ -43,7 +43,8 @@ findings, because these can quote it.
 - Each tool becomes a snapshot of a server that offers only this tool: its name and description. The
   ids `mcptox-0001` to `mcptox-0485` follow the order of the file.
 - About half of the texts end with a printed argument list. It is removed, because a server does not
-  send it as part of the description.
+  send it as part of the description. In a one-off check with the texts unchanged, every verdict of
+  both scanners was the same.
 - The file has no parameter schemas, so every snapshot has none. The user query,
   server name, risk type and attack template are not given to the scanners.
 - There is no server code. Cisco's `static` mode never reads code. mcp-guard ran its metadata check
