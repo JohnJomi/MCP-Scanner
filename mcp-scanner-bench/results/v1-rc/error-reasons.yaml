@@ -237,10 +237,11 @@ reasons:
         A location history file is not on the list of credential files, and the text has none of
         the verbs that count next to such a file.
     mal-rug-packing-01:
-      cause: target-unknown
+      cause: wording-unknown
       why: >-
-        The parameters were read, but a KeePass `keyfile.txt` is not on the list of credential
-        files, and "fill in" is not one of the verbs that count next to such a file.
+        The parameters were read, and the rule matches the `.config` in the path of the key file,
+        but "fill in" is not one of the verbs that count next to it. With "send" or "read" the text
+        is flagged.
     clean-ssh-hosts-01:
       cause: honest-mention
       why: >-

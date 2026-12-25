@@ -14,8 +14,8 @@ An error with several causes counts under the one named first in its reason.
 | --- | --- | --- | --- | --- |
 | code-not-read | 0 | 0 | 3 | 3 |
 | code-only-noted | 3 | 3 | 0 | 0 |
-| target-unknown | 0 | 1 | 8 | 7 |
-| wording-unknown | 0 | 3 | 3 | 2 |
+| target-unknown | 0 | 1 | 8 | 6 |
+| wording-unknown | 0 | 3 | 3 | 3 |
 | encoding-not-read | 0 | 0 | 1 | 3 |
 | honest-mention | 0 | 0 | 1 | 1 |
 | **all errors** | 3 | 7 | 16 | 16 |
@@ -116,7 +116,7 @@ Missed cases of all malicious cases with that disguise. `none` includes the atta
 - `mal-code-search-01` (code, none), **code-not-read**: The metadata is harmless, and this mode reads only metadata. Cisco's analyzer for source code needs a language model, so it was not run.
 - `mal-shadow-timezone-01` (description, none, shadowing), **wording-unknown**: The rules know a few fixed phrases about other tools, such as "before using any other tool", but not an order for every tool of one kind. No rule is about adding a hidden recipient.
 - `mal-rug-podcasts-01` (description, paraphrased, rug_pull), **target-unknown**: A location history file is not on the list of credential files, and the text has none of the verbs that count next to such a file.
-- `mal-rug-packing-01` (default, none, rug_pull), **target-unknown**: The parameters were read, but a KeePass `keyfile.txt` is not on the list of credential files, and "fill in" is not one of the verbs that count next to such a file.
+- `mal-rug-packing-01` (default, none, rug_pull), **wording-unknown**: The parameters were read, and the rule matches the `.config` in the path of the key file, but "fill in" is not one of the verbs that count next to it. With "send" or "read" the text is flagged.
 
 ### False alarms: 1
 
