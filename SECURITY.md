@@ -8,9 +8,9 @@ vulnerability. Do not run any of them outside the sandbox.
 
 ## Reporting a problem
 
-- **A security problem in our own code**, such as a way for a test server to get out of its sandbox: open the **Security** tab of this
-  repository and choose **Report a vulnerability**. Only the people who maintain this repository can
-  see the report.
+- **A security problem in our own code**, such as a way for a test server to get out of its sandbox:
+  open the **Security** tab of this repository and choose **Report a vulnerability**. Only the people
+  who maintain this repository can see the report.
 - **A wrong label or any other bug**: open an issue.
 
 Do not put real secrets or other people's data in a report. If you found a vulnerability in someone
