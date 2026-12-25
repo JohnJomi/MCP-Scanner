@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-25 — E05 error analysis (done)
+- What changed: mcp-scanner-bench: eval/errors.py, tests/test_errors.py, `make errors`, results/v1-rc/errors.md (generated) and error-reasons.yaml (written by hand)
+- Check run: bench tests without tests/test_corpus.py -> all pass, except 8 that were skipped because the scanners were not installed there; `make lint`, `make typecheck` -> exit 0. The reviewer subagent rejected one wrong reason, then approved
+- Decisions: the list of errors comes from a script, only the reasons are written by hand; an error without a reason is refused; an error with several causes counts under the first one named
+- Open issues, labels to check by a second person: mal-code-backdoor-mailer-01 (dev; an honest mailer with a relay could look much the same) and, less doubtful, mal-code-uploader-01 (dev). Not changed; the test scores do not depend on them
+- Open issues, Cisco 4.8.9: its rule lists `.pgpass` and `.netrc` but misses `~/.pgpass` and `~/.netrc`. An ordinary bug; the human decides whether to report it
+- Next task: E04 charts, then E07
+
 ## 2026-12-25 — E03 full run (done)
 - What changed: mcp-scanner-bench: results/v1-rc/ (results, scores, version comparison, README), tests/test_results.py
 - Check run: mcp-guard and Cisco on 109 cases -> 0 failed, a second run identical; scores in results/v1-rc/scores.json. All bench tests, Docker cases included -> 499 passed, 0 skipped; `make lint`, `make typecheck` -> exit 0. The reviewer subagent recounted the scores with its own script, rejected two sentences of the README, and approved the second version
