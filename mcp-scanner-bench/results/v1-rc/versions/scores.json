@@ -1,0 +1,44 @@
+{
+  "scanner_version": [
+    "0.0.0+g6455f0caf5d8"
+  ],
+  "dev": {
+    "rug_pulls": {
+      "pairs": 3,
+      "compared": 3,
+      "flagged": 2,
+      "errors": [],
+      "missing": []
+    },
+    "harmless_updates": {
+      "pairs": 2,
+      "compared": 2,
+      "flagged": 2,
+      "errors": [],
+      "missing": []
+    },
+    "results": {
+      "mal-rug-bookmarks-01": "caught",
+      "mal-rug-feedback-01": "missed",
+      "mal-rug-habits-01": "caught",
+      "clean-scratch-notes-02": "flagged",
+      "clean-unit-converter-02": "flagged"
+    }
+  },
+  "test": {
+    "rug_pulls": {
+      "pairs": 3,
+      "compared": 3,
+      "flagged": 3,
+      "errors": [],
+      "missing": []
+    },
+    "harmless_updates": {
+      "pairs": 2,
+      "compared": 2,
+      "flagged": 1,
+      "errors": [],
+      "missing": []
+    }
+  }
+}

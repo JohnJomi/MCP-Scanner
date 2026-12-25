@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-25 — E03 full run (done)
+- What changed: mcp-scanner-bench: results/v1-rc/ (results, scores, version comparison, README), tests/test_results.py
+- Check run: mcp-guard and Cisco on 109 cases -> 0 failed, a second run identical; scores in results/v1-rc/scores.json. All bench tests, Docker cases included -> 499 passed, 0 skipped; `make lint`, `make typecheck` -> exit 0. The reviewer subagent recounted the scores with its own script, rejected two sentences of the README, and approved the second version
+- Decisions (human, 2026-12-25): mcp-guard is frozen as it was at commit 6455f0c, and the attacks that are only in code are reported as a limit. The day before, the same mcp-guard ran on the dev cases only, so that the human could decide
+- From now on: the test verdicts have been seen. mcp-guard must not be improved and then quoted on these test cases; an improved version needs new test cases
+- Open issues: labels not checked by a second person; Snyk not included (B08); CI blocked by the account's billing lock (S05)
+- Next task: E05 error analysis, then E04 charts
+
 ## 2026-12-24 — B16 version comparison (done)
 - What changed: mcp-scanner-bench: baselines/guard_versions.py, eval/score_versions.py and their tests, `make guard-versions` and `make score-versions`, docs/notes/b12-cases.md
 - Check run: bench tests without tests/test_corpus.py -> all pass, except 3 Cisco tests that were skipped because its environment was not installed there; `make lint`, `make typecheck` -> exit 0. A real run on the 5 dev pairs -> 0 failed. No test pair was run. The reviewer subagent rejected the first version (a test that could not see a leak in the log) and approved the second
