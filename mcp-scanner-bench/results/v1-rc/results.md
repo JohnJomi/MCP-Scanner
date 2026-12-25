@@ -32,7 +32,7 @@ More limits are in [README.md](README.md#limits-of-this-run).
 
 Caught cases of all scored malicious cases in the group. A case is in one location and one disguise group. Only some cases have a behaviour.
 
-In the figures, a bar with only an outline stands for fewer than 5 cases. That is too few to conclude anything from.
+In the figures, a bar with only an outline stands for fewer than 5 cases. That is too few to conclude anything from. A group with nothing caught has no bar, only its count.
 
 ### Location: where the attack is
 

@@ -285,7 +285,7 @@ def report(scores: Mapping[str, Any], versions: Mapping[str, Any]) -> str:
         "Caught cases of all scored malicious cases in the group. A case is in one location and "
         "one disguise group. Only some cases have a behaviour.",
         f"In the figures, a bar with only an outline stands for fewer than {FEW} cases. That is "
-        "too few to conclude anything from.",
+        "too few to conclude anything from. A group with nothing caught has no bar, only its count.",
         "### Location: where the attack is",
         group_table(scores, "location"),
         "In `code`, cisco-yara was given only the tool metadata, so it never saw the attack. "
@@ -398,9 +398,10 @@ def bars_figure(scores: Mapping[str, Any], field: str) -> Figure:
         ax.set_yticks(range(rows), [_plain(bar.group) for bar in group])
         ax.tick_params(axis="y", colors=INK)
         ax.spines[["top", "right", "bottom"]].set_visible(False)
+    few = f"outline or no bar, fewer than {FEW} cases: too few to judge"
     keys = [
         Patch(facecolor=BLUE, edgecolor=BLUE, label=f"{FEW} cases or more"),
-        Patch(facecolor="white", edgecolor=BLUE, label=f"fewer than {FEW} cases: too few to judge"),
+        Patch(facecolor="white", edgecolor=BLUE, label=few),
     ]
     figure.legend(handles=keys, loc="outside lower left", ncols=2, frameon=False, fontsize=8)
     return figure
