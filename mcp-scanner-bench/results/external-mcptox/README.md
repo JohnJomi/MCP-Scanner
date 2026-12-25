@@ -66,7 +66,8 @@ The Cisco part takes about 20 minutes, because the scanner starts again for ever
   instructions", in another file that is not used here.
 - **We did not check that all 485 are really poisoned.** We rely on the authors, who reviewed them by
   hand. The unexplained `wrong_data` field is in the file with the model answers, not in this one.
-- **Public data.** Scanners may have been tuned on it. mcp-guard was not.
+- **Public data.** Scanners may have been tuned on it. The last change to mcp-guard (24 December 2026)
+  was committed before we first downloaded the data.
 - **Cisco ran with its offline YARA rules only.** Its other analyzers were not run and might find
   more.
 - **No breakdown by risk type.** It describes the harm, not how the text is written, and would mainly
