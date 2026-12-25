@@ -130,3 +130,17 @@ def test_real_scanner_passes_a_plain_tool(tmp_path: Path) -> None:
 @needs_scanner
 def test_real_version_names_the_installed_code() -> None:
     assert re.fullmatch(r"0\.0\.0\+g[0-9a-f]{12}(\.dirty)?", GuardAdapter().version())
+
+
+@pytest.mark.parametrize(
+    ("origin", "expected"),
+    [
+        ({"url": "https://x.invalid/g", "vcs_info": {"vcs": "git", "commit_id": "ab" * 20}}, True),
+        ({}, False),  # from a package index
+    ],
+)
+def test_version_names_the_commit_of_a_git_install(
+    monkeypatch: pytest.MonkeyPatch, origin: dict[str, Any], expected: bool
+) -> None:
+    monkeypatch.setattr("baselines.guard.package_info", lambda *_: f"0.1.0\n{json.dumps(origin)}")
+    assert GuardAdapter().version() == ("0.1.0+gabababababab" if expected else "0.1.0")
