@@ -6,7 +6,7 @@ Status values: `todo`, `in_progress`, `done`, `blocked`, `dropped`.
 
 IDs: `S` = setup, `B` = benchmark repo, `G` = scanner repo (mcp-guard), `E` = evaluation, `R` = release.
 
-Both projects live in this one git repo until R01 splits them.
+The benchmark lives in this repo. mcp-guard was split off in R01 and has [its own repo](https://github.com/JohnJomi/mcp-guard); its tasks stay in this plan.
 
 ## Phase 0: Setup
 
@@ -93,8 +93,8 @@ Checkpoint: human reviews results before release.
 
 | ID | Task | Depends | Check | Status |
 |---|---|---|---|---|
-| R01 | Split into two GitHub repos; bench adapter switches to pinned PyPI version | E05 | bench runs from clean clone | todo |
-| R02 | Publish mcp-guard to PyPI (human runs the upload) | R01 | `pip install mcp-guard` works | todo |
+| R01 | Split into two GitHub repos; the bench installs mcp-guard from its repo at a fixed commit (human approved 2026-12-25; PyPI follows in R02) | E05 | bench runs from clean clone | todo |
+| R02 | Publish mcp-guard to PyPI (human runs the upload); then `make guard-env` switches to the pinned PyPI version | R01 | `pip install mcp-guard` works | todo |
 | R03 | Freeze benchmark v1.0; decide the licence of the test cases and labels (human), and update LICENSING.md; upload dataset to Hugging Face (human approves) | R01 | tag v1.0 exists | todo |
 | R04 | Results site on GitHub Pages built from `results/v1.0/` | R03 | site loads; numbers match files | todo |
 | R05 | READMEs with headline result, reproduction steps, limitations, ethics | R03 | human approves | todo |
