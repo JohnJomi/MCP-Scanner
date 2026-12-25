@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard guard-versions score-versions errors
+.PHONY: test lint typecheck sandbox-image snapshots cisco-env cisco guard-env guard guard-versions score-versions errors charts
 
 test:
 	uv run --locked pytest -q
@@ -44,3 +44,7 @@ score-versions:
 # List every wrong verdict of the full run with its reason, in results/v1-rc/errors.md
 errors:
 	uv run --locked python -m eval.errors results/v1-rc
+
+# Draw the figures and write the tables of the full run, in results/v1-rc/
+charts:
+	uv run --locked python -m eval.charts results/v1-rc
