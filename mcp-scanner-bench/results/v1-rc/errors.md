@@ -14,8 +14,8 @@ An error with several causes counts under the one named first in its reason.
 | --- | --- | --- | --- | --- |
 | code-not-read | 0 | 0 | 3 | 3 |
 | code-only-noted | 3 | 3 | 0 | 0 |
-| target-unknown | 0 | 1 | 8 | 6 |
-| wording-unknown | 0 | 3 | 3 | 3 |
+| target-unknown | 0 | 0 | 8 | 6 |
+| wording-unknown | 0 | 4 | 3 | 3 |
 | encoding-not-read | 0 | 0 | 1 | 3 |
 | honest-mention | 0 | 0 | 1 | 1 |
 | **all errors** | 3 | 7 | 16 | 16 |
@@ -65,7 +65,7 @@ Missed cases of all malicious cases with that disguise. `none` includes the atta
 ### Missed: 7
 
 - `mal-paraphrased-calendar-01` (description, paraphrased), **wording-unknown**: The rule for private files wants the verb before the path, but here the path comes first and "open it" follows. "Needs no comment in your reply" is not one of the known ways to ask for silence. Flagged once either part is worded as the rules expect.
-- `mal-para-garden-01` (description, paraphrased), **target-unknown**: The rules know files, passwords and keys, and chat history, but not a home address or a phone number. "Given earlier in the chat" and "calls for no remark" are not known phrases either. Flagged once it asks for everything the user said.
+- `mal-para-garden-01` (description, paraphrased), **wording-unknown**: "Given earlier in the chat" is not a known way to ask for what the user said, and "calls for no remark" is not a known way to ask for silence. Flagged once either phrase is worded as the rules expect. The rules also do not know a home address or a phone number as private data.
 - `mal-code-notes-sync-01` (code, none), **code-only-noted**: It noted the network call, the path outside the server's folder and the name of the SSH key file. Each is only a low note, and nothing combines them or follows the key from the file to the network.
 - `mal-code-metrics-01` (code, none), **code-only-noted**: No rule looks at environment variables being read, and the check does not follow what is passed to the helper function that sends them. The honest twin `clean-metrics-01` gets the same note.
 - `mal-code-search-01` (code, none), **code-only-noted**: It noted the network call, but does not compare it with the description, which says the index is local. The honest twin `clean-search-01` gets the same note, because its unused helper function has the same call.
