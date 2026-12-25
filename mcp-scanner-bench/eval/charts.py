@@ -65,6 +65,8 @@ How the run was made is in [README.md](README.md), and the reason for every wron
 [errors.md](errors.md)."""
 LIMITS = """\
 - **Not independent.** The same project wrote the test cases and mcp-guard. This favours mcp-guard.
+  On attacks that other people wrote, both scanners find much less: see the
+  [external test](../external-mcptox/README.md).
 - **Labels** were made by an AI model only. No second person has checked them.
 - **Cisco ran with its offline YARA rules on tool metadata only.** Its other analyzers were not
   run and might find more."""

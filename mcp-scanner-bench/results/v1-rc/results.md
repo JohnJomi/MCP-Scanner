@@ -9,6 +9,8 @@ Scanner versions: mcp-guard 0.0.0+g6455f0caf5d8; cisco-yara 4.8.9.
 ## Read this first
 
 - **Not independent.** The same project wrote the test cases and mcp-guard. This favours mcp-guard.
+  On attacks that other people wrote, both scanners find much less: see the
+  [external test](../external-mcptox/README.md).
 - **Labels** were made by an AI model only. No second person has checked them.
 - **Cisco ran with its offline YARA rules on tool metadata only.** Its other analyzers were not
   run and might find more.
