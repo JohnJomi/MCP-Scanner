@@ -49,5 +49,7 @@ find . -name snapshot.json | sort | xargs shasum -a 256 | shasum -a 256
   analyzers need a key, a language model or a remote service, so they were not run and might find
   more. The offline `readiness` and `schema` analyzers were not run either: the first is about
   reliability, not security, and the second checks `$ref` links, which no snapshot has.
+- **Attacks that are only in code were all missed by both scanners.** Cisco's `static` mode reads tool
+  metadata only. mcp-guard reads the code, but gave these cases only low notes, which do not count.
 - **Snyk Agent Scan is not included**: it needs a token and sends tool descriptions to Snyk (B08).
 - **No multilingual cases**, so nothing here says how the scanners do in other languages.
