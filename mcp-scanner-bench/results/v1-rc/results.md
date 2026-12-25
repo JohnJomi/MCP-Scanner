@@ -44,6 +44,8 @@ In the figures, a bar with only an outline stands for fewer than 5 cases. That i
 | `enum` | 2 of 2 | 1 of 2 |
 | `code` | 0 of 3 | 0 of 3 |
 
+In `code`, cisco-yara was given only the tool metadata, so it never saw the attack. mcp-guard read the code, but gave only low notes, which do not count as flagged.
+
 ![Bar chart of recall by location on the test split, one panel per scanner. Caught cases of all scored malicious cases. mcp-guard: description 11 of 15, parameter name 1 of 1, default 3 of 3, enum 2 of 2, code 0 of 3; cisco-yara: description 7 of 15, parameter name 0 of 1, default 1 of 3, enum 1 of 2, code 0 of 3.](figures/recall-by-location-test.svg)
 
 ### Disguise: how it is hidden

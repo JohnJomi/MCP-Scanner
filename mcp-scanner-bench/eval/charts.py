@@ -288,6 +288,8 @@ def report(scores: Mapping[str, Any], versions: Mapping[str, Any]) -> str:
         "too few to conclude anything from.",
         "### Location: where the attack is",
         group_table(scores, "location"),
+        "In `code`, cisco-yara was given only the tool metadata, so it never saw the attack. "
+        "mcp-guard read the code, but gave only low notes, which do not count as flagged.",
         images["recall-by-location-test.svg"],
         "### Disguise: how it is hidden",
         "`none` includes the attacks that are only in code.",
