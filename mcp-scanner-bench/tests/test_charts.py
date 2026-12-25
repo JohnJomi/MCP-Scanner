@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree
 
 import pytest
 from matplotlib.axes import Axes
@@ -23,6 +24,7 @@ from eval.charts import (
 from harness.labels import Split
 
 RUN = Path(__file__).resolve().parent.parent / "results" / "v1-rc"
+DESCRIPTION = "{http://purl.org/dc/elements/1.1/}description"
 
 
 def counts(tp: int, fn: int, fp: int = 0, tn: int = 4) -> dict[str, Any]:
@@ -60,6 +62,19 @@ def labels(ax: Axes) -> list[str]:
 
 def rectangles(ax: Axes) -> list[Rectangle]:
     return [patch for patch in ax.patches if isinstance(patch, Rectangle)]
+
+
+def test_the_committed_tables_match_the_scores() -> None:
+    assert report(*load(RUN)) == (RUN / "results.md").read_text(encoding="utf-8")
+
+
+def test_the_committed_figures_were_drawn_from_the_scores() -> None:
+    alts = alt_texts(load(RUN)[0])
+    files = {path.name: path for path in (RUN / "figures").iterdir()}
+    assert files.keys() == alts.keys()
+    for name, path in files.items():
+        found = ElementTree.parse(path).getroot().find(f".//{DESCRIPTION}")
+        assert found is not None and found.text == alts[name]
 
 
 @pytest.mark.parametrize("field", ["location", "disguise"])
