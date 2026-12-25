@@ -6,5 +6,4 @@ It does not cover:
 
 - **The test cases and their labels**, in `mcp-scanner-bench/corpus/`. Their terms are decided before
   benchmark v1.0 is released (task R03 in [PLAN.md](PLAN.md)). Until then no licence is given for them.
-- **Files from others**, which keep their own terms. Today that is the official SARIF schema in
-  `mcp-guard/tests/sarif_schema/`. Its `NOTICE.txt` has the source and the terms.
+- **Files from others**, which would keep their own terms. Today there are none.
