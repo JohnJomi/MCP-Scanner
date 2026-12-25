@@ -25,10 +25,12 @@ cisco-env:
 cisco:
 	uv run --locked python -m baselines.cisco
 
-# Our own scanner, installed from the local folder until it is released
+# Our own scanner, from its own repository at a fixed commit until it is released on PyPI.
+# This is the code of results/v1-rc. For a local copy: make guard-env GUARD="-e /path/to/mcp-guard"
+GUARD = "mcp-guard @ git+https://github.com/JohnJomi/mcp-guard@19029881309ba8c825499bead92cc8b384fce3c0"
 guard-env:
 	uv venv --allow-existing -p 3.11 build/tools/mcp-guard
-	VIRTUAL_ENV=build/tools/mcp-guard uv pip install -e ../mcp-guard
+	VIRTUAL_ENV=build/tools/mcp-guard uv pip install $(GUARD)
 
 guard:
 	uv run --locked python -m baselines.guard
