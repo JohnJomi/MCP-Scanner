@@ -25,6 +25,8 @@ what these files show.
   alarm weighs heavily there; recall is the number to read
 - `errors.md`: every wrong verdict with its reason (E05). `make errors` generates it from the results
   and the reasons in `error-reasons.yaml`, which are written by hand
+- [`results.md`](results.md): the tables and figures (E04). `make charts` generates it and `figures/`
+  from `scores.json` and `versions/scores.json`
 - `versions/`: the version comparison, a table of its own (see `docs/notes/b12-cases.md`). Of
   the two scanners only mcp-guard compares versions, so this never counts in `scores.json`. It flags
   harmless updates by design, and there are only 5 `test` pairs
