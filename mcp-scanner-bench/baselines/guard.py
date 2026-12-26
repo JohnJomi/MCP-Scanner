@@ -52,7 +52,7 @@ class GuardAdapter:
         self.executable = executable
 
     def version(self) -> str:
-        """Return the version, plus the commit when it is installed from a local folder.
+        """Return the version, plus the commit when it is installed from git or a local folder.
 
         While mcp-guard is being built its version number stays the same, so the number alone
         would not say which code a result belongs to.
@@ -62,7 +62,10 @@ class GuardAdapter:
             "print(d.version); print(d.read_text('direct_url.json') or '{}')"
         )
         version, _, origin = package_info(self.executable, script).partition("\n")
-        url = json.loads(origin).get("url", "")
+        source = json.loads(origin)
+        if "vcs_info" in source:
+            return f"{version}+g{source['vcs_info']['commit_id'][:12]}"
+        url = source.get("url", "")
         if not url.startswith("file:"):
             return version
         return f"{version}+{source_state(Path(unquote(urlsplit(url).path)))}"

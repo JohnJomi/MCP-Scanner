@@ -17,6 +17,10 @@ mcp-guard was frozen before this run. An earlier version had been run on all cas
 `PROGRESS.md` records that its verdicts on `test` cases were not opened. It must not be tuned on
 what these files show.
 
+mcp-guard has moved to [its own repository](https://github.com/JohnJomi/mcp-guard). Commit `6455f0c`
+is in the history of this one; the same files are commit `1902988` there, which `make guard-env` now
+installs. It gives the same verdicts and findings on all cases, only the commit in the version differs.
+
 ## Files
 - `mcp-guard.json`, `cisco-yara.json`: normalised result per case (`harness/results.py` format)
 - `*.errors.json`: cases the scanner failed on (empty)

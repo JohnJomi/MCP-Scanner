@@ -2,6 +2,14 @@
 
 Newest entries first. Each session appends an entry (format in AGENTS.md section 7).
 
+## 2026-12-25 — R01 split into two repositories (done)
+- What changed: mcp-guard moved with its history to https://github.com/JohnJomi/mcp-guard (public) and got a licence, README, security page and CI there. Here: the folder is gone, `make guard-env` installs commit 1902988 from there, the adapter names the commit, CI and the security and licence pages follow
+- Check run: from a clean clone, with both scanners and the sandbox image installed by the make targets -> 551 passed, 0 skipped; `make lint`, `make typecheck` -> exit 0. The new repository alone -> 997 passed. The scanner from the new repository gives the same verdicts and findings as results/v1-rc on all cases and version pairs. The reviewer subagent approved
+- Decisions (human, 2026-12-25): the new public repository; a fixed git commit until PyPI, because R02 comes after R01
+- Commit names: 6455f0c here and 1902988 there are the same files. The frozen scanner is still that code
+- Open issues: AGENTS.md (lines 7, 10, 18) and docs/architecture.md (section 5) still describe one repository; changing them needs the human. Private vulnerability reporting is off in both repositories. CI has not run in either one (billing lock)
+- Next task: R02 (prepare the package; the human uploads it)
+
 ## 2026-12-25 — E07 external test on MCPTox (done)
 - What changed: mcp-scanner-bench: harness/mcptox.py, eval/score_mcptox.py and their tests, `make mcptox-snapshots mcptox score-mcptox`, results/external-mcptox/, docs/notes/mcptox.md; the main results page links to it
 - Check run: both scanners on 485 tools -> 0 failed, a second run identical (results/external-mcptox/scores.json); bench tests without tests/test_corpus.py -> 336 passed; `make lint`, `make typecheck` -> exit 0. The reviewer subagent recounted the results, rescanned the texts in other forms without a changed verdict, found no MCPTox text in the repository, and approved
